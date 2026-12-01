@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — CartNova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container" id="product-container"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("shop");
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    const product = CartNova.DATA.products.find((p) => p.slug === slug) || CartNova.DATA.products[0];
+
+    document.title = `${product.name} — CartNova`;
+    const price = CartNova.effectivePrice(product);
+    const pct = CartNova.discountPercent(product.price, product.discount_price);
+    const reviews = CartNova.DATA.reviews[product.slug] || [];
+    const related = CartNova.DATA.products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+    let qty = 1;
+    let selectedImg = 0;
+
+    function render() {
+      const thumbs = product.images.length > 1
+        ? `<div style="display:flex;gap:10px;margin-top:12px;">
+            ${product.images.map((u, i) => `<img src="${u}" alt="${product.name}" onclick="selectImg(${i})" style="width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer;border:2px solid ${selectedImg === i ? "#111827" : "#e5e7eb"};" />`).join("")}
+           </div>`
+        : "";
+
+      document.getElementById("product-container").innerHTML = `
+        <div style="font-size:12px;color:#6b7280;margin-bottom:20px;">
+          <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?category=${encodeURIComponent(product.category)}">${CartNova.categoryName(product.category)}</a> / <strong style="color:#111827;">${product.name}</strong>
+        </div>
+
+        <div class="grid-2" style="gap:44px;align-items:start;">
+          <div>
+            <div style="border-radius:24px;overflow:hidden;border:1px solid #e5e7eb;aspect-ratio:1/1;background:#f9fafb;">
+              <img id="main-product-img" src="${product.images[selectedImg]}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            ${thumbs}
+          </div>
+
+          <div>
+            <a href="shop.html?category=${encodeURIComponent(product.category)}" class="pill">${CartNova.categoryName(product.category)}</a>
+            <h1 style="font-size:clamp(26px,3.5vw,38px);margin:14px 0 10px;line-height:1.15;">${product.name}</h1>
+
+            <div class="price-row" style="margin:18px 0 20px;padding-bottom:20px;border-bottom:1px solid #e5e7eb;">
+              <span class="price-current" style="font-size:30px;">${CartNova.formatINR(price)}</span>
+              ${pct > 0 ? `<span class="price-old" style="font-size:18px;">${CartNova.formatINR(product.price)}</span><span class="hero-pill" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd;">Save ${pct}%</span>` : ""}
+            </div>
+
+            <p style="color:#4b5563;font-size:15px;line-height:1.7;">${CartNova.escapeHtml(product.description)}</p>
+            <p style="font-size:14px;font-weight:600;margin:16px 0;color:${product.stock > 0 ? "#059669" : "#dc2626"};">● ${product.stock > 0 ? `In Stock (${product.stock} available)` : "Currently Out of Stock"}</p>
+
+            <div style="display:flex;align-items:center;gap:14px;margin:20px 0;">
+              <span style="font-size:14px;font-weight:600;">Quantity:</span>
+              <div style="display:inline-flex;align-items:center;border:1px solid #d1d5db;border-radius:999px;">
+                <button type="button" onclick="changeQty(-1)" style="border:none;background:transparent;padding:8px 14px;cursor:pointer;font-size:16px;">−</button>
+                <span id="qty-val" style="min-width:28px;text-align:center;font-weight:700;">${qty}</span>
+                <button type="button" onclick="changeQty(1)" style="border:none;background:transparent;padding:8px 14px;cursor:pointer;font-size:16px;">+</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <button type="button" class="btn btn-primary" ${product.stock <= 0 ? "disabled" : `onclick="CartNova.addToCart('${product.id}', ${qty})"`}>${product.stock <= 0 ? "Out of Stock" : "Add to Cart"}</button>
+              <button type="button" class="btn btn-accent" ${product.stock <= 0 ? "disabled" : 'onclick="buyNow()"'}>Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <section style="margin-top:64px;padding-top:40px;border-top:1px solid #e5e7eb;">
+          <h2 class="section-title" style="font-size:22px;margin-bottom:18px;">Customer Reviews (${reviews.length})</h2>
+          ${reviews.length ? `<div class="grid-2">${reviews.map((r) => `<div class="card"><div style="color:#f59e0b;">${"★".repeat(r.rating)}</div><p style="margin:8px 0;font-size:14px;color:#374151;">${r.comment}</p><p style="margin:0;font-size:12px;color:#6b7280;font-weight:600;">${r.author} • ${r.date}</p></div>`).join("")}</div>` : `<p style="color:#6b7280;font-size:14px;">No reviews yet for this product.</p>`}
+        </section>
+
+        <section style="margin-top:64px;padding-top:40px;border-top:1px solid #e5e7eb;">
+          <h2 class="section-title" style="font-size:22px;margin-bottom:22px;">Related Products</h2>
+          <div class="grid-4">${related.map(CartNova.renderProductCard).join("")}</div>
+        </section>
+      `;
+    }
+
+    window.selectImg = function (i) {
+      selectedImg = i;
+      render();
+    };
+    window.changeQty = function (delta) {
+      qty = Math.max(1, Math.min(product.stock, qty + delta));
+      document.getElementById("qty-val").textContent = String(qty);
+    };
+    window.buyNow = function () {
+      CartNova.addToCart(product.id, qty);
+      window.location.href = "checkout.html";
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — CartNova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-head">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" />
+          <div style="display:flex;flex-direction:column;">
+            <span class="brand-wordmark" style="font-size:16px;"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
+            <span style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#64748b;margin-top:3px;">Admin Panel</span>
+          </div>
+        </a>
+        <button type="button" class="admin-close-btn" id="admin-sidebar-close" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav" aria-label="Admin sections"></nav>
+
+      <div class="admin-sidebar-foot">
+        <a href="index.html" class="admin-foot-link">← Back to Storefront</a>
+        <button type="button" id="admin-export-btn" class="admin-foot-btn">Export Backup (JSON)</button>
+        <button type="button" id="admin-reset-btn" class="admin-foot-btn danger">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="mobile-toggle" id="admin-menu-btn" aria-label="Toggle admin menu">☰</button>
+          <div>
+            <h1 id="admin-page-title" class="admin-page-title">Store Overview</h1>
+            <p id="admin-page-subtitle" class="admin-page-sub">Monitor orders, inventory, inquiries, and storefront content.</p>
+          </div>
+        </div>
+        <div id="admin-topbar-actions" class="admin-topbar-actions"></div>
+      </header>
+
+      <main class="admin-main" id="admin-content"></main>
+    </div>
+  </div>
+
+  <!-- Modal Host -->
+  <div class="admin-modal-overlay" id="admin-modal" hidden>
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="admin-modal-head">
+        <h2 id="admin-modal-title" style="margin:0;font-size:18px;"></h2>
+        <button type="button" id="admin-modal-close" class="admin-icon-btn" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

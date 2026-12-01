@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — CartNova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Checkout</p>
+      <h1 class="section-title" style="margin-bottom:24px;">Order Summary &amp; Shipping</h1>
+
+      <div id="checkout-root"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("cart");
+    const s = CartNova.getCartSummary();
+    const root = document.getElementById("checkout-root");
+
+    if (!s.detailed.length) {
+      root.innerHTML = `<div class="card-muted" style="text-align:center;padding:48px;"><h2>Your cart is empty</h2><a href="shop.html" class="btn btn-primary" style="margin-top:12px;">Browse Products</a></div>`;
+    } else {
+      root.innerHTML = `
+        <form id="checkout-form" class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start;">
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <h2 style="margin:0 0 4px;font-size:18px;">Shipping Information</h2>
+            <input type="text" id="co-name" required class="input" placeholder="Full Name *" />
+            <div class="grid-2" style="gap:12px;">
+              <input type="email" id="co-email" required class="input" placeholder="Email Address *" />
+              <input type="tel" id="co-phone" required class="input" placeholder="Phone Number *" />
+            </div>
+            <textarea id="co-address" rows="2" required class="textarea" placeholder="Street Address *"></textarea>
+            <div class="grid-2" style="gap:12px;">
+              <input type="text" id="co-city" required class="input" placeholder="City *" />
+              <input type="text" id="co-postal" required class="input" placeholder="Postal / PIN Code *" />
+            </div>
+            <h3 style="margin:8px 0 4px;font-size:16px;">Payment Method</h3>
+            <label style="display:flex;gap:10px;align-items:center;font-size:14px;">
+              <input type="radio" name="pm" value="cod" checked /> Cash on Delivery (COD)
+            </label>
+            <label style="display:flex;gap:10px;align-items:center;font-size:14px;">
+              <input type="radio" name="pm" value="razorpay" /> Online Payment (Razorpay)
+            </label>
+            <div id="checkout-feedback" style="font-size:13px;color:#dc2626;"></div>
+          </div>
+
+          <aside class="card-muted">
+            <h2 style="margin:0 0 14px;font-size:18px;">Order Summary</h2>
+            ${s.detailed.map(({ product, qty, lineTotal }) => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;"><span>${CartNova.escapeHtml(product.name)} × ${qty}</span><strong>${CartNova.formatINR(lineTotal)}</strong></div>`).join("")}
+            <div style="border-top:1px solid #e5e7eb;margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;">
+              <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${CartNova.formatINR(s.subtotal)}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span>${s.shipping === 0 ? "FREE" : CartNova.formatINR(s.shipping)}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;"><span>Total</span><span>${CartNova.formatINR(s.total)}</span></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Place Order (${CartNova.formatINR(s.total)})</button>
+          </aside>
+        </form>
+      `;
+
+      document.getElementById("checkout-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const pmEl = document.querySelector('input[name="pm"]:checked');
+        const result = CartNova.Store.createOrder({
+          customer_name: document.getElementById("co-name").value.trim(),
+          email: document.getElementById("co-email").value.trim(),
+          phone: document.getElementById("co-phone").value.trim(),
+          address: document.getElementById("co-address").value.trim(),
+          city: document.getElementById("co-city").value.trim(),
+          postal_code: document.getElementById("co-postal").value.trim(),
+          payment_method: pmEl ? pmEl.value : "cod",
+        });
+
+        if (!result || result.error) {
+          const msg = (result && result.error) || "Could not place order.";
+          document.getElementById("checkout-feedback").textContent = msg;
+          CartNova.showToast(msg, "error");
+          return;
+        }
+
+        const ord = result.order;
+        CartNova.showToast("Order " + ord.order_number + " confirmed!");
+        root.innerHTML = `
+          <div class="card" style="max-width:680px;margin:0 auto;padding:36px;">
+            <span class="pill active" style="background:#059669;border-color:#059669;">Order Confirmed</span>
+            <h2 style="margin:14px 0 6px;font-size:26px;">Thank you, ${CartNova.escapeHtml(ord.customer_name)}!</h2>
+            <p style="margin:0 0 20px;color:#4b5563;font-size:14px;">Order reference: <strong style="font-family:monospace;color:#021331;">${CartNova.escapeHtml(ord.order_number)}</strong></p>
+            <div class="card-muted" style="margin-bottom:20px;font-size:14px;">
+              <p style="margin:0 0 6px;"><strong>Shipping To:</strong> ${CartNova.escapeHtml(ord.address)}, ${CartNova.escapeHtml(ord.city)} — ${CartNova.escapeHtml(ord.postal_code)}</p>
+              <p style="margin:0 0 6px;"><strong>Payment:</strong> ${ord.payment_method === "cod" ? "Cash on Delivery (COD)" : "Razorpay"} • <span style="text-transform:capitalize;">${CartNova.escapeHtml(ord.status)}</span></p>
+              <p style="margin:0;"><strong>Total:</strong> ${CartNova.formatINR(ord.total)}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="shop.html" class="btn btn-primary">Continue Shopping →</a>
+              <a href="admin.html#orders" class="btn btn-outline">Manage Order in Admin</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

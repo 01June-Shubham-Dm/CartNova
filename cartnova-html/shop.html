@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Products — CartNova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <p class="eyebrow">Curated Catalog</p>
+        <h1 class="section-title" id="shop-heading">Shop All Products</h1>
+        <p style="color:#4b5563;margin:6px 0 0;font-size:15px;" id="shop-sub">Filter across 8 lifestyle categories, compare discounts, and add items to your bag.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card-muted" style="margin-bottom:32px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+          <input type="search" id="filter-search" class="input" placeholder="Search products..." style="max-width:360px;border-radius:999px;" />
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button type="button" id="deals-toggle" class="pill">Special Offers Only</button>
+            <select id="filter-sort" class="select" style="width:auto;border-radius:999px;">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Discounts</option>
+            </select>
+          </div>
+        </div>
+        <div id="category-pills" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e5e7eb;padding-top:12px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <span>Price (₹):</span>
+            <input type="number" id="min-price" class="input" placeholder="Min" style="width:90px;padding:6px 10px;" />
+            <span>–</span>
+            <input type="number" id="max-price" class="input" placeholder="Max" style="width:90px;padding:6px 10px;" />
+          </div>
+          <span id="result-count" style="font-size:13px;font-weight:600;color:#4b5563;"></span>
+        </div>
+      </div>
+
+      <div class="grid-4" id="products-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("shop");
+    const params = new URLSearchParams(window.location.search);
+
+    let activeCategory = params.get("category") || "all";
+    let searchTerm = params.get("search") || "";
+    let dealsOnly = params.get("deals") === "true";
+    let sortBy = "featured";
+
+    const searchInput = document.getElementById("filter-search");
+    const sortSelect = document.getElementById("filter-sort");
+    const dealsBtn = document.getElementById("deals-toggle");
+    const minInput = document.getElementById("min-price");
+    const maxInput = document.getElementById("max-price");
+
+    searchInput.value = searchTerm;
+    if (dealsOnly) dealsBtn.classList.add("active");
+
+    function renderCategoryPills() {
+      const pills = [{ name: "All Categories", slug: "all" }, ...CartNova.DATA.categories];
+      document.getElementById("category-pills").innerHTML = pills
+        .map(
+          (c) =>
+            `<button type="button" class="pill ${activeCategory === c.slug ? "active" : ""}" data-cat="${c.slug}">${c.name}</button>`
+        )
+        .join("");
+
+      document.querySelectorAll("#category-pills button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-cat");
+          renderCategoryPills();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const minVal = minInput.value ? Number(minInput.value) : null;
+      const maxVal = maxInput.value ? Number(maxInput.value) : null;
+      const q = searchInput.value.trim().toLowerCase();
+
+      if (activeCategory !== "all") {
+        const cat = CartNova.DATA.categories.find((c) => c.slug === activeCategory);
+        if (cat) {
+          document.getElementById("shop-heading").textContent = cat.name;
+          document.getElementById("shop-sub").textContent = cat.description;
+        }
+      } else {
+        document.getElementById("shop-heading").textContent = "Shop All Products";
+        document.getElementById("shop-sub").textContent = "Filter across 8 lifestyle categories, compare discounts, and add items to your bag.";
+      }
+
+      let list = CartNova.DATA.products.filter((p) => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (dealsOnly && !(p.discount_price && p.discount_price < p.price)) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
+        const eff = CartNova.effectivePrice(p);
+        if (minVal !== null && eff < minVal) return false;
+        if (maxVal !== null && eff > maxVal) return false;
+        return true;
+      });
+
+      if (sortBy === "price-asc") {
+        list.sort((a, b) => CartNova.effectivePrice(a) - CartNova.effectivePrice(b));
+      } else if (sortBy === "price-desc") {
+        list.sort((a, b) => CartNova.effectivePrice(b) - CartNova.effectivePrice(a));
+      } else if (sortBy === "discount") {
+        list.sort((a, b) => CartNova.discountPercent(b.price, b.discount_price) - CartNova.discountPercent(a.price, a.discount_price));
+      }
+
+      document.getElementById("result-count").textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+      document.getElementById("products-grid").innerHTML = list.length
+        ? list.map(CartNova.renderProductCard).join("")
+        : `<div class="card" style="grid-column:1/-1;text-align:center;padding:48px;">No matching products found. Try clearing filters.</div>`;
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    minInput.addEventListener("input", renderProducts);
+    maxInput.addEventListener("input", renderProducts);
+    sortSelect.addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+    dealsBtn.addEventListener("click", () => {
+      dealsOnly = !dealsOnly;
+      dealsBtn.classList.toggle("active", dealsOnly);
+      renderProducts();
+    });
+
+    renderCategoryPills();
+    renderProducts();
+  </script>
+</body>
+</html>

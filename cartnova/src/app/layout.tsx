@@ -1,0 +1,94 @@
+import React, { Suspense } from 'react';
+import type { Metadata } from 'next';
+import './globals.css';
+import { CartProvider } from '@/context/CartContext';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import ToastContainer from '@/components/ui/ToastContainer';
+import WhatsAppFloat from '@/components/ui/WhatsAppFloat';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  BUSINESS_INFO,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from '@/lib/utils';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  slogan: SITE_TAGLINE,
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  email: BUSINESS_INFO.email,
+  telephone: BUSINESS_INFO.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Ajmera Shastri Nagar, Nana Mava Main Road',
+    addressLocality: 'Rajkot',
+    addressRegion: 'GJ',
+    addressCountry: 'IN',
+  },
+  hasMap: BUSINESS_INFO.googleBusiness,
+  sameAs: [
+    BUSINESS_INFO.facebook,
+    BUSINESS_INFO.instagram,
+    BUSINESS_INFO.googleBusiness,
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen flex flex-col bg-white text-gray-900 antialiased">
+        <JsonLd data={organizationJsonLd} />
+        <CartProvider>
+          <Suspense
+            fallback={
+              <div className="h-[101px] w-full border-b border-gray-200 bg-white" />
+            }
+          >
+            <Navbar />
+          </Suspense>
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <ToastContainer />
+          <Suspense fallback={null}>
+            <WhatsAppFloat />
+          </Suspense>
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,31 @@
+# CartNova
+
+> Your Style. Your Choice. Your Store.
+
+CartNova is a modern multi-category e-commerce destination curated across eight lifestyle pillars: fashion, electronics, beauty, home & living, footwear, accessories, and children's collections.
+
+## Main Pages
+
+- [Home](/): Featured collections, trending products, best sellers, new arrivals, and special offers.
+- [Shop All](/shop): Full catalog with instant search, category filters, price range filtering, and sorting.
+- [Blog](/blog): Editorial guides on fashion, interior styling, consumer electronics, and skincare.
+- [About Us](/about): Brand story, mission, vision, and quality standards.
+- [Contact Us](/contact): Customer support details, store location map, and contact inquiry form.
+- [Shopping Cart](/cart): Persistent cart management with subtotal, discount savings, and shipping calculation.
+
+## Product Categories
+
+- [Men's Fashion](/categories/mens-fashion): Shirts, chinos, blazers, and outerwear.
+- [Women's Fashion](/categories/womens-fashion): Dresses, knitwear, palazzos, and artisanal ethnic sets.
+- [Electronics](/categories/electronics): Wireless ANC headphones, AMOLED smartwatches, speakers, and mechanical keyboards.
+- [Beauty & Personal Care](/categories/beauty-personal-care): Serums, matte lipsticks, hair care kits, and fragrances.
+- [Home & Living](/categories/home-living): Ergonomic LED lamps, handloom throws, ceramic planters, and soy candles.
+- [Shoes & Footwear](/categories/shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
+- [Accessories](/categories/accessories): Minimalist watches, leather totes, polarized sunglasses, and silk scarves.
+- [Kids Collection](/categories/kids-collection): Organic cotton apparel, rain boots, STEM building blocks, and backpacks.
+
+## Shipping & Payment Policies
+
+- Free standard shipping on orders above ₹999 (₹99 flat shipping below ₹999).
+- Supports Cash on Delivery (COD) and Razorpay online payment integration (when configured).
+- Support email: shubhammarketing20@gmail.com

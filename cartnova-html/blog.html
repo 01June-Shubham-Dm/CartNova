@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal &amp; Blog — CartNova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <p class="eyebrow">CartNova Journal</p>
+        <h1 class="section-title">Style, Living &amp; Tech Stories</h1>
+        <p style="color:#4b5563;margin:6px 0 0;">Practical styling guides, buying advice, and everyday inspiration curated by our editors.</p>
+      </div>
+
+      <div id="blog-pills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;"></div>
+      <div class="grid-3" id="blog-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("blog");
+    const cats = ["All", ...new Set(CartNova.DATA.blogPosts.map((p) => p.category))];
+    let activeCat = "All";
+
+    function renderBlog() {
+      document.getElementById("blog-pills").innerHTML = cats
+        .map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`)
+        .join("");
+
+      const posts = CartNova.DATA.blogPosts.filter((p) => activeCat === "All" || p.category === activeCat);
+      document.getElementById("blog-grid").innerHTML = posts
+        .map(
+          (p) => `
+          <article class="product-card">
+            <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
+              <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" />
+            </a>
+            <div class="product-body">
+              <span class="product-cat" style="color:#0284c7;">${p.category} • ${p.date}</span>
+              <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" class="product-title" style="font-size:18px;margin:8px 0;">${p.title}</a>
+              <p style="font-size:13px;color:#4b5563;margin:0 0 14px;flex:1;">${p.excerpt}</p>
+              <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" style="font-size:13px;font-weight:700;">Read More →</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    window.setCat = function (c) {
+      activeCat = c;
+      renderBlog();
+    };
+    renderBlog();
+  </script>
+</body>
+</html>
