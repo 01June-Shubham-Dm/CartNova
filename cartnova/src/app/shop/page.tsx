@@ -3,14 +3,19 @@ import type { Metadata } from 'next';
 import { getCategories, getProducts } from '@/lib/data';
 import ShopFilters from '@/components/product/ShopFilters';
 import ProductCard from '@/components/product/ProductCard';
+import { buildOpenGraph } from '@/lib/utils';
+
+const SHOP_TITLE = 'Shop Fashion, Electronics, Beauty and Deals';
+const SHOP_DESC =
+  'Explore the complete CartNova catalog of fashion, electronics, beauty, footwear, accessories, home living, and kids essentials with fast delivery.';
 
 export const metadata: Metadata = {
-  title: 'Shop All Products',
-  description:
-    'Browse the complete CartNova catalog across fashion, electronics, beauty, home living, footwear, accessories, and kids collections.',
+  title: SHOP_TITLE,
+  description: SHOP_DESC,
   alternates: {
     canonical: '/shop',
   },
+  openGraph: buildOpenGraph(`${SHOP_TITLE} | CartNova`, SHOP_DESC, '/shop'),
 };
 
 interface ShopPageProps {

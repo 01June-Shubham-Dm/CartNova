@@ -9,7 +9,20 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Product Details — CartNova</title>
+  <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
+       crossorigin="anonymous"></script>
+  <title>Shop Quality Fashion, Tech and Home Items — CartNova</title>
+  <meta name="description" content="View detailed specs, multiple photos, verified customer reviews, stock availability, and fast checkout options on curated CartNova store products." />
+  <link rel="canonical" id="canonical-link" href="https://cartnova.onrender.com/product.html" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="CartNova" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" id="og-title" content="Shop Quality Fashion, Tech and Home Items — CartNova" />
+  <meta property="og:description" id="og-description" content="View detailed specs, multiple photos, verified customer reviews, stock availability, and fast checkout options on curated CartNova store products." />
+  <meta property="og:url" id="og-url" content="https://cartnova.onrender.com/product.html" />
+  <meta property="og:image" id="og-image" content="https://cartnova.onrender.com/assets/logo.png" />
+  <meta property="og:image:alt" content="CartNova Product Preview" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -33,6 +46,19 @@
     const product = CartNova.DATA.products.find((p) => p.slug === slug) || CartNova.DATA.products[0];
 
     document.title = `${product.name} — CartNova`;
+    const canonicalEl = document.getElementById("canonical-link");
+    if (canonicalEl && slug) {
+      const productUrl = `https://cartnova.onrender.com/product.html?slug=${encodeURIComponent(product.slug)}`;
+      canonicalEl.href = productUrl;
+      const ogTitle = document.getElementById("og-title");
+      const ogDesc = document.getElementById("og-description");
+      const ogUrl = document.getElementById("og-url");
+      const ogImage = document.getElementById("og-image");
+      if (ogTitle) ogTitle.setAttribute("content", `${product.name} — CartNova`);
+      if (ogDesc) ogDesc.setAttribute("content", product.description);
+      if (ogUrl) ogUrl.setAttribute("content", productUrl);
+      if (ogImage && product.images && product.images[0]) ogImage.setAttribute("content", product.images[0]);
+    }
     const price = CartNova.effectivePrice(product);
     const pct = CartNova.discountPercent(product.price, product.discount_price);
     const reviews = CartNova.DATA.reviews[product.slug] || [];

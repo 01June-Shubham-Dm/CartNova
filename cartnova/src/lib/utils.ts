@@ -3,11 +3,12 @@ import type { CartItem, Product } from './types';
 
 export const SITE_NAME = 'CartNova';
 export const SITE_TAGLINE = 'Your Style. Your Choice. Your Store.';
+export const SITE_TITLE = 'CartNova Store — Shop Fashion, Electronics, Home Living';
 export const SITE_DESCRIPTION =
-  'Discover curated fashion, electronics, beauty, home & living, footwear, accessories, and kids essentials at CartNova. Your Style. Your Choice. Your Store.';
+  'Shop CartNova Store for curated fashion, footwear, electronics, beauty, and home living essentials with special offers and fast express delivery.';
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'http://localhost:3000';
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://cartnova.onrender.com';
 
 export const BUSINESS_INFO = {
   email: 'shubhammarketing20@gmail.com',
@@ -117,4 +118,25 @@ export function getPrimaryImage(product: Product): string {
   if (!product.images || product.images.length === 0) return PLACEHOLDER_IMAGE;
   const primary = product.images.find((img) => img.is_primary);
   return primary?.url || product.images[0]?.url || PLACEHOLDER_IMAGE;
+}
+
+/**
+ * Build consistent Facebook Open Graph metadata for public CartNova routes.
+ */
+export function buildOpenGraph(title: string, description: string, path = '/') {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return {
+    type: 'website' as const,
+    locale: 'en_IN',
+    url: cleanPath === '/' ? SITE_URL : `${SITE_URL}${cleanPath}`,
+    siteName: SITE_NAME,
+    title,
+    description,
+    images: [
+      {
+        url: `${SITE_URL}/logo.png`,
+        alt: `${SITE_NAME} Store Logo`,
+      },
+    ],
+  };
 }

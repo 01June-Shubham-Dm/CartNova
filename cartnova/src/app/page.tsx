@@ -56,17 +56,49 @@ function SectionSkeleton() {
 async function CatalogSections() {
   const [
     { categories, configured },
-    { products: trending },
-    { products: bestsellers },
-    { products: arrivals },
-    { products: deals },
+    { products: trendingRaw },
+    { products: bestsellersRaw },
+    { products: arrivalsRaw },
+    { products: dealsRaw },
   ] = await Promise.all([
     getCategories(),
-    getProducts({ trendingOnly: true, limit: 4 }),
-    getProducts({ bestsellerOnly: true, limit: 4 }),
-    getProducts({ sort: 'newest', limit: 4 }),
-    getProducts({ dealsOnly: true, sort: 'discount', limit: 4 }),
+    getProducts({ trendingOnly: true, limit: 12 }),
+    getProducts({ bestsellerOnly: true, limit: 12 }),
+    getProducts({ sort: 'newest', limit: 16 }),
+    getProducts({ dealsOnly: true, sort: 'discount', limit: 12 }),
   ]);
+
+  const usedIds = new Set<string>();
+  const catCounts = new Map<string, number>();
+  const pickHomeProducts = (list: typeof trendingRaw, count = 4) => {
+    const picked: typeof trendingRaw = [];
+    const rowCats = new Set<string>();
+    for (const item of list) {
+      if (picked.length >= count) break;
+      const catKey = item.category_id || item.category?.slug || 'uncategorized';
+      if (usedIds.has(item.id) || rowCats.has(catKey) || (catCounts.get(catKey) || 0) >= 2) {
+        continue;
+      }
+      usedIds.add(item.id);
+      rowCats.add(catKey);
+      catCounts.set(catKey, (catCounts.get(catKey) || 0) + 1);
+      picked.push(item);
+    }
+    if (picked.length < count) {
+      for (const item of list) {
+        if (picked.length >= count) break;
+        if (usedIds.has(item.id)) continue;
+        usedIds.add(item.id);
+        picked.push(item);
+      }
+    }
+    return picked.length > 0 ? picked : list.slice(0, count);
+  };
+
+  const trending = pickHomeProducts(trendingRaw, 4);
+  const deals = pickHomeProducts(dealsRaw, 4);
+  const bestsellers = pickHomeProducts(bestsellersRaw, 4);
+  const arrivals = pickHomeProducts(arrivalsRaw, 4);
 
   if (!configured) {
     return (
@@ -112,7 +144,7 @@ async function CatalogSections() {
               Explore Collections
             </p>
             <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-              Shop by Category
+              Shop Fashion, Beauty &amp; Home Living Categories
             </h2>
           </div>
           <Link
@@ -159,7 +191,7 @@ async function CatalogSections() {
                 Curated Highlights
               </p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-                Trending Products
+                Trending Electronics &amp; Style Highlights
               </h2>
             </div>
             <Link
@@ -186,11 +218,11 @@ async function CatalogSections() {
               <Sparkles className="h-3.5 w-3.5" /> Limited Time Offers
             </span>
             <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight">
-              Save Up to 35% on Everyday Favorites
+              Save Up to 35% Across Fashion &amp; Home Living
             </h2>
             <p className="mt-3 text-sm sm:text-base text-gray-300">
-              Handpicked price drops across wireless audio, tailored outerwear, skincare rituals,
-              and minimalist home goods.
+              Handpicked price drops at CartNova Store across tailored fashion, wireless electronics,
+              skincare rituals, and home living favorites.
             </p>
           </div>
           <Link
@@ -218,7 +250,7 @@ async function CatalogSections() {
                 Most Loved
               </p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-                Best Sellers
+                Best Sellers in Electronics &amp; Home Living
               </h2>
             </div>
             <Link
@@ -245,7 +277,7 @@ async function CatalogSections() {
               Just Dropped
             </p>
             <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-              New Arrivals
+              New Arrivals at CartNova Store
             </h2>
           </div>
           <Link
@@ -276,7 +308,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 animate-fade-in">
               <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-[#021331] shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-sky-600" />
-                Season Launch • Up to 35% Off Select Categories
+                CartNova Store • Up to 35% Off Select Categories
               </span>
               <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#021331] leading-[1.08]">
                 Your Style. Your Choice.{' '}
@@ -285,8 +317,8 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl text-base sm:text-lg text-gray-600 leading-relaxed">
-                Discover refined fashion, precision electronics, clean skincare, and modern living
-                essentials—curated under one crisp, effortless shopping experience.
+                Shop curated fashion, footwear, electronics, beauty, and home living essentials at
+                CartNova Store—built for one effortless shopping experience.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -385,7 +417,7 @@ export default function HomePage() {
               Trusted by Shoppers
             </p>
             <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-              What Our Customers Say
+              What CartNova Store Shoppers Say
             </h2>
           </div>
 
@@ -420,7 +452,7 @@ export default function HomePage() {
                 Stay Informed
               </p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-                Join the CartNova Club
+                Join the CartNova Store Club
               </h2>
               <p className="mt-2 text-sm text-gray-600">
                 Subscribe for early access to seasonal launches, editorial style guides, and

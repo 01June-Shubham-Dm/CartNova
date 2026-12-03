@@ -9,35 +9,31 @@ import ToastContainer from '@/components/ui/ToastContainer';
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat';
 import JsonLd from '@/components/seo/JsonLd';
 import {
+  buildOpenGraph,
   BUSINESS_INFO,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
+  SITE_TITLE,
   SITE_URL,
 } from '@/lib/utils';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: '/',
   },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    description: SITE_DESCRIPTION,
-  },
+  openGraph: buildOpenGraph(SITE_TITLE, SITE_DESCRIPTION, '/'),
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [`${SITE_URL}/logo.png`],
   },
 };
 
@@ -72,6 +68,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-gray-900 antialiased">
         <Script
           id="gtm-script"

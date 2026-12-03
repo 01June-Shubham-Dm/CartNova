@@ -7,16 +7,20 @@ import {
   WhatsAppIcon,
   GoogleBusinessIcon,
 } from '@/components/ui/SocialIcons';
-import { BUSINESS_INFO } from '@/lib/utils';
+import { buildOpenGraph, BUSINESS_INFO } from '@/lib/utils';
 import ContactForm from '@/components/contact/ContactForm';
 
+const CONTACT_TITLE = 'Contact Customer Support and Rajkot Store';
+const CONTACT_DESC =
+  'Contact CartNova customer support in Rajkot by phone, email, or WhatsApp, view business hours, and find directions to our Nana Mava Main Road store.';
+
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description:
-    'Get in touch with CartNova customer care. Send a message, call our support line, or visit our flagship office in Rajkot.',
+  title: CONTACT_TITLE,
+  description: CONTACT_DESC,
   alternates: {
     canonical: '/contact',
   },
+  openGraph: buildOpenGraph(`${CONTACT_TITLE} | CartNova`, CONTACT_DESC, '/contact'),
 };
 
 export default function ContactPage() {

@@ -9,8 +9,20 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>CartNova — Your Style. Your Choice. Your Store.</title>
-  <meta name="description" content="Discover curated fashion, electronics, beauty, home living, footwear, accessories, and kids essentials at CartNova." />
+  <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
+       crossorigin="anonymous"></script>
+  <title>CartNova Store — Shop Fashion, Electronics, Home Living</title>
+  <meta name="description" content="Shop CartNova Store for curated fashion, footwear, electronics, beauty, and home living essentials with special offers and fast express delivery." />
+  <link rel="canonical" href="https://cartnova.onrender.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CartNova" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="CartNova Store — Shop Fashion, Electronics, Home Living" />
+  <meta property="og:description" content="Shop CartNova Store for curated fashion, footwear, electronics, beauty, and home living essentials with special offers and fast express delivery." />
+  <meta property="og:url" content="https://cartnova.onrender.com/" />
+  <meta property="og:image" content="https://cartnova.onrender.com/assets/logo.png" />
+  <meta property="og:image:alt" content="CartNova Store Logo" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -24,9 +36,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-pill"><span class="hero-dot"></span> Season Launch • Up to 35% Off Select Categories</span>
+          <span class="hero-pill"><span class="hero-dot"></span> CartNova Store • Up to 35% Off Select Categories</span>
           <h1>Your Style. Your Choice. <span class="brand-accent">Your Store.</span></h1>
-          <p>Discover refined fashion, precision electronics, clean skincare, and modern living essentials—curated under one crisp, effortless shopping experience.</p>
+          <p>Shop curated fashion, footwear, electronics, beauty, and home living essentials at CartNova Store—built for one effortless shopping experience.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
             <a href="shop.html" class="btn btn-primary">Shop Now →</a>
             <a href="shop.html?deals=true" class="btn btn-outline">View Special Offers</a>
@@ -59,7 +71,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Explore Collections</p>
-            <h2 class="section-title">Shop by Category</h2>
+            <h2 class="section-title">Shop Fashion, Beauty &amp; Home Living Categories</h2>
           </div>
           <a href="shop.html" class="nav-link" style="font-weight:700;">View All →</a>
         </div>
@@ -73,7 +85,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Curated Highlights</p>
-            <h2 class="section-title">Trending Products</h2>
+            <h2 class="section-title">Trending Electronics &amp; Style Highlights</h2>
           </div>
           <a href="shop.html" class="nav-link" style="font-weight:700;">Shop Trending →</a>
         </div>
@@ -87,8 +99,8 @@
         <div class="promo-banner">
           <div>
             <span class="hero-pill" style="background:linear-gradient(135deg,#0d2853,#0284c7);color:#fff;border:none;">Limited Time Offers</span>
-            <h2>Save Up to 35% on Everyday Favorites</h2>
-            <p>Handpicked price drops across wireless audio, tailored outerwear, skincare rituals, and minimalist home goods.</p>
+            <h2>Save Up to 35% Across Fashion &amp; Home Living</h2>
+            <p>Handpicked price drops at CartNova Store across tailored fashion, wireless electronics, skincare rituals, and home living favorites.</p>
           </div>
           <a href="shop.html?deals=true" class="btn" style="background:#fff;color:#030712;">Explore All Offers →</a>
         </div>
@@ -102,7 +114,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Most Loved</p>
-            <h2 class="section-title">Best Sellers</h2>
+            <h2 class="section-title">Best Sellers in Electronics &amp; Home Living</h2>
           </div>
           <a href="shop.html" class="nav-link" style="font-weight:700;">Browse All →</a>
         </div>
@@ -116,7 +128,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Just Dropped</p>
-            <h2 class="section-title">New Arrivals</h2>
+            <h2 class="section-title">New Arrivals at CartNova Store</h2>
           </div>
           <a href="shop.html" class="nav-link" style="font-weight:700;">See What's New →</a>
         </div>
@@ -129,7 +141,7 @@
       <div class="container">
         <div style="text-align:center;margin-bottom:36px;">
           <p class="eyebrow">Trusted by Shoppers</p>
-          <h2 class="section-title">What Our Customers Say</h2>
+          <h2 class="section-title">What CartNova Store Shoppers Say</h2>
         </div>
         <div class="grid-3">
           <div class="card">
@@ -157,7 +169,7 @@
         <div class="card-muted" style="padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
           <div style="max-width:480px;">
             <p class="eyebrow">Stay Informed</p>
-            <h2 class="section-title">Join the CartNova Club</h2>
+            <h2 class="section-title">Join the CartNova Store Club</h2>
             <p style="color:#4b5563;font-size:14px;margin:8px 0 0;">Subscribe for early access to seasonal launches, editorial style guides, and subscriber-only promotions.</p>
           </div>
           <form id="newsletter-form" style="display:flex;flex-wrap:wrap;gap:10px;flex:1;max-width:440px;">
@@ -190,27 +202,57 @@
       )
       .join("");
 
-    document.getElementById("home-trending").innerHTML = products
-      .filter((p) => p.trending)
-      .slice(0, 4)
+    const usedIds = new Set();
+    const catCounts = new Map();
+    const pickHomeProducts = (list, count = 4) => {
+      const picked = [];
+      const rowCats = new Set();
+      for (const item of list) {
+        if (picked.length >= count) break;
+        if (usedIds.has(item.id) || rowCats.has(item.category) || (catCounts.get(item.category) || 0) >= 2) continue;
+        usedIds.add(item.id);
+        rowCats.add(item.category);
+        catCounts.set(item.category, (catCounts.get(item.category) || 0) + 1);
+        picked.push(item);
+      }
+      if (picked.length < count) {
+        for (const item of list) {
+          if (picked.length >= count) break;
+          if (usedIds.has(item.id)) continue;
+          usedIds.add(item.id);
+          picked.push(item);
+        }
+      }
+      return picked;
+    };
+
+    document.getElementById("home-trending").innerHTML = pickHomeProducts(
+      products.filter((p) => p.trending),
+      4
+    )
       .map(CartNova.renderProductCard)
       .join("");
 
-    document.getElementById("home-offers").innerHTML = [...products]
-      .sort((a, b) => CartNova.discountPercent(b.price, b.discount_price) - CartNova.discountPercent(a.price, a.discount_price))
-      .slice(0, 4)
+    document.getElementById("home-offers").innerHTML = pickHomeProducts(
+      [...products].sort(
+        (a, b) => CartNova.discountPercent(b.price, b.discount_price) - CartNova.discountPercent(a.price, a.discount_price)
+      ),
+      4
+    )
       .map(CartNova.renderProductCard)
       .join("");
 
-    document.getElementById("home-bestsellers").innerHTML = products
-      .filter((p) => p.bestseller)
-      .slice(0, 4)
+    document.getElementById("home-bestsellers").innerHTML = pickHomeProducts(
+      products.filter((p) => p.bestseller),
+      4
+    )
       .map(CartNova.renderProductCard)
       .join("");
 
-    document.getElementById("home-arrivals").innerHTML = products
-      .slice(-4)
-      .reverse()
+    document.getElementById("home-arrivals").innerHTML = pickHomeProducts(
+      [...products].reverse(),
+      4
+    )
       .map(CartNova.renderProductCard)
       .join("");
 

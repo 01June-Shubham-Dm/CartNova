@@ -9,7 +9,20 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Article — CartNova Journal</title>
+  <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
+       crossorigin="anonymous"></script>
+  <title>Read Fashion, Tech and Living Articles — CartNova Blog</title>
+  <meta name="description" content="Explore in-depth style guides, tech buying advice, clean skincare tips, and modern home living stories published on the official CartNova editorial blog." />
+  <link rel="canonical" id="canonical-link" href="https://cartnova.onrender.com/blog-post.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CartNova" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" id="og-title" content="Read Fashion, Tech and Living Articles — CartNova Blog" />
+  <meta property="og:description" id="og-description" content="Explore in-depth style guides, tech buying advice, clean skincare tips, and modern home living stories published on the official CartNova editorial blog." />
+  <meta property="og:url" id="og-url" content="https://cartnova.onrender.com/blog-post.html" />
+  <meta property="og:image" id="og-image" content="https://cartnova.onrender.com/assets/logo.png" />
+  <meta property="og:image:alt" content="CartNova Journal Article" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -31,6 +44,19 @@
     const slug = new URLSearchParams(window.location.search).get("slug");
     const post = CartNova.DATA.blogPosts.find((p) => p.slug === slug) || CartNova.DATA.blogPosts[0];
     document.title = `${post.title} — CartNova`;
+    const canonicalEl = document.getElementById("canonical-link");
+    if (canonicalEl && slug) {
+      const postUrl = `https://cartnova.onrender.com/blog-post.html?slug=${encodeURIComponent(post.slug)}`;
+      canonicalEl.href = postUrl;
+      const ogTitle = document.getElementById("og-title");
+      const ogDesc = document.getElementById("og-description");
+      const ogUrl = document.getElementById("og-url");
+      const ogImage = document.getElementById("og-image");
+      if (ogTitle) ogTitle.setAttribute("content", `${post.title} — CartNova`);
+      if (ogDesc) ogDesc.setAttribute("content", post.excerpt);
+      if (ogUrl) ogUrl.setAttribute("content", postUrl);
+      if (ogImage && post.image) ogImage.setAttribute("content", post.image);
+    }
 
     const related = CartNova.DATA.blogPosts.filter((p) => p.slug !== post.slug);
 

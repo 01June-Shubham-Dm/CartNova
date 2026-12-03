@@ -3,16 +3,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { getBlogCategories, getBlogPosts } from '@/lib/data';
-import { formatDate, PLACEHOLDER_BLOG } from '@/lib/utils';
+import { buildOpenGraph, formatDate, PLACEHOLDER_BLOG } from '@/lib/utils';
 import SafeImage from '@/components/ui/SafeImage';
 
+const BLOG_TITLE = 'Lifestyle, Tech and Fashion Buying Guides';
+const BLOG_DESC =
+  'Read CartNova editorial guides covering wardrobe styling, consumer tech reviews, clean beauty routines, and modern interior living inspiration.';
+
 export const metadata: Metadata = {
-  title: 'Journal & Blog',
-  description:
-    'Read curated lifestyle guides, wardrobe tips, home styling ideas, beauty routines, and tech buying advice from CartNova.',
+  title: BLOG_TITLE,
+  description: BLOG_DESC,
   alternates: {
     canonical: '/blog',
   },
+  openGraph: buildOpenGraph(`${BLOG_TITLE} | CartNova`, BLOG_DESC, '/blog'),
 };
 
 interface BlogPageProps {

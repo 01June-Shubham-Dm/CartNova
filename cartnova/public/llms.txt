@@ -1,31 +1,37 @@
-# CartNova
+# CartNova Store
 
 > Your Style. Your Choice. Your Store.
 
-CartNova is a modern multi-category e-commerce destination curated across eight lifestyle pillars: fashion, electronics, beauty, home & living, footwear, accessories, and children's collections.
+CartNova Store (`https://cartnova.onrender.com`) is a multi-category online store offering curated fashion, footwear, electronics, beauty & personal care, home & living, accessories, and kids collections with express delivery across India.
 
 ## Main Pages
 
-- [Home](/): Featured collections, trending products, best sellers, new arrivals, and special offers.
-- [Shop All](/shop): Full catalog with instant search, category filters, price range filtering, and sorting.
-- [Blog](/blog): Editorial guides on fashion, interior styling, consumer electronics, and skincare.
-- [About Us](/about): Brand story, mission, vision, and quality standards.
-- [Contact Us](/contact): Customer support details, store location map, and contact inquiry form.
-- [Shopping Cart](/cart): Persistent cart management with subtotal, discount savings, and shipping calculation.
+- [Home](https://cartnova.onrender.com/): Featured collections, trending highlights, special offers, best sellers, and new arrivals.
+- [Shop All](https://cartnova.onrender.com/shop): Full catalog with instant search, category filters, price range filtering, and sorting.
+- [Blog](https://cartnova.onrender.com/blog): Editorial guides on fashion, interior styling, consumer electronics, and skincare.
+- [About Us](https://cartnova.onrender.com/about): Brand story, mission, vision, and quality standards.
+- [Contact Us](https://cartnova.onrender.com/contact): Customer support details, Rajkot store location map, and contact inquiry form.
+- [Shopping Cart](https://cartnova.onrender.com/cart): Persistent cart management with subtotal, discount savings, and shipping calculation.
 
 ## Product Categories
 
-- [Men's Fashion](/categories/mens-fashion): Shirts, chinos, blazers, and outerwear.
-- [Women's Fashion](/categories/womens-fashion): Dresses, knitwear, palazzos, and artisanal ethnic sets.
-- [Electronics](/categories/electronics): Wireless ANC headphones, AMOLED smartwatches, speakers, and mechanical keyboards.
-- [Beauty & Personal Care](/categories/beauty-personal-care): Serums, matte lipsticks, hair care kits, and fragrances.
-- [Home & Living](/categories/home-living): Ergonomic LED lamps, handloom throws, ceramic planters, and soy candles.
-- [Shoes & Footwear](/categories/shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
-- [Accessories](/categories/accessories): Minimalist watches, leather totes, polarized sunglasses, and silk scarves.
-- [Kids Collection](/categories/kids-collection): Organic cotton apparel, rain boots, STEM building blocks, and backpacks.
+- [Men's Fashion](https://cartnova.onrender.com/categories/mens-fashion): Shirts, chinos, blazers, and outerwear.
+- [Women's Fashion](https://cartnova.onrender.com/categories/womens-fashion): Dresses, knitwear, palazzos, and artisanal ethnic sets.
+- [Electronics](https://cartnova.onrender.com/categories/electronics): Wireless ANC headphones, AMOLED smartwatches, speakers, and mechanical keyboards.
+- [Beauty & Personal Care](https://cartnova.onrender.com/categories/beauty-personal-care): Serums, matte lipsticks, hair care kits, and fragrances.
+- [Home & Living](https://cartnova.onrender.com/categories/home-living): Ergonomic LED lamps, handloom throws, ceramic planters, and soy candles.
+- [Shoes & Footwear](https://cartnova.onrender.com/categories/shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
+- [Accessories](https://cartnova.onrender.com/categories/accessories): Minimalist watches, leather totes, polarized sunglasses, and silk scarves.
+- [Kids Collection](https://cartnova.onrender.com/categories/kids-collection): Organic cotton apparel, rain boots, STEM building blocks, and backpacks.
 
-## Shipping & Payment Policies
+## Shipping, Policies & Contact
 
 - Free standard shipping on orders above ₹999 (₹99 flat shipping below ₹999).
 - Supports Cash on Delivery (COD) and Razorpay online payment integration (when configured).
-- Support email: shubhammarketing20@gmail.com
+- Flagship Store Address: Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India.
+- Business Hours: Mon – Sat, 9:00 AM – 8:00 PM IST.
+- Phone & WhatsApp: +91 9512309677 (`https://wa.me/919512309677`).
+- Support Email: shubhammarketing20@gmail.com
+- Google Business Profile: `https://business.google.com/n/3344759356347450019/searchprofile?hl=en-GB`
+- Facebook: `https://www.facebook.com/profile.php?id=61596858727622`
+- Instagram: `https://www.instagram.com/cartnova_20`

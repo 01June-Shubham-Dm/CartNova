@@ -3,14 +3,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Award, ShieldCheck, Sparkles, Truck, HeartHandshake, ArrowRight } from 'lucide-react';
 import SafeImage from '@/components/ui/SafeImage';
+import { buildOpenGraph } from '@/lib/utils';
+
+const ABOUT_TITLE = 'About Modern Fashion, Tech and Home Store';
+const ABOUT_DESC =
+  'Discover CartNova in Rajkot—our story, transparent pricing, curated quality standards, and reliable delivery across fashion, electronics, and home living.';
 
 export const metadata: Metadata = {
-  title: 'About Us',
-  description:
-    'Learn about CartNova — our story, mission, quality standards, and commitment to modern everyday shopping.',
+  title: ABOUT_TITLE,
+  description: ABOUT_DESC,
   alternates: {
     canonical: '/about',
   },
+  openGraph: buildOpenGraph(`${ABOUT_TITLE} | CartNova`, ABOUT_DESC, '/about'),
 };
 
 const VALUES = [

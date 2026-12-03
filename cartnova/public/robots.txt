@@ -5,4 +5,4 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /checkout/
 
-Sitemap: https://cartnova.store/sitemap.xml
+Sitemap: https://cartnova.onrender.com/sitemap.xml
