@@ -8,7 +8,7 @@ export const SITE_DESCRIPTION =
   'Shop CartNova Store for curated fashion, footwear, electronics, beauty, and home living essentials with special offers and fast express delivery.';
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://cartnova.onrender.com';
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://cartnova-g9ky.onrender.com';
 
 export const BUSINESS_INFO = {
   email: 'shubhammarketing20@gmail.com',

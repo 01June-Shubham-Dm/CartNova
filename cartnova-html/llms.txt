@@ -2,27 +2,27 @@
 
 > Your Style. Your Choice. Your Store.
 
-CartNova Store (`https://cartnova.onrender.com`) is a multi-category online store offering curated fashion, footwear, electronics, beauty & personal care, home & living, accessories, and kids collections with express delivery across India.
+CartNova Store (`https://cartnova-g9ky.onrender.com`) is a multi-category online store offering curated fashion, footwear, electronics, beauty & personal care, home & living, accessories, and kids collections with express delivery across India.
 
 ## Main Pages
 
-- [Home](https://cartnova.onrender.com/): Featured collections, trending highlights, special offers, best sellers, and new arrivals.
-- [Shop All](https://cartnova.onrender.com/shop.html): Full product catalog with instant search, category filters, price filtering, and sorting.
-- [Blog](https://cartnova.onrender.com/blog.html): Editorial guides on fashion essentials, home styling, consumer electronics, and daily skincare.
-- [About Us](https://cartnova.onrender.com/about.html): Brand story, quality standards, transparent pricing, and customer care in Rajkot.
-- [Contact Us](https://cartnova.onrender.com/contact.html): Customer support details, Rajkot flagship location map, and contact inquiry form.
-- [Shopping Cart](https://cartnova.onrender.com/cart.html): Cart summary with discount calculation and free express shipping threshold (₹999).
+- [Home](https://cartnova-g9ky.onrender.com/): Featured collections, trending highlights, special offers, best sellers, and new arrivals.
+- [Shop All](https://cartnova-g9ky.onrender.com/shop.html): Full product catalog with instant search, category filters, price filtering, and sorting.
+- [Blog](https://cartnova-g9ky.onrender.com/blog.html): Editorial guides on fashion essentials, home styling, consumer electronics, and daily skincare.
+- [About Us](https://cartnova-g9ky.onrender.com/about.html): Brand story, quality standards, transparent pricing, and customer care in Rajkot.
+- [Contact Us](https://cartnova-g9ky.onrender.com/contact.html): Customer support details, Rajkot flagship location map, and contact inquiry form.
+- [Shopping Cart](https://cartnova-g9ky.onrender.com/cart.html): Cart summary with discount calculation and free express shipping threshold (₹999).
 
 ## Product Categories
 
-- [Men's Fashion](https://cartnova.onrender.com/shop.html?category=mens-fashion): Oxford shirts, stretch chinos, leather jackets, and tailored blazers.
-- [Women's Fashion](https://cartnova.onrender.com/shop.html?category=womens-fashion): Maxi dresses, cashmere cardigans, crepe palazzos, and ethnic sets.
-- [Electronics](https://cartnova.onrender.com/shop.html?category=electronics): Wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards.
-- [Beauty & Personal Care](https://cartnova.onrender.com/shop.html?category=beauty-personal-care): Vitamin C serums, matte lipsticks, hair care kits, and fragrances.
-- [Home & Living](https://cartnova.onrender.com/shop.html?category=home-living): Task lamps, organic cotton throws, stoneware planters, and soy candles.
-- [Shoes & Footwear](https://cartnova.onrender.com/shop.html?category=shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
-- [Accessories](https://cartnova.onrender.com/shop.html?category=accessories): Minimalist watches, leather totes, polarized aviators, and silk scarves.
-- [Kids Collection](https://cartnova.onrender.com/shop.html?category=kids-collection): Organic cotton tees, rain boots, STEM building bricks, and kids daypacks.
+- [Men's Fashion](https://cartnova-g9ky.onrender.com/shop.html?category=mens-fashion): Oxford shirts, stretch chinos, leather jackets, and tailored blazers.
+- [Women's Fashion](https://cartnova-g9ky.onrender.com/shop.html?category=womens-fashion): Maxi dresses, cashmere cardigans, crepe palazzos, and ethnic sets.
+- [Electronics](https://cartnova-g9ky.onrender.com/shop.html?category=electronics): Wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards.
+- [Beauty & Personal Care](https://cartnova-g9ky.onrender.com/shop.html?category=beauty-personal-care): Vitamin C serums, matte lipsticks, hair care kits, and fragrances.
+- [Home & Living](https://cartnova-g9ky.onrender.com/shop.html?category=home-living): Task lamps, organic cotton throws, stoneware planters, and soy candles.
+- [Shoes & Footwear](https://cartnova-g9ky.onrender.com/shop.html?category=shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
+- [Accessories](https://cartnova-g9ky.onrender.com/shop.html?category=accessories): Minimalist watches, leather totes, polarized aviators, and silk scarves.
+- [Kids Collection](https://cartnova-g9ky.onrender.com/shop.html?category=kids-collection): Organic cotton tees, rain boots, STEM building bricks, and kids daypacks.
 
 ## Store Policies & Contact
 
