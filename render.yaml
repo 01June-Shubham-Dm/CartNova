@@ -14,3 +14,15 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400, stale-while-revalidate=604800
+      - path: /admin.html
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /cart.html
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /checkout.html
+        name: X-Robots-Tag
+        value: noindex, nofollow
