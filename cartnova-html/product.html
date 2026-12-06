@@ -10,10 +10,13 @@
     gtag('js', new Date());
   </script>
   <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <meta name="robots" id="robots-meta" content="noindex, follow" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>Shop Quality Fashion, Tech and Home Items — CartNova</title>
-  <meta name="description" content="View detailed specs, multiple photos, verified customer reviews, stock availability, and fast checkout options on curated CartNova store products." />
+  <meta name="description" id="meta-description" content="View detailed specs, multiple photos, verified customer reviews, stock availability, and fast checkout options on curated CartNova store products." />
   <link rel="canonical" id="canonical-link" href="https://cartnova-g9ky.onrender.com/product.html" />
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="CartNova" />
@@ -23,6 +26,10 @@
   <meta property="og:url" id="og-url" content="https://cartnova-g9ky.onrender.com/product.html" />
   <meta property="og:image" id="og-image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <meta property="og:image:alt" content="CartNova Product Preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="tw-title" content="Shop Quality Fashion, Tech and Home Items — CartNova" />
+  <meta name="twitter:description" id="tw-description" content="View detailed specs, multiple photos, verified customer reviews, stock availability, and fast checkout options on curated CartNova store products." />
+  <meta name="twitter:image" id="tw-image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -32,7 +39,10 @@
   <div id="site-header"></div>
 
   <main class="section">
-    <div class="container" id="product-container"></div>
+    <div class="container" id="product-container">
+      <h1 class="section-title">CartNova Product Catalogue</h1>
+      <p style="color:var(--muted);">Browse all products in the <a href="shop.html">CartNova Shop</a>.</p>
+    </div>
   </main>
 
   <div id="site-footer"></div>
@@ -45,19 +55,52 @@
     const slug = params.get("slug");
     const product = CartNova.DATA.products.find((p) => p.slug === slug) || CartNova.DATA.products[0];
 
-    document.title = `${product.name} — CartNova`;
+    document.title = `Buy ${product.name} Online | CartNova`;
     const canonicalEl = document.getElementById("canonical-link");
+    const robotsEl = document.getElementById("robots-meta");
+    const metaDescEl = document.getElementById("meta-description");
     if (canonicalEl && slug) {
-      const productUrl = `https://cartnova-g9ky.onrender.com/product.html?slug=${encodeURIComponent(product.slug)}`;
+      const cleanRel = CartNova.productHref(product.slug);
+      const isStaticSeeded = cleanRel.startsWith("products/");
+      const productUrl = `https://cartnova-g9ky.onrender.com/${cleanRel}`;
       canonicalEl.href = productUrl;
+      if (robotsEl && !isStaticSeeded) robotsEl.content = "index, follow, max-image-preview:large";
+      if (metaDescEl) metaDescEl.setAttribute("content", product.description);
       const ogTitle = document.getElementById("og-title");
       const ogDesc = document.getElementById("og-description");
       const ogUrl = document.getElementById("og-url");
       const ogImage = document.getElementById("og-image");
-      if (ogTitle) ogTitle.setAttribute("content", `${product.name} — CartNova`);
+      const twTitle = document.getElementById("tw-title");
+      const twDesc = document.getElementById("tw-description");
+      const twImage = document.getElementById("tw-image");
+      if (ogTitle) ogTitle.setAttribute("content", document.title);
       if (ogDesc) ogDesc.setAttribute("content", product.description);
       if (ogUrl) ogUrl.setAttribute("content", productUrl);
       if (ogImage && product.images && product.images[0]) ogImage.setAttribute("content", product.images[0]);
+      if (twTitle) twTitle.setAttribute("content", document.title);
+      if (twDesc) twDesc.setAttribute("content", product.description);
+      if (twImage && product.images && product.images[0]) twImage.setAttribute("content", product.images[0]);
+
+      const ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product.name,
+        "description": product.description,
+        "image": product.images || [],
+        "sku": String(product.id || product.slug).toUpperCase(),
+        "brand": { "@type": "Brand", "name": "CartNova" },
+        "offers": {
+          "@type": "Offer",
+          "url": productUrl,
+          "priceCurrency": "INR",
+          "price": String(CartNova.effectivePrice(product)),
+          "availability": Number(product.stock) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+        }
+      };
+      const ldScript = document.createElement("script");
+      ldScript.type = "application/ld+json";
+      ldScript.textContent = JSON.stringify(ld);
+      document.head.appendChild(ldScript);
     }
     const price = CartNova.effectivePrice(product);
     const pct = CartNova.discountPercent(product.price, product.discount_price);
@@ -70,25 +113,25 @@
     function render() {
       const thumbs = product.images.length > 1
         ? `<div style="display:flex;gap:10px;margin-top:12px;">
-            ${product.images.map((u, i) => `<img src="${u}" alt="${product.name}" onclick="selectImg(${i})" style="width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer;border:2px solid ${selectedImg === i ? "#111827" : "#e5e7eb"};" />`).join("")}
+            ${product.images.map((u, i) => `<img src="${u}" alt="${CartNova.escapeHtml(product.name)} preview ${i + 1}" width="72" height="72" loading="lazy" decoding="async" onclick="selectImg(${i})" style="width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer;border:2px solid ${selectedImg === i ? "#111827" : "#e5e7eb"};" />`).join("")}
            </div>`
         : "";
 
       document.getElementById("product-container").innerHTML = `
         <div style="font-size:12px;color:#6b7280;margin-bottom:20px;">
-          <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?category=${encodeURIComponent(product.category)}">${CartNova.categoryName(product.category)}</a> / <strong style="color:#111827;">${product.name}</strong>
+          <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="${CartNova.categoryHref(product.category)}">${CartNova.categoryName(product.category)}</a> / <strong style="color:#111827;">${CartNova.escapeHtml(product.name)}</strong>
         </div>
 
         <div class="grid-2" style="gap:44px;align-items:start;">
           <div>
             <div style="border-radius:24px;overflow:hidden;border:1px solid #e5e7eb;aspect-ratio:1/1;background:#f9fafb;">
-              <img id="main-product-img" src="${product.images[selectedImg]}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;" />
+              <img id="main-product-img" src="${product.images[selectedImg]}" alt="${CartNova.escapeHtml(product.name)} — ${CartNova.escapeHtml(CartNova.categoryName(product.category))} at CartNova Store" width="800" height="800" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             ${thumbs}
           </div>
 
           <div>
-            <a href="shop.html?category=${encodeURIComponent(product.category)}" class="pill">${CartNova.categoryName(product.category)}</a>
+            <a href="${CartNova.categoryHref(product.category)}" class="pill">${CartNova.categoryName(product.category)}</a>
             <h1 style="font-size:clamp(26px,3.5vw,38px);margin:14px 0 10px;line-height:1.15;">${product.name}</h1>
 
             <div class="price-row" style="margin:18px 0 20px;padding-bottom:20px;border-bottom:1px solid #e5e7eb;">

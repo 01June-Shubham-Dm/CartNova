@@ -3,7 +3,7 @@ import { getBlogPosts, getCategories, getProducts } from '@/lib/data';
 import { SITE_URL } from '@/lib/utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticDate = '2026-11-27T00:00:00.000Z';
+  const staticDate = '2026-12-06T00:00:00.000Z';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: staticDate, changeFrequency: 'daily', priority: 1.0 },

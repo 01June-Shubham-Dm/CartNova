@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { getCategories, getProducts } from '@/lib/data';
 import ShopFilters from '@/components/product/ShopFilters';
 import ProductCard from '@/components/product/ProductCard';
-import { buildOpenGraph } from '@/lib/utils';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildOpenGraph, buildTwitterCard, SITE_URL } from '@/lib/utils';
 
 const SHOP_TITLE = 'Shop Fashion, Electronics, Beauty and Deals';
 const SHOP_DESC =
@@ -16,6 +17,24 @@ export const metadata: Metadata = {
     canonical: '/shop',
   },
   openGraph: buildOpenGraph(`${SHOP_TITLE} | CartNova`, SHOP_DESC, '/shop'),
+  twitter: buildTwitterCard(`${SHOP_TITLE} | CartNova`, SHOP_DESC),
+};
+
+const shopJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${SHOP_TITLE} | CartNova`,
+  description: SHOP_DESC,
+  url: `${SITE_URL}/shop`,
+};
+
+const shopBreadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+  ],
 };
 
 interface ShopPageProps {
@@ -78,6 +97,8 @@ async function ShopContent({ searchParams }: ShopPageProps) {
 export default function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <JsonLd data={shopJsonLd} />
+      <JsonLd data={shopBreadcrumbJsonLd} />
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">
           Curated Catalog

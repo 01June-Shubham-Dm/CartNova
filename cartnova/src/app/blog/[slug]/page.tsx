@@ -38,6 +38,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       publishedTime: post.published_at || post.created_at,
       authors: [post.author_name],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | ${SITE_NAME}`,
+      description: post.excerpt,
+      images: post.featured_image ? [post.featured_image] : undefined,
+    },
   };
 }
 
@@ -146,6 +152,28 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
           className="article-prose max-w-none"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
+
+        <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6">
+          <h2 className="text-base font-bold text-gray-900">Explore Related Store Collections</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              { label: "Men's Fashion", href: '/categories/mens-fashion' },
+              { label: "Women's Fashion", href: '/categories/womens-fashion' },
+              { label: 'Electronics', href: '/categories/electronics' },
+              { label: 'Beauty & Personal Care', href: '/categories/beauty-personal-care' },
+              { label: 'Home & Living', href: '/categories/home-living' },
+              { label: 'Shop All Products', href: '/shop' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full border border-gray-200 bg-white px-4 py-1.5 text-xs font-medium text-gray-800 hover:border-gray-900 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
 
         <div className="mt-10 pt-6 border-t border-gray-200 flex items-center justify-between">
           <Link

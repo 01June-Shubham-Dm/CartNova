@@ -10,6 +10,9 @@
     gtag('js', new Date());
   </script>
   <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>CartNova Store — Shop Fashion, Electronics, Home Living</title>
@@ -23,10 +26,59 @@
   <meta property="og:url" content="https://cartnova-g9ky.onrender.com/" />
   <meta property="og:image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <meta property="og:image:alt" content="CartNova Store Logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CartNova Store — Shop Fashion, Electronics, Home Living" />
+  <meta name="twitter:description" content="Shop curated fashion, electronics, beauty, footwear, and home living essentials at CartNova Store in India. Free shipping over Rs 999 and easy COD." />
+  <meta name="twitter:image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://cartnova-g9ky.onrender.com/#organization",
+    "name": "CartNova",
+    "url": "https://cartnova-g9ky.onrender.com/",
+    "logo": "https://cartnova-g9ky.onrender.com/assets/logo.png",
+    "email": "shubhammarketing20@gmail.com",
+    "telephone": "+91-9512309677",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ajmera Shastri Nagar, Nana Mava Main Road",
+      "addressLocality": "Rajkot",
+      "addressRegion": "Gujarat",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61596858727622",
+      "https://www.instagram.com/cartnova_20",
+      "https://business.google.com/n/3344759356347450019/searchprofile?hl=en-GB"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://cartnova-g9ky.onrender.com/#website",
+    "url": "https://cartnova-g9ky.onrender.com/",
+    "name": "CartNova",
+    "description": "Your Style. Your Choice. Your Store. Curated fashion, electronics, beauty, and home living across India.",
+    "publisher": {
+      "@id": "https://cartnova-g9ky.onrender.com/#organization"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://cartnova-g9ky.onrender.com/shop.html?search={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -46,10 +98,10 @@
         </div>
         <div class="hero-visuals">
           <div class="hero-visual-card">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=750&fit=crop" alt="CartNova fashion edit" />
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=750&fit=crop" alt="CartNova curated fashion lookbook featuring tailored modern apparel" width="600" height="750" fetchpriority="high" decoding="async" />
           </div>
           <div class="hero-visual-card offset">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=750&fit=crop" alt="CartNova audio gear" />
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=750&fit=crop" alt="CartNova wireless over-ear headphones and studio tech collection" width="600" height="750" fetchpriority="high" decoding="async" />
           </div>
         </div>
       </div>
@@ -177,6 +229,23 @@
             <button type="submit" class="btn btn-primary">Subscribe →</button>
           </form>
         </div>
+        <div class="seo-crosslinks" style="margin-top:32px;">
+          <h2 class="seo-crosslinks-title">Explore Curated Collections &amp; Buying Guides</h2>
+          <ul class="seo-crosslinks-list">
+            <li><a href="categories/mens-fashion/">Men's Fashion</a></li>
+            <li><a href="categories/womens-fashion/">Women's Fashion</a></li>
+            <li><a href="categories/electronics/">Electronics</a></li>
+            <li><a href="categories/beauty-personal-care/">Beauty &amp; Care</a></li>
+            <li><a href="categories/home-living/">Home &amp; Living</a></li>
+            <li><a href="categories/shoes-footwear/">Shoes &amp; Footwear</a></li>
+            <li><a href="categories/accessories/">Accessories</a></li>
+            <li><a href="categories/kids-collection/">Kids Collection</a></li>
+            <li><a href="blog/10-wardrobe-essentials-2025/">Wardrobe Essentials Guide</a></li>
+            <li><a href="blog/style-home-on-budget/">Home Styling Guide</a></li>
+            <li><a href="blog/ultimate-guide-choosing-headphones/">Audio Buyer's Guide</a></li>
+            <li><a href="blog/5-skincare-mistakes/">Skincare Clarity Guide</a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -192,8 +261,8 @@
     document.getElementById("home-categories").innerHTML = categories
       .map(
         (c) => `
-        <a href="shop.html?category=${encodeURIComponent(c.slug)}" class="cat-card">
-          <img src="${c.image}" alt="${c.name}" loading="lazy" />
+        <a href="${CartNova.categoryHref(c.slug)}" class="cat-card">
+          <img src="${c.image}" alt="${CartNova.escapeHtml(c.name)} collection at CartNova Store" width="600" height="600" loading="lazy" decoding="async" />
           <div class="cat-card-body">
             <h3>${c.name}</h3>
             <span>Explore →</span>

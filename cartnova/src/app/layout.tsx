@@ -10,6 +10,7 @@ import WhatsAppFloat from '@/components/ui/WhatsAppFloat';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   buildOpenGraph,
+  buildTwitterCard,
   BUSINESS_INFO,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -29,17 +30,24 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: buildOpenGraph(SITE_TITLE, SITE_DESCRIPTION, '/'),
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/logo.png`],
+  twitter: buildTwitterCard(SITE_TITLE, SITE_DESCRIPTION),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   slogan: SITE_TAGLINE,
   url: SITE_URL,
@@ -59,6 +67,26 @@ const organizationJsonLd = {
     BUSINESS_INFO.instagram,
     BUSINESS_INFO.googleBusiness,
   ],
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/shop?search={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export default function RootLayout({
@@ -88,6 +116,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}
         </Script>
         <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <CartProvider>
           <Suspense
             fallback={

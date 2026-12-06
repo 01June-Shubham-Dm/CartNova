@@ -3,6 +3,12 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
+Disallow: /cart
+Disallow: /checkout
 Disallow: /checkout/
+Disallow: /auth/
+Disallow: /shop?*search=
+Disallow: /shop?*minPrice=
+Disallow: /shop?*maxPrice=
 
 Sitemap: https://cartnova-g9ky.onrender.com/sitemap.xml

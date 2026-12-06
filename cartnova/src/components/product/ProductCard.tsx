@@ -43,7 +43,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       >
         <SafeImage
           src={primaryImage}
-          alt={product.name}
+          alt={product.category?.name ? `${product.name} — ${product.category.name} at CartNova` : `${product.name} at CartNova`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="product-image object-cover"

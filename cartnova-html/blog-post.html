@@ -10,6 +10,9 @@
     gtag('js', new Date());
   </script>
   <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <meta name="robots" id="robots-meta" content="noindex, follow" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>Read Fashion, Tech and Living Articles — CartNova Blog</title>
@@ -22,7 +25,11 @@
   <meta property="og:description" id="og-description" content="Explore in-depth style guides, tech buying advice, clean skincare tips, and modern home living stories published on the official CartNova editorial blog." />
   <meta property="og:url" id="og-url" content="https://cartnova-g9ky.onrender.com/blog-post.html" />
   <meta property="og:image" id="og-image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
-  <meta property="og:image:alt" content="CartNova Journal Article" />
+  <meta property="og:image:alt" content="CartNova Editorial Blog" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="tw-title" content="Read Fashion, Tech and Living Articles — CartNova Blog" />
+  <meta name="twitter:description" id="tw-description" content="Explore in-depth style guides, tech buying advice, clean skincare tips, and modern home living stories published on the official CartNova editorial blog." />
+  <meta name="twitter:image" id="tw-image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -32,7 +39,10 @@
   <div id="site-header"></div>
 
   <main class="section">
-    <div class="container" style="max-width:860px;" id="post-root"></div>
+    <div class="container" style="max-width:860px;" id="post-root">
+      <h1 class="section-title">CartNova Editorial Blog</h1>
+      <p style="color:var(--muted);">Explore all guides on the <a href="blog.html">CartNova Blog</a>.</p>
+    </div>
   </main>
 
   <div id="site-footer"></div>
@@ -43,19 +53,51 @@
     CartNova.renderLayout("blog");
     const slug = new URLSearchParams(window.location.search).get("slug");
     const post = CartNova.DATA.blogPosts.find((p) => p.slug === slug) || CartNova.DATA.blogPosts[0];
-    document.title = `${post.title} — CartNova`;
+    document.title = `${post.title} | CartNova Blog`;
     const canonicalEl = document.getElementById("canonical-link");
+    const robotsEl = document.getElementById("robots-meta");
+    const metaDescEl = document.querySelector('meta[name="description"]');
     if (canonicalEl && slug) {
-      const postUrl = `https://cartnova-g9ky.onrender.com/blog-post.html?slug=${encodeURIComponent(post.slug)}`;
+      const cleanRel = CartNova.blogHref(post.slug);
+      const isStaticSeeded = cleanRel.startsWith("blog/");
+      const postUrl = `https://cartnova-g9ky.onrender.com/${cleanRel}`;
       canonicalEl.href = postUrl;
+      if (robotsEl && !isStaticSeeded) robotsEl.content = "index, follow, max-image-preview:large";
+      if (metaDescEl) metaDescEl.setAttribute("content", post.excerpt);
       const ogTitle = document.getElementById("og-title");
       const ogDesc = document.getElementById("og-description");
       const ogUrl = document.getElementById("og-url");
       const ogImage = document.getElementById("og-image");
-      if (ogTitle) ogTitle.setAttribute("content", `${post.title} — CartNova`);
+      const twTitle = document.getElementById("tw-title");
+      const twDesc = document.getElementById("tw-description");
+      const twImage = document.getElementById("tw-image");
+      if (ogTitle) ogTitle.setAttribute("content", document.title);
       if (ogDesc) ogDesc.setAttribute("content", post.excerpt);
       if (ogUrl) ogUrl.setAttribute("content", postUrl);
       if (ogImage && post.image) ogImage.setAttribute("content", post.image);
+      if (twTitle) twTitle.setAttribute("content", document.title);
+      if (twDesc) twDesc.setAttribute("content", post.excerpt);
+      if (twImage && post.image) twImage.setAttribute("content", post.image);
+
+      const ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.excerpt,
+        "image": [post.image],
+        "articleSection": post.category,
+        "author": { "@type": "Organization", "name": post.author || "CartNova Editorial" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CartNova",
+          "logo": { "@type": "ImageObject", "url": "https://cartnova-g9ky.onrender.com/assets/logo.png" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": postUrl }
+      };
+      const ldScript = document.createElement("script");
+      ldScript.type = "application/ld+json";
+      ldScript.textContent = JSON.stringify(ld);
+      document.head.appendChild(ldScript);
     }
 
     const related = CartNova.DATA.blogPosts.filter((p) => p.slug !== post.slug);
@@ -68,7 +110,7 @@
       <h1 style="font-size:clamp(28px,4vw,42px);margin:14px 0;line-height:1.15;">${post.title}</h1>
       <p style="font-size:14px;color:#6b7280;border-bottom:1px solid #e5e7eb;padding-bottom:16px;">By <strong style="color:#111827;">${post.author}</strong> • ${post.date}</p>
       <div style="border-radius:20px;overflow:hidden;margin:24px 0;border:1px solid #e5e7eb;">
-        <img src="${post.image}" alt="${post.title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;" />
+        <img src="${post.image}" alt="${CartNova.escapeHtml(post.title)} — CartNova ${CartNova.escapeHtml(post.category)} guide" width="1200" height="675" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;" />
       </div>
       <div style="font-size:16px;line-height:1.8;color:#374151;">${post.content}</div>
       <div style="margin-top:36px;padding-top:24px;border-top:1px solid #e5e7eb;">
@@ -76,7 +118,7 @@
       </div>
       <h2 style="margin:48px 0 18px;font-size:22px;">Related Articles</h2>
       <div class="grid-3">
-        ${related.map((r) => `<a href="blog-post.html?slug=${encodeURIComponent(r.slug)}" class="card" style="padding:14px;"><img src="${r.image}" alt="${r.title}" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;" /><strong style="font-size:14px;">${r.title}</strong></a>`).join("")}
+        ${related.map((r) => `<a href="${CartNova.blogHref(r.slug)}" class="card" style="padding:14px;"><img src="${r.image}" alt="${CartNova.escapeHtml(r.title)}" width="640" height="360" loading="lazy" decoding="async" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;" /><strong style="font-size:14px;">${CartNova.escapeHtml(r.title)}</strong></a>`).join("")}
       </div>
     `;
   </script>

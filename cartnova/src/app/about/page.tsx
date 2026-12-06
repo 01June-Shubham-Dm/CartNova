@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Award, ShieldCheck, Sparkles, Truck, HeartHandshake, ArrowRight } from 'lucide-react';
 import SafeImage from '@/components/ui/SafeImage';
-import { buildOpenGraph } from '@/lib/utils';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildOpenGraph, buildTwitterCard, SITE_URL } from '@/lib/utils';
 
 const ABOUT_TITLE = 'About Modern Fashion, Tech and Home Store';
 const ABOUT_DESC =
@@ -16,6 +17,16 @@ export const metadata: Metadata = {
     canonical: '/about',
   },
   openGraph: buildOpenGraph(`${ABOUT_TITLE} | CartNova`, ABOUT_DESC, '/about'),
+  twitter: buildTwitterCard(`${ABOUT_TITLE} | CartNova`, ABOUT_DESC),
+};
+
+const aboutBreadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'About CartNova', item: `${SITE_URL}/about` },
+  ],
 };
 
 const VALUES = [
@@ -48,6 +59,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <div className="bg-white">
+      <JsonLd data={aboutBreadcrumbJsonLd} />
       {/* Intro Hero */}
       <section className="border-b border-gray-200 bg-gray-50/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">

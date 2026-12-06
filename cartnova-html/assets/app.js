@@ -369,6 +369,36 @@
     });
   }
 
+  const BASE =
+    typeof window !== "undefined" && typeof window.CARTNOVA_BASE === "string"
+      ? window.CARTNOVA_BASE
+      : "";
+
+  const SEEDED_CATEGORY_SLUGS = new Set((SEED_DATA.categories || []).map((c) => c.slug));
+  const SEEDED_PRODUCT_SLUGS = new Set((SEED_DATA.products || []).map((p) => p.slug));
+  const SEEDED_BLOG_SLUGS = new Set((SEED_DATA.blogPosts || []).map((b) => b.slug));
+
+  function categoryHref(slug) {
+    if (SEEDED_CATEGORY_SLUGS.has(slug)) {
+      return `${BASE}categories/${encodeURIComponent(slug)}/`;
+    }
+    return `${BASE}shop.html?category=${encodeURIComponent(slug)}`;
+  }
+
+  function productHref(slug) {
+    if (SEEDED_PRODUCT_SLUGS.has(slug)) {
+      return `${BASE}products/${encodeURIComponent(slug)}/`;
+    }
+    return `${BASE}product.html?slug=${encodeURIComponent(slug)}`;
+  }
+
+  function blogHref(slug) {
+    if (SEEDED_BLOG_SLUGS.has(slug)) {
+      return `${BASE}blog/${encodeURIComponent(slug)}/`;
+    }
+    return `${BASE}blog-post.html?slug=${encodeURIComponent(slug)}`;
+  }
+
   function categoryName(slug) {
     const cat = DATA.categories.find((c) => c.slug === slug);
     return cat ? cat.name : slug;
@@ -381,16 +411,19 @@
     const outOfStock = Number(product.stock) <= 0;
     const safeName = escapeHtml(product.name);
     const safeCat = escapeHtml(categoryName(product.category));
+    const pUrl = productHref(product.slug);
+    const cUrl = categoryHref(product.category);
+    const altText = `${safeName} — ${safeCat} at CartNova Store`;
     return `
       <article class="product-card">
-        <a href="product.html?slug=${encodeURIComponent(product.slug)}" class="product-thumb">
-          <img src="${escapeHtml(img)}" alt="${safeName}" loading="lazy" />
+        <a href="${pUrl}" class="product-thumb">
+          <img src="${escapeHtml(img)}" alt="${altText}" width="400" height="400" loading="lazy" decoding="async" />
           ${pct > 0 ? `<span class="badge-discount">-${pct}%</span>` : ""}
           ${outOfStock ? `<span class="badge-soldout">Sold Out</span>` : ""}
         </a>
         <div class="product-body">
-          <a href="shop.html?category=${encodeURIComponent(product.category)}" class="product-cat">${safeCat}</a>
-          <a href="product.html?slug=${encodeURIComponent(product.slug)}" class="product-title">${safeName}</a>
+          <a href="${cUrl}" class="product-cat">${safeCat}</a>
+          <a href="${pUrl}" class="product-title">${safeName}</a>
           <div class="product-footer">
             <div class="price-row">
               <span class="price-current">${formatINR(price)}</span>
@@ -409,7 +442,7 @@
     const headerHost = document.getElementById("site-header");
     if (headerHost) {
       const catMenu = DATA.categories
-        .map((c) => `<a href="shop.html?category=${encodeURIComponent(c.slug)}"><span>${c.name}</span><span>→</span></a>`)
+        .map((c) => `<a href="${categoryHref(c.slug)}"><span>${escapeHtml(c.name)}</span><span>→</span></a>`)
         .join("");
 
       headerHost.innerHTML = `
@@ -421,7 +454,7 @@
               <a href="mailto:${DATA.brand.email}">${DATA.brand.email}</a>
             </div>
             <div class="announcement-promo">
-              Free express shipping on orders over ₹999 • <a href="shop.html?deals=true">Shop Special Offers</a>
+              Free express shipping on orders over ₹999 • <a href="${BASE}shop.html?deals=true">Shop Special Offers</a>
             </div>
           </div>
         </div>
@@ -429,28 +462,28 @@
           <div class="container nav-row">
             <div style="display:flex;align-items:center;gap:10px;">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
-              <a href="index.html" class="brand">
-                <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" />
+              <a href="${BASE}index.html" class="brand">
+                <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
             <nav class="nav-links" aria-label="Main navigation">
-              <a href="index.html" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
-              <a href="shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
+              <a href="${BASE}index.html" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
+              <a href="${BASE}shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
-                <a href="shop.html" class="nav-link">Categories ▾</a>
+                <a href="${BASE}shop.html" class="nav-link">Categories ▾</a>
                 <div class="nav-dropdown-menu">${catMenu}</div>
               </div>
-              <a href="blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
-              <a href="about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
-              <a href="contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
+              <a href="${BASE}blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
+              <a href="${BASE}about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
+              <a href="${BASE}contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
-              <a href="admin.html" class="admin-nav-btn ${activePage === "admin" ? "active" : ""}">Admin</a>
-              <a href="cart.html" class="cart-btn">
+              <a href="${BASE}admin.html" rel="nofollow" class="admin-nav-btn ${activePage === "admin" ? "active" : ""}">Admin</a>
+              <a href="${BASE}cart.html" rel="nofollow" class="cart-btn">
                 <span>Cart</span>
                 <span class="cart-count" data-cart-count>0</span>
               </a>
@@ -460,13 +493,13 @@
             <form id="mobile-search-form" style="margin-bottom:12px;">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
             </form>
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop All</a>
-            <a href="blog.html">Blog</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="cart.html">Shopping Cart</a>
-            <a href="admin.html">Admin Panel</a>
+            <a href="${BASE}index.html">Home</a>
+            <a href="${BASE}shop.html">Shop All</a>
+            <a href="${BASE}blog.html">Blog</a>
+            <a href="${BASE}about.html">About Us</a>
+            <a href="${BASE}contact.html">Contact Us</a>
+            <a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a>
+            <a href="${BASE}admin.html" rel="nofollow">Admin Panel</a>
           </div>
         </header>
       `;
@@ -484,7 +517,7 @@
           f.addEventListener("submit", (e) => {
             e.preventDefault();
             const q = inp.value.trim();
-            window.location.href = q ? `shop.html?search=${encodeURIComponent(q)}` : "shop.html";
+            window.location.href = q ? `${BASE}shop.html?search=${encodeURIComponent(q)}` : `${BASE}shop.html`;
           });
         }
       };
@@ -495,7 +528,7 @@
     const footerHost = document.getElementById("site-footer");
     if (footerHost) {
       const catLinks = DATA.categories
-        .map((c) => `<li><a href="shop.html?category=${encodeURIComponent(c.slug)}">${c.name}</a></li>`)
+        .map((c) => `<li><a href="${categoryHref(c.slug)}">${escapeHtml(c.name)}</a></li>`)
         .join("");
 
       footerHost.innerHTML = `
@@ -503,8 +536,8 @@
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="index.html" class="brand" style="color:#fff;">
-                  <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" />
+                <a href="${BASE}index.html" class="brand" style="color:#fff;">
+                  <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p style="color:#fff;font-weight:600;margin:14px 0 6px;font-size:14px;">${DATA.brand.tagline}</p>
@@ -517,23 +550,23 @@
                 </div>
               </div>
               <div>
-                <h3 class="footer-title">Shop Categories</h3>
+                <h2 class="footer-title">Shop Categories</h2>
                 <ul class="footer-list">${catLinks}</ul>
               </div>
               <div>
-                <h3 class="footer-title">Useful Links</h3>
+                <h2 class="footer-title">Useful Links</h2>
                 <ul class="footer-list">
-                  <li><a href="shop.html">All Products</a></li>
-                  <li><a href="shop.html?deals=true">Special Offers</a></li>
-                  <li><a href="blog.html">Editorial Blog</a></li>
-                  <li><a href="about.html">About CartNova</a></li>
-                  <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="cart.html">Shopping Cart</a></li>
-                  <li><a href="admin.html">Admin Panel</a></li>
+                  <li><a href="${BASE}shop.html">All Products</a></li>
+                  <li><a href="${BASE}shop.html?deals=true">Special Offers</a></li>
+                  <li><a href="${BASE}blog.html">Editorial Blog</a></li>
+                  <li><a href="${BASE}about.html">About CartNova</a></li>
+                  <li><a href="${BASE}contact.html">Contact Us</a></li>
+                  <li><a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a></li>
+                  <li><a href="${BASE}admin.html" rel="nofollow">Admin Panel</a></li>
                 </ul>
               </div>
               <div>
-                <h3 class="footer-title">Contact Us</h3>
+                <h2 class="footer-title">Contact Us</h2>
                 <ul class="footer-list" style="color:#9ca3af;">
                   <li>${DATA.brand.address}</li>
                   <li><a href="tel:${DATA.brand.phone.replace(/\s+/g, "")}">${DATA.brand.phone}</a></li>
@@ -568,10 +601,14 @@
   }
 
   window.CartNova = {
+    BASE,
     DATA,
     Store,
     escapeHtml,
     slugify,
+    categoryHref,
+    productHref,
+    blogHref,
     getCart,
     addToCart,
     updateQty,

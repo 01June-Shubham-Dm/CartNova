@@ -38,6 +38,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       description: product.description.slice(0, 160),
       images: [{ url: image, alt: product.name }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | ${SITE_NAME}`,
+      description: product.description.slice(0, 160),
+      images: [image],
+    },
   };
 }
 
@@ -62,7 +68,9 @@ async function ProductContent({ params }: ProductPageProps) {
     '@type': 'Product',
     name: product.name,
     description: product.description,
+    sku: product.id,
     image: (product.images || []).map((img) => img.url),
+    ...(product.category?.name ? { category: product.category.name } : {}),
     brand: {
       '@type': 'Brand',
       name: SITE_NAME,
@@ -72,6 +80,7 @@ async function ProductContent({ params }: ProductPageProps) {
       url: productUrl,
       priceCurrency: 'INR',
       price: effectivePrice,
+      itemCondition: 'https://schema.org/NewCondition',
       availability:
         product.stock > 0
           ? 'https://schema.org/InStock'

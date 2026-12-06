@@ -1473,3 +1473,82 @@ button, input, select, textarea {
   .promo-banner { padding: 26px; }
   .admin-topbar, .admin-main { padding-left: 16px; padding-right: 16px; }
 }
+
+
+/* SEO Breadcrumb & Internal Linking Helpers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.breadcrumb-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumb-nav span[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.seo-crosslinks {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fafafa;
+}
+
+.seo-crosslinks-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.seo-crosslinks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seo-crosslinks-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.seo-crosslinks-list a:hover {
+  border-color: var(--text);
+}

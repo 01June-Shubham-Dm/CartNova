@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { getBlogCategories, getBlogPosts } from '@/lib/data';
-import { buildOpenGraph, formatDate, PLACEHOLDER_BLOG } from '@/lib/utils';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildOpenGraph, buildTwitterCard, formatDate, PLACEHOLDER_BLOG, SITE_URL } from '@/lib/utils';
 import SafeImage from '@/components/ui/SafeImage';
 
 const BLOG_TITLE = 'Lifestyle, Tech and Fashion Buying Guides';
@@ -17,6 +18,24 @@ export const metadata: Metadata = {
     canonical: '/blog',
   },
   openGraph: buildOpenGraph(`${BLOG_TITLE} | CartNova`, BLOG_DESC, '/blog'),
+  twitter: buildTwitterCard(`${BLOG_TITLE} | CartNova`, BLOG_DESC),
+};
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${BLOG_TITLE} | CartNova`,
+  description: BLOG_DESC,
+  url: `${SITE_URL}/blog`,
+};
+
+const blogBreadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+  ],
 };
 
 interface BlogPageProps {
@@ -135,6 +154,8 @@ async function BlogContent({ searchParams }: BlogPageProps) {
 export default function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <JsonLd data={blogJsonLd} />
+      <JsonLd data={blogBreadcrumbJsonLd} />
       <div className="max-w-2xl mb-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">
           CartNova Journal

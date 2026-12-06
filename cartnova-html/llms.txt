@@ -1,37 +1,67 @@
-# CartNova Store
+# CartNova
 
-> Your Style. Your Choice. Your Store.
-
-CartNova Store (`https://cartnova-g9ky.onrender.com`) is a multi-category online store offering curated fashion, footwear, electronics, beauty & personal care, home & living, accessories, and kids collections with express delivery across India.
-
-## Main Pages
-
-- [Home](https://cartnova-g9ky.onrender.com/): Featured collections, trending highlights, special offers, best sellers, and new arrivals.
-- [Shop All](https://cartnova-g9ky.onrender.com/shop.html): Full product catalog with instant search, category filters, price filtering, and sorting.
-- [Blog](https://cartnova-g9ky.onrender.com/blog.html): Editorial guides on fashion essentials, home styling, consumer electronics, and daily skincare.
-- [About Us](https://cartnova-g9ky.onrender.com/about.html): Brand story, quality standards, transparent pricing, and customer care in Rajkot.
-- [Contact Us](https://cartnova-g9ky.onrender.com/contact.html): Customer support details, Rajkot flagship location map, and contact inquiry form.
-- [Shopping Cart](https://cartnova-g9ky.onrender.com/cart.html): Cart summary with discount calculation and free express shipping threshold (₹999).
-
-## Product Categories
-
-- [Men's Fashion](https://cartnova-g9ky.onrender.com/shop.html?category=mens-fashion): Oxford shirts, stretch chinos, leather jackets, and tailored blazers.
-- [Women's Fashion](https://cartnova-g9ky.onrender.com/shop.html?category=womens-fashion): Maxi dresses, cashmere cardigans, crepe palazzos, and ethnic sets.
-- [Electronics](https://cartnova-g9ky.onrender.com/shop.html?category=electronics): Wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards.
-- [Beauty & Personal Care](https://cartnova-g9ky.onrender.com/shop.html?category=beauty-personal-care): Vitamin C serums, matte lipsticks, hair care kits, and fragrances.
-- [Home & Living](https://cartnova-g9ky.onrender.com/shop.html?category=home-living): Task lamps, organic cotton throws, stoneware planters, and soy candles.
-- [Shoes & Footwear](https://cartnova-g9ky.onrender.com/shop.html?category=shoes-footwear): Canvas sneakers, Chelsea boots, running shoes, and block heels.
-- [Accessories](https://cartnova-g9ky.onrender.com/shop.html?category=accessories): Minimalist watches, leather totes, polarized aviators, and silk scarves.
-- [Kids Collection](https://cartnova-g9ky.onrender.com/shop.html?category=kids-collection): Organic cotton tees, rain boots, STEM building bricks, and kids daypacks.
+> CartNova is an Indian curated lifestyle, fashion, electronics, and home goods store based in Rajkot, Gujarat, India. Orders ship nationwide with free express delivery over ₹999 (₹99 flat shipping below ₹999) and support Razorpay UPI/Cards as well as Cash on Delivery (COD).
 
 ## Store Policies & Contact
+- Storefront URL: https://cartnova-g9ky.onrender.com/
+- Address: Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat
+- Phone / WhatsApp: +91 9512309677
+- Email: shubhammarketing20@gmail.com
+- Support Hours: Mon – Sat, 9:00 AM – 8:00 PM IST
 
-- Free express shipping on orders above ₹999 (₹99 flat shipping below ₹999).
-- Cash on Delivery (COD) and Razorpay online payment ready.
-- Flagship Store Address: Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India.
-- Business Hours: Mon – Sat, 9:00 AM – 8:00 PM IST.
-- Phone & WhatsApp: +91 9512309677 (`https://wa.me/919512309677`).
-- Support Email: shubhammarketing20@gmail.com
-- Google Business Profile: `https://business.google.com/n/3344759356347450019/searchprofile?hl=en-GB`
-- Facebook: `https://www.facebook.com/profile.php?id=61596858727622`
-- Instagram: `https://www.instagram.com/cartnova_20`
+## Core Pages
+- [Homepage](https://cartnova-g9ky.onrender.com/): Featured products, bestsellers, and curated collections
+- [Shop Catalog](https://cartnova-g9ky.onrender.com/shop.html): Filterable catalog of all 32 products across 8 categories
+- [Editorial Blog](https://cartnova-g9ky.onrender.com/blog.html): Style, home decor, skincare, and audio guides
+- [About CartNova](https://cartnova-g9ky.onrender.com/about.html): Brand story, mission, and quality commitments
+- [Contact Us](https://cartnova-g9ky.onrender.com/contact.html): Customer support details and store location
+
+## Categories (8)
+- [Men's Fashion](https://cartnova-g9ky.onrender.com/categories/mens-fashion/): Tailored shirts, structured outerwear, and everyday menswear essentials.
+- [Women's Fashion](https://cartnova-g9ky.onrender.com/categories/womens-fashion/): Refined silhouettes, effortless dresses, and modern wardrobe staples.
+- [Electronics](https://cartnova-g9ky.onrender.com/categories/electronics/): Precision audio, smart wearables, and next-gen desktop gear.
+- [Beauty & Personal Care](https://cartnova-g9ky.onrender.com/categories/beauty-personal-care/): Clean skincare serums, botanical hair care, and signature fragrances.
+- [Home & Living](https://cartnova-g9ky.onrender.com/categories/home-living/): Architectural lighting, tactile textiles, and minimalist ceramics.
+- [Shoes & Footwear](https://cartnova-g9ky.onrender.com/categories/shoes-footwear/): Handcrafted boots, crisp sneakers, and performance runners.
+- [Accessories](https://cartnova-g9ky.onrender.com/categories/accessories/): Minimalist timepieces, leather carryalls, and polarized eyewear.
+- [Kids Collection](https://cartnova-g9ky.onrender.com/categories/kids-collection/): Play-ready organic apparel, backpacks, and creative building sets.
+
+## Products (32)
+- [Classic Oxford Shirt](https://cartnova-g9ky.onrender.com/products/classic-oxford-shirt/) (Men's Fashion, ₹1,899): Breathable 100% combed cotton Oxford shirt with a crisp button-down collar. Tailored silhouette designed for effortless desk-to-dinner versatility.
+- [Slim Fit Stretch Chinos](https://cartnova-g9ky.onrender.com/products/slim-fit-chinos/) (Men's Fashion, ₹1,499): Tailored stretch cotton twill chinos offering unrestricted mobility and a clean modern taper from knee to ankle.
+- [Full-Grain Leather Bomber](https://cartnova-g9ky.onrender.com/products/leather-bomber-jacket/) (Men's Fashion, ₹6,999): Supple full-grain leather bomber jacket featuring quilted satin lining, brushed metal zippers, and ribbed cuffs.
+- [Tailored Navy Wool Blazer](https://cartnova-g9ky.onrender.com/products/formal-blazer-navy/) (Men's Fashion, ₹4,499): Two-button structured navy blazer cut from fine Australian wool blend with breathable half-canvas construction.
+- [Botanical Floral Maxi Dress](https://cartnova-g9ky.onrender.com/products/floral-maxi-dress/) (Women's Fashion, ₹2,799): Flowing viscose-georgette maxi dress adorned with a muted botanical print, adjustable waist tie, and subtle side slit.
+- [Pure Cashmere Crew Cardigan](https://cartnova-g9ky.onrender.com/products/cashmere-cardigan/) (Women's Fashion, ₹3,999): Featherlight Mongolian cashmere cardigan with horn buttons and fine rib-knit trim for effortless layering.
+- [High-Waist Crepe Palazzo](https://cartnova-g9ky.onrender.com/products/high-waist-palazzo-pants/) (Women's Fashion, ₹1,799): Fluid wide-leg trousers tailored from wrinkle-resistant matte crepe with concealed side zip and deep pockets.
+- [Chikankari Embroidered Kurti Set](https://cartnova-g9ky.onrender.com/products/embroidered-kurti-set/) (Women's Fashion, ₹2,999): Artisanal hand-embroidered cotton kurti paired with tailored straight trousers and a sheer organza dupatta.
+- [Studio ANC Wireless Headphones](https://cartnova-g9ky.onrender.com/products/wireless-nc-headphones/) (Electronics, ₹9,999): Flagship over-ear wireless headphones with hybrid active noise cancellation, 36-hour battery life, and memory-foam earcups.
+- [Pulse AMOLED Fitness Watch](https://cartnova-g9ky.onrender.com/products/smart-fitness-watch/) (Electronics, ₹5,999): Ultra-bright 1.43" AMOLED smartwatch featuring dual-band GPS, 24/7 heart rate & SpO2 tracking, and 10-day battery.
+- [Acoustic 360 Bluetooth Speaker](https://cartnova-g9ky.onrender.com/products/portable-bt-speaker/) (Electronics, ₹3,499): IPX7 waterproof portable speaker delivering rich 360-degree acoustics, deep bass radiator, and 14-hour USB-C playback.
+- [Tactile Pro Mechanical Keyboard](https://cartnova-g9ky.onrender.com/products/mechanical-gaming-keyboard/) (Electronics, ₹5,499): CNC-machined aluminum 75% wireless mechanical keyboard with hot-swappable tactile switches and double-shot PBT keycaps.
+- [Radiance 15% Vitamin C Serum](https://cartnova-g9ky.onrender.com/products/vitamin-c-serum/) (Beauty & Personal Care, ₹999): Stabilized L-ascorbic acid facial serum enriched with ferulic acid and hyaluronic complex for visibly brighter, firmer skin.
+- [Velvet Matte Lip Quartet](https://cartnova-g9ky.onrender.com/products/matte-lipstick-collection/) (Beauty & Personal Care, ₹1,499): Curated set of four weightless, vitamin-E infused matte lipsticks spanning nude rose to deep crimson.
+- [Botanical Argan Hair Ritual](https://cartnova-g9ky.onrender.com/products/premium-hair-care-kit/) (Beauty & Personal Care, ₹1,799): Complete four-step sulfate-free hair restoration ritual formulated with cold-pressed Moroccan argan oil and vegan keratin.
+- [Noir Amber Eau de Parfum](https://cartnova-g9ky.onrender.com/products/luxury-perfume-noir/) (Beauty & Personal Care, ₹2,999): Small-batch 100ml extrait de parfum opening with bergamot spice over warm smoked oud, ambergris, and Madagascar vanilla.
+- [Architect LED Task Lamp](https://cartnova-g9ky.onrender.com/products/ergonomic-desk-lamp/) (Home & Living, ₹2,299): Matte anodized aluminum desk lamp with stepless dimming, 3 color temperatures, and integrated wireless charging base.
+- [Handloom Organic Cotton Throw](https://cartnova-g9ky.onrender.com/products/handwoven-cotton-throw/) (Home & Living, ₹1,499): Breathable textured herringbone throw blanket handwoven from unbleached organic cotton with knotted fringe.
+- [Matte Stoneware Planter Trio](https://cartnova-g9ky.onrender.com/products/ceramic-planter-set/) (Home & Living, ₹1,299): Set of three kiln-fired ceramic planters in chalk, slate, and terracotta finishes complete with natural bamboo drainage trays.
+- [Botanical Soy Candle Quartet](https://cartnova-g9ky.onrender.com/products/scented-candle-collection/) (Home & Living, ₹1,099): Hand-poured 100% soy wax apothecary candles scented with French lavender, cedarwood, eucalyptus, and sandalwood.
+- [Court Classic Canvas Sneakers](https://cartnova-g9ky.onrender.com/products/white-canvas-sneakers/) (Shoes & Footwear, ₹2,299): Minimalist low-top sneakers in heavyweight organic canvas with vulcanized rubber cupsole and OrthoLite cushioned footbed.
+- [Artisan Suede Chelsea Boots](https://cartnova-g9ky.onrender.com/products/leather-chelsea-boots/) (Shoes & Footwear, ₹5,499): Hand-lasted water-repellent suede Chelsea boots built on a stitched Goodyear welt sole for decades of wear.
+- [Velocity Knit Running Shoes](https://cartnova-g9ky.onrender.com/products/running-shoes-pro/) (Shoes & Footwear, ₹3,999): Engineered breathable Flyknit runners with nitrogen-infused midsole foam and high-abrasion carbon rubber outsole.
+- [Sculpted Suede Block Heels](https://cartnova-g9ky.onrender.com/products/womens-block-heels/) (Shoes & Footwear, ₹2,799): Architectural square-toe block heel sandals wrapped in butter-soft goat suede with memory-padded leather insoles.
+- [Chrono Minimalist Silver Watch](https://cartnova-g9ky.onrender.com/products/minimalist-watch-silver/) (Accessories, ₹4,499): 38mm surgical-grade stainless steel dress watch powered by Japanese Miyota movement under scratch-proof sapphire crystal.
+- [Structured Pebble Leather Tote](https://cartnova-g9ky.onrender.com/products/leather-tote-bag/) (Accessories, ₹3,499): Everyday structured carryall crafted from full-grain pebbled leather with padded 15-inch laptop sleeve and zip top.
+- [Polarized Titanium Aviators](https://cartnova-g9ky.onrender.com/products/aviator-sunglasses/) (Accessories, ₹1,899): Featherweight titanium frame aviators fitted with anti-reflective CR-39 polarized lenses offering 100% UVA/UVB protection.
+- [Hand-Rolled Mulberry Silk Scarf](https://cartnova-g9ky.onrender.com/products/silk-scarf-print/) (Accessories, ₹1,499): 100% 16-momme mulberry silk square scarf finished with hand-rolled edges and heritage archival motif.
+- [Organic Dino Graphic Tee Pack](https://cartnova-g9ky.onrender.com/products/dino-print-tshirt-set/) (Kids Collection, ₹999): Trio of ultra-soft GOTS-certified organic cotton jersey tees with water-based prints. Pre-shrunk for everyday play.
+- [All-Weather Kids Rain Boots](https://cartnova-g9ky.onrender.com/products/kids-rain-boots/) (Kids Collection, ₹1,099): Natural vulcanized rubber rain boots with easy-grab pull handles, fleece lining, and high-grip lugged soles.
+- [Creative Architect 500pc Blocks](https://cartnova-g9ky.onrender.com/products/building-blocks-500pc/) (Kids Collection, ₹1,899): 500-piece interlocking STEM building brick kit with idea booklet and snap-lid storage box. Safe BPA-free ABS.
+- [Explorer Kids Daypack](https://cartnova-g9ky.onrender.com/products/kids-backpack-animal/) (Kids Collection, ₹1,299): Ergonomic water-resistant kids school backpack with reflective chest strap, insulated lunch pocket, and wipe-clean lining.
+
+## Editorial Guides (4)
+- [10 Must-Have Wardrobe Essentials for Modern Minimalists](https://cartnova-g9ky.onrender.com/blog/10-wardrobe-essentials-2025/): Build a versatile capsule wardrobe with timeless pieces designed for effortless daily styling.
+- [How to Style a Calm, Editorial Home on a Budget](https://cartnova-g9ky.onrender.com/blog/style-home-on-budget/): Transform your apartment into a warm, intentional sanctuary with smart lighting, textures, and greenery.
+- [The Complete Buyer's Guide to Noise-Cancelling Audio](https://cartnova-g9ky.onrender.com/blog/ultimate-guide-choosing-headphones/): Everything you need to know about ANC drivers, battery endurance, and wireless codecs before upgrading.
+- [5 Daily Skincare Habits That Transform Skin Clarity](https://cartnova-g9ky.onrender.com/blog/5-skincare-mistakes/): Stop overloading your routine—learn the five dermatologist-backed principles for radiant, resilient skin.

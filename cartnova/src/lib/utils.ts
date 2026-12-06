@@ -140,3 +140,16 @@ export function buildOpenGraph(title: string, description: string, path = '/') {
     ],
   };
 }
+
+export function buildTwitterCard(
+  title: string,
+  description: string,
+  image = `${SITE_URL}/logo.png`
+) {
+  return {
+    card: 'summary_large_image' as const,
+    title,
+    description,
+    images: [image],
+  };
+}

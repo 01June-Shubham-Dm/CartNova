@@ -10,6 +10,9 @@
     gtag('js', new Date());
   </script>
   <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>Lifestyle, Tech and Fashion Buying Guides | CartNova</title>
@@ -23,10 +26,34 @@
   <meta property="og:url" content="https://cartnova-g9ky.onrender.com/blog.html" />
   <meta property="og:image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <meta property="og:image:alt" content="CartNova Store Logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lifestyle, Tech and Fashion Buying Guides | CartNova" />
+  <meta name="twitter:description" content="Explore CartNova editorial style guides, home decor tips, tech buyer advice, and skincare essentials crafted for modern Indian shoppers." />
+  <meta name="twitter:image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://cartnova-g9ky.onrender.com/blog.html#blog",
+    "url": "https://cartnova-g9ky.onrender.com/blog.html",
+    "name": "Lifestyle, Tech and Fashion Buying Guides | CartNova",
+    "isPartOf": { "@id": "https://cartnova-g9ky.onrender.com/#website" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cartnova-g9ky.onrender.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://cartnova-g9ky.onrender.com/blog.html" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -35,7 +62,13 @@
     <div class="container">
       <div style="margin-bottom:28px;">
         <p class="eyebrow">CartNova Journal</p>
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Blog</span>
+        </nav>
         <h1 class="section-title">Style, Living &amp; Tech Stories</h1>
+        <h2 class="visually-hidden">Editorial Articles</h2>
         <p style="color:#4b5563;margin:6px 0 0;">Practical styling guides, buying advice, and everyday inspiration curated by our editors.</p>
       </div>
 
@@ -63,14 +96,14 @@
         .map(
           (p) => `
           <article class="product-card">
-            <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
-              <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" />
+            <a href="${CartNova.blogHref(p.slug)}" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
+              <img src="${p.image}" alt="${CartNova.escapeHtml(p.title)} — CartNova ${CartNova.escapeHtml(p.category)} guide" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
             </a>
             <div class="product-body">
               <span class="product-cat" style="color:#0284c7;">${p.category} • ${p.date}</span>
-              <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" class="product-title" style="font-size:18px;margin:8px 0;">${p.title}</a>
+              <a href="${CartNova.blogHref(p.slug)}" class="product-title" style="font-size:18px;margin:8px 0;">${CartNova.escapeHtml(p.title)}</a>
               <p style="font-size:13px;color:#4b5563;margin:0 0 14px;flex:1;">${p.excerpt}</p>
-              <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" style="font-size:13px;font-weight:700;">Read More →</a>
+              <a href="${CartNova.blogHref(p.slug)}" style="font-size:13px;font-weight:700;">Read More →</a>
             </div>
           </article>
         `

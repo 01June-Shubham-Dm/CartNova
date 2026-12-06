@@ -40,6 +40,12 @@ export async function generateMetadata({
       description: category.description,
       images: category.image_url ? [{ url: category.image_url }] : undefined,
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${category.name} | CartNova`,
+      description: category.description || `Shop ${category.name} at CartNova.`,
+      images: category.image_url ? [category.image_url] : undefined,
+    },
   };
 }
 
@@ -74,9 +80,28 @@ async function CategoryContent({ params, searchParams }: CategoryPageProps) {
     ],
   };
 
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${displayName} — CartNova`,
+    description: category?.description || `Shop curated ${displayName} at CartNova.`,
+    url: `${SITE_URL}/categories/${slug}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        url: `${SITE_URL}/shop/${item.slug}`,
+      })),
+    },
+  };
+
   return (
     <>
       <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={collectionJsonLd} />
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 mb-6">

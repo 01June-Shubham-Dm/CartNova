@@ -1,0 +1,974 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, "..");
+const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
+const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
+
+const SITE_URL = "https://cartnova-g9ky.onrender.com";
+const LASTMOD = "2026-12-06";
+const GTM_ID = "GTM-NMZ5VW3K";
+const ADSENSE_CLIENT = "ca-pub-9041728530401183";
+
+const BLOG_CATEGORY_MAP = {
+  "10-wardrobe-essentials-2025": [
+    "mens-fashion",
+    "womens-fashion",
+    "shoes-footwear",
+    "accessories",
+  ],
+  "style-home-on-budget": ["home-living"],
+  "ultimate-guide-choosing-headphones": ["electronics"],
+  "5-skincare-mistakes": ["beauty-personal-care"],
+};
+
+const CATEGORY_BLOG_MAP = {
+  "mens-fashion": "10-wardrobe-essentials-2025",
+  "womens-fashion": "10-wardrobe-essentials-2025",
+  "shoes-footwear": "10-wardrobe-essentials-2025",
+  accessories: "10-wardrobe-essentials-2025",
+  "kids-collection": "10-wardrobe-essentials-2025",
+  "home-living": "style-home-on-budget",
+  electronics: "ultimate-guide-choosing-headphones",
+  "beauty-personal-care": "5-skincare-mistakes",
+};
+
+function loadCatalogData() {
+  const code = fs.readFileSync(DATA_PATH, "utf8");
+  const context = { window: {} };
+  vm.runInNewContext(code, context);
+  const data = context.window.CARTNOVA_DATA;
+  if (!data || !Array.isArray(data.categories) || !Array.isArray(data.products)) {
+    throw new Error("Unable to load window.CARTNOVA_DATA from cartnova-html/assets/data.js");
+  }
+  return data;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatINR(amount) {
+  return "₹" + Number(amount || 0).toLocaleString("en-IN");
+}
+
+function effectivePrice(product) {
+  if (
+    product.discount_price &&
+    Number(product.discount_price) > 0 &&
+    Number(product.discount_price) < Number(product.price)
+  ) {
+    return Number(product.discount_price);
+  }
+  return Number(product.price);
+}
+
+function discountPercent(price, discountPrice) {
+  if (!discountPrice || discountPrice <= 0 || discountPrice >= price) return 0;
+  return Math.round(((price - discountPrice) / price) * 100);
+}
+
+function fitTitle(primary, suffix = " | CartNova") {
+  const full = `${primary}${suffix}`;
+  if (full.length <= 64) return full;
+  const maxPrimary = 64 - suffix.length;
+  const cut = primary.slice(0, Math.max(20, maxPrimary));
+  const lastSpace = cut.lastIndexOf(" ");
+  const clean = lastSpace > 15 ? cut.slice(0, lastSpace) : cut;
+  return `${clean}${suffix}`;
+}
+
+function fitDescription(primary, extra = "Shop online at CartNova India with free express delivery over ₹999.") {
+  const cleanPrimary = String(primary || "").replace(/\s+/g, " ").trim();
+  if (cleanPrimary.length >= 120 && cleanPrimary.length <= 160) {
+    return cleanPrimary;
+  }
+  let combined = cleanPrimary.endsWith(".") ? `${cleanPrimary} ${extra}` : `${cleanPrimary}. ${extra}`;
+  if (combined.length < 120) {
+    combined += " COD and UPI supported.";
+  }
+  if (combined.length <= 160) {
+    return combined;
+  }
+  const sliced = combined.slice(0, 157);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 115 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s-]+$/, "") + ".";
+}
+
+function parseDateToISO(dateStr) {
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return LASTMOD;
+  return parsed.toISOString().slice(0, 10);
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj, null, 2).replace(/<\//g, "<\\/");
+}
+
+function renderHead({
+  base,
+  title,
+  description,
+  canonicalUrl,
+  ogType = "website",
+  ogImage,
+  jsonLdItems = [],
+  extraMeta = "",
+}) {
+  const jsonLdScripts = jsonLdItems
+    .map(
+      (item) =>
+        `  <script type="application/ld+json">\n${safeJsonLd(item)}\n  </script>`
+    )
+    .join("\n");
+
+  return `<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','${GTM_ID}');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="google-adsense-account" content="${ADSENSE_CLIENT}" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="${base}assets/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${base}assets/apple-touch-icon.png" />
+  <meta property="og:type" content="${escapeHtml(ogType)}" />
+  <meta property="og:site_name" content="CartNova" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:image" content="${escapeHtml(ogImage)}" />
+${extraMeta}  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
+  <link rel="stylesheet" href="${base}assets/styles.css" />
+${jsonLdScripts}
+</head>`;
+}
+
+function renderGtmNoScript() {
+  return `  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->`;
+}
+
+function renderStaticProductCard(product, categoryMap, base) {
+  const pct = discountPercent(product.price, product.discount_price);
+  const price = effectivePrice(product);
+  const img = (product.images && product.images[0]) || `${SITE_URL}/assets/logo.png`;
+  const outOfStock = Number(product.stock) <= 0;
+  const catName = categoryMap.get(product.category)?.name || product.category;
+  const safeName = escapeHtml(product.name);
+  const safeCat = escapeHtml(catName);
+  const pHref = `${base}products/${encodeURIComponent(product.slug)}/`;
+  const cHref = `${base}categories/${encodeURIComponent(product.category)}/`;
+  const altText = `${safeName} — ${safeCat} at CartNova Store`;
+
+  return `          <article class="product-card">
+            <a href="${pHref}" class="product-thumb">
+              <img src="${escapeHtml(img)}" alt="${altText}" width="400" height="400" loading="lazy" decoding="async" />
+              ${pct > 0 ? `<span class="badge-discount">-${pct}%</span>` : ""}
+              ${outOfStock ? `<span class="badge-soldout">Out of Stock</span>` : ""}
+            </a>
+            <div class="product-body">
+              <a href="${cHref}" class="product-cat">${safeCat}</a>
+              <a href="${pHref}" class="product-title">${safeName}</a>
+              <div class="product-footer">
+                <div class="price-row">
+                  <span class="price-current">${formatINR(price)}</span>
+                  ${product.discount_price ? `<span class="price-old">${formatINR(product.price)}</span>` : ""}
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="CartNova.addToCart('${escapeHtml(product.id)}')" ${outOfStock ? "disabled" : ""}>Add</button>
+              </div>
+            </div>
+          </article>`;
+}
+
+function buildCategoryPage(cat, data, categoryMap) {
+  const base = "../../";
+  const canonicalUrl = `${SITE_URL}/categories/${encodeURIComponent(cat.slug)}/`;
+  const catProducts = data.products.filter((p) => p.category === cat.slug);
+  const otherCategories = data.categories.filter((c) => c.slug !== cat.slug);
+  const relatedBlogSlug = CATEGORY_BLOG_MAP[cat.slug];
+  const relatedBlog = data.blogPosts.find((b) => b.slug === relatedBlogSlug);
+
+  const title = fitTitle(`${cat.name} Online India`, " | CartNova");
+  const description = fitDescription(
+    `Shop ${cat.name} online at CartNova India: ${cat.description}`,
+    `Browse ${catProducts.length} curated items with free shipping over ₹999.`
+  );
+
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonicalUrl}#collection`,
+    name: `${cat.name} — CartNova Store`,
+    description,
+    url: canonicalUrl,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: catProducts.length,
+      itemListElement: catProducts.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: p.name,
+        url: `${SITE_URL}/products/${encodeURIComponent(p.slug)}/`,
+        image: (p.images && p.images[0]) || cat.image,
+      })),
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE_URL}/shop.html` },
+      { "@type": "ListItem", position: 3, name: cat.name, item: canonicalUrl },
+    ],
+  };
+
+  const head = renderHead({
+    base,
+    title,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    ogImage: cat.image,
+    jsonLdItems: [collectionSchema, breadcrumbSchema],
+  });
+
+  const cardsHtml = catProducts
+    .map((p) => renderStaticProductCard(p, categoryMap, base))
+    .join("\n");
+
+  const otherCatLinks = otherCategories
+    .map(
+      (c) =>
+        `<li><a href="${base}categories/${encodeURIComponent(c.slug)}/">${escapeHtml(c.name)}</a></li>`
+    )
+    .join("\n              ");
+
+  const relatedBlogBlock = relatedBlog
+    ? `<div class="seo-crosslinks" style="margin-top:20px;">
+        <h2 class="seo-crosslinks-title">Editorial Guide</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">${escapeHtml(relatedBlog.excerpt)}</p>
+        <a href="${base}blog/${encodeURIComponent(relatedBlog.slug)}/" class="btn btn-outline btn-sm">Read: ${escapeHtml(relatedBlog.title)} →</a>
+      </div>`
+    : "";
+
+  return `<!DOCTYPE html>
+<html lang="en-IN">
+${head}
+<body>
+${renderGtmNoScript()}
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="${base}index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="${base}shop.html">Shop</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${escapeHtml(cat.name)}</span>
+        </nav>
+
+        <div class="section-head" style="align-items:flex-end;">
+          <div>
+            <div class="eyebrow">Collection</div>
+            <h1 class="section-title" style="margin-top:6px;">${escapeHtml(cat.name)}</h1>
+            <p style="margin:8px 0 0;color:var(--muted);max-width:680px;">${escapeHtml(cat.description)}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="cat-count" style="font-size:13px;font-weight:600;color:var(--muted);">${catProducts.length} products</span>
+            <select id="cat-sort" class="select" aria-label="Sort category products" style="width:auto;min-width:170px;">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="visually-hidden">All ${escapeHtml(cat.name)} Products</h2>
+        <div class="grid-4" id="category-product-grid">
+${cardsHtml}
+        </div>
+
+        ${relatedBlogBlock}
+
+        <div class="seo-crosslinks">
+          <h2 class="seo-crosslinks-title">Explore Other Categories</h2>
+          <ul class="seo-crosslinks-list">
+              <li><a href="${base}shop.html">All Products</a></li>
+              ${otherCatLinks}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CARTNOVA_BASE = "${base}";</script>
+  <script src="${base}assets/data.js"></script>
+  <script src="${base}assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("shop");
+
+    (function () {
+      const catSlug = ${JSON.stringify(cat.slug)};
+      const grid = document.getElementById("category-product-grid");
+      const sortEl = document.getElementById("cat-sort");
+      const countEl = document.getElementById("cat-count");
+      if (!grid || !sortEl) return;
+
+      function renderDynamic() {
+        let items = CartNova.DATA.products.filter((p) => p.category === catSlug);
+        const mode = sortEl.value;
+        if (mode === "price-asc") {
+          items = [...items].sort((a, b) => CartNova.effectivePrice(a) - CartNova.effectivePrice(b));
+        } else if (mode === "price-desc") {
+          items = [...items].sort((a, b) => CartNova.effectivePrice(b) - CartNova.effectivePrice(a));
+        }
+        if (countEl) countEl.textContent = items.length + (items.length === 1 ? " product" : " products");
+        grid.innerHTML = items.map(CartNova.renderProductCard).join("");
+      }
+
+      sortEl.addEventListener("change", renderDynamic);
+      if (CartNova.DATA.products.some((p) => !p.id.startsWith("p"))) {
+        renderDynamic();
+      }
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function buildProductPage(product, data, categoryMap) {
+  const base = "../../";
+  const canonicalUrl = `${SITE_URL}/products/${encodeURIComponent(product.slug)}/`;
+  const cat = categoryMap.get(product.category);
+  const catName = cat ? cat.name : product.category;
+  const price = effectivePrice(product);
+  const pct = discountPercent(product.price, product.discount_price);
+  const outOfStock = Number(product.stock) <= 0;
+  const images = Array.isArray(product.images) && product.images.length ? product.images : [`${SITE_URL}/assets/logo.png`];
+  const primaryImage = images[0];
+  const reviews = (data.reviews && data.reviews[product.slug]) || [];
+
+  const title = fitTitle(`Buy ${product.name} Online`, " | CartNova");
+  const description = fitDescription(
+    `${product.name} (${catName}) at ${formatINR(price)}. ${product.description}`,
+    "Order online at CartNova India."
+  );
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${canonicalUrl}#product`,
+    name: product.name,
+    description: product.description,
+    sku: String(product.id || product.slug).toUpperCase(),
+    image: images,
+    category: catName,
+    url: canonicalUrl,
+    brand: {
+      "@type": "Brand",
+      name: "CartNova",
+    },
+    offers: {
+      "@type": "Offer",
+      url: canonicalUrl,
+      priceCurrency: "INR",
+      price: String(price),
+      availability: outOfStock
+        ? "https://schema.org/OutOfStock"
+        : "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: {
+        "@type": "Organization",
+        name: "CartNova",
+      },
+    },
+  };
+
+  if (reviews.length > 0) {
+    const avgRating =
+      Math.round(
+        (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length) * 10
+      ) / 10;
+    productSchema.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: String(avgRating),
+      reviewCount: String(reviews.length),
+      bestRating: "5",
+      worstRating: "1",
+    };
+    productSchema.review = reviews.map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(r.rating),
+        bestRating: "5",
+        worstRating: "1",
+      },
+      reviewBody: r.comment,
+      datePublished: parseDateToISO(r.date),
+    }));
+  }
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE_URL}/shop.html` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: catName,
+        item: `${SITE_URL}/categories/${encodeURIComponent(product.category)}/`,
+      },
+      { "@type": "ListItem", position: 4, name: product.name, item: canonicalUrl },
+    ],
+  };
+
+  const extraMeta = `  <meta property="product:price:amount" content="${price}" />
+  <meta property="product:price:currency" content="INR" />
+  <meta property="product:availability" content="${outOfStock ? "out of stock" : "in stock"}" />
+`;
+
+  const head = renderHead({
+    base,
+    title,
+    description,
+    canonicalUrl,
+    ogType: "product",
+    ogImage: primaryImage,
+    extraMeta,
+    jsonLdItems: [productSchema, breadcrumbSchema],
+  });
+
+  const thumbButtons =
+    images.length > 1
+      ? `<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            ${images
+              .map(
+                (src, idx) =>
+                  `<button type="button" class="pill ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}" onclick="selectProductImage(${idx})" style="padding:4px;border-radius:10px;overflow:hidden;width:68px;height:68px;">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(product.name)} angle ${idx + 1} — ${escapeHtml(catName)}" width="68" height="68" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" />
+              </button>`
+              )
+              .join("\n            ")}
+          </div>`
+      : "";
+
+  const reviewsSection =
+    reviews.length > 0
+      ? `<section style="margin-top:48px;">
+          <h2 class="section-title" style="font-size:22px;margin-bottom:16px;">Verified Customer Reviews (${reviews.length})</h2>
+          <div class="grid-2" style="gap:16px;">
+            ${reviews
+              .map(
+                (r) => `<article class="card" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong>${escapeHtml(r.author)}</strong>
+                <span style="font-size:13px;color:var(--accent);font-weight:700;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+              </div>
+              <p style="margin:0 0 8px;color:#374151;font-size:14px;">${escapeHtml(r.comment)}</p>
+              <span style="font-size:12px;color:var(--muted);">${escapeHtml(r.date)}</span>
+            </article>`
+              )
+              .join("\n            ")}
+          </div>
+        </section>`
+      : "";
+
+  const related = data.products
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 4);
+
+  const relatedCards = related
+    .map((p) => renderStaticProductCard(p, categoryMap, base))
+    .join("\n");
+
+  const relatedBlogSlug = CATEGORY_BLOG_MAP[product.category];
+  const relatedBlog = data.blogPosts.find((b) => b.slug === relatedBlogSlug);
+
+  return `<!DOCTYPE html>
+<html lang="en-IN">
+${head}
+<body>
+${renderGtmNoScript()}
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="${base}index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="${base}shop.html">Shop</a>
+          <span aria-hidden="true">/</span>
+          <a href="${base}categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${escapeHtml(product.name)}</span>
+        </nav>
+
+        <div class="grid-2 product-gallery-layout" style="gap:40px;align-items:start;">
+          <div>
+            <div class="card" style="overflow:hidden;border-radius:20px;position:relative;aspect-ratio:1/1;background:#f9fafb;">
+              <img id="main-product-img" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(product.name)} — ${escapeHtml(catName)} at CartNova Store" width="800" height="800" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+              ${pct > 0 ? `<span class="badge-discount">-${pct}%</span>` : ""}
+              ${outOfStock ? `<span class="badge-soldout">Out of Stock</span>` : ""}
+            </div>
+            ${thumbButtons}
+          </div>
+
+          <div>
+            <a href="${base}categories/${encodeURIComponent(product.category)}/" class="eyebrow" style="display:inline-block;margin-bottom:8px;">${escapeHtml(catName)}</a>
+            <h1 style="margin:0 0 12px;font-size:clamp(26px,3.2vw,36px);line-height:1.2;">${escapeHtml(product.name)}</h1>
+
+            <div class="price-row" style="margin-bottom:14px;gap:12px;">
+              <span class="price-current" style="font-size:28px;">${formatINR(price)}</span>
+              ${product.discount_price ? `<span class="price-old" style="font-size:18px;">${formatINR(product.price)}</span>` : ""}
+              ${pct > 0 ? `<span class="pill active" style="font-size:12px;padding:4px 10px;">Save ${pct}%</span>` : ""}
+            </div>
+
+            <p style="font-size:13px;font-weight:600;color:${outOfStock ? "#b91c1c" : "#15803d"};margin:0 0 18px;">
+              ${outOfStock ? "Currently out of stock" : `In Stock (${product.stock} available)`} • SKU: ${escapeHtml(String(product.id).toUpperCase())}
+            </p>
+
+            <h2 style="font-size:16px;margin:0 0 8px;">Product Details</h2>
+            <p style="margin:0 0 22px;color:#374151;line-height:1.7;">${escapeHtml(product.description)}</p>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px;">
+              <div style="display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <button type="button" id="qty-minus" aria-label="Decrease quantity" style="padding:10px 14px;background:#fff;border:none;cursor:pointer;font-weight:700;">−</button>
+                <span id="qty-value" style="padding:0 14px;font-weight:700;min-width:28px;text-align:center;">1</span>
+                <button type="button" id="qty-plus" aria-label="Increase quantity" style="padding:10px 14px;background:#fff;border:none;cursor:pointer;font-weight:700;">+</button>
+              </div>
+              <button type="button" id="add-btn" class="btn btn-primary" ${outOfStock ? "disabled" : ""}>Add to Cart</button>
+              <button type="button" id="buy-btn" class="btn btn-accent" ${outOfStock ? "disabled" : ""}>Buy Now</button>
+            </div>
+
+            <div class="card card-muted" style="padding:16px;font-size:13px;color:#4b5563;display:grid;gap:8px;">
+              <div><strong>Free Express Shipping:</strong> Complimentary delivery on orders above ₹999 (₹99 standard below ₹999).</div>
+              <div><strong>Flexible Payment:</strong> Pay securely via Razorpay UPI / Cards or Cash on Delivery (COD).</div>
+              <div><strong>Easy Returns:</strong> 30-day return support from Rajkot, Gujarat. <a href="${base}contact.html" style="text-decoration:underline;">Contact Support</a>.</div>
+            </div>
+          </div>
+        </div>
+
+        ${reviewsSection}
+
+        <section style="margin-top:52px;">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">You May Also Like</div>
+              <h2 class="section-title">More in ${escapeHtml(catName)}</h2>
+            </div>
+            <a href="${base}categories/${encodeURIComponent(product.category)}/" class="btn btn-outline btn-sm">View Full Collection →</a>
+          </div>
+          <div class="grid-4">
+${relatedCards}
+          </div>
+        </section>
+
+        ${
+          relatedBlog
+            ? `<div class="seo-crosslinks">
+          <h2 class="seo-crosslinks-title">Related Reading & Shopping Links</h2>
+          <ul class="seo-crosslinks-list">
+            <li><a href="${base}categories/${encodeURIComponent(product.category)}/">All ${escapeHtml(catName)}</a></li>
+            <li><a href="${base}blog/${encodeURIComponent(relatedBlog.slug)}/">Guide: ${escapeHtml(relatedBlog.title)}</a></li>
+            <li><a href="${base}shop.html">Browse Full Catalog</a></li>
+          </ul>
+        </div>`
+            : ""
+        }
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CARTNOVA_BASE = "${base}";</script>
+  <script src="${base}assets/data.js"></script>
+  <script src="${base}assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("shop");
+
+    const PRODUCT_IMAGES = ${JSON.stringify(images)};
+    function selectProductImage(idx) {
+      const mainImg = document.getElementById("main-product-img");
+      if (mainImg && PRODUCT_IMAGES[idx]) mainImg.src = PRODUCT_IMAGES[idx];
+      document.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-thumb-idx")) === idx);
+      });
+    }
+
+    (function () {
+      const productId = ${JSON.stringify(product.id)};
+      const maxStock = ${Math.max(1, Number(product.stock || 1))};
+      let qty = 1;
+      const qtyEl = document.getElementById("qty-value");
+      document.getElementById("qty-minus")?.addEventListener("click", () => {
+        if (qty > 1) {
+          qty -= 1;
+          qtyEl.textContent = String(qty);
+        }
+      });
+      document.getElementById("qty-plus")?.addEventListener("click", () => {
+        if (qty < maxStock) {
+          qty += 1;
+          qtyEl.textContent = String(qty);
+        }
+      });
+      document.getElementById("add-btn")?.addEventListener("click", () => {
+        CartNova.addToCart(productId, qty);
+      });
+      document.getElementById("buy-btn")?.addEventListener("click", () => {
+        CartNova.addToCart(productId, qty);
+        window.location.href = "${base}checkout.html";
+      });
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function buildBlogPage(post, data, categoryMap) {
+  const base = "../../";
+  const canonicalUrl = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}/`;
+  const isoDate = parseDateToISO(post.date);
+  const title = fitTitle(post.title, " | CartNova Blog");
+  const description = fitDescription(
+    post.excerpt,
+    "Read the full curated lifestyle and shopping guide from CartNova India."
+  );
+
+  const relatedCatSlugs = BLOG_CATEGORY_MAP[post.slug] || [];
+  const relatedCategories = relatedCatSlugs
+    .map((slug) => categoryMap.get(slug))
+    .filter(Boolean);
+  const recommendedProducts = data.products
+    .filter((p) => relatedCatSlugs.includes(p.category))
+    .slice(0, 4);
+  const otherPosts = data.blogPosts.filter((b) => b.slug !== post.slug);
+
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${canonicalUrl}#article`,
+    headline: post.title,
+    description,
+    image: [post.image],
+    datePublished: isoDate,
+    dateModified: LASTMOD,
+    articleSection: post.category,
+    author: {
+      "@type": "Organization",
+      name: post.author || "CartNova Editorial",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "CartNova",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/assets/logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog.html` },
+      { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
+    ],
+  };
+
+  const extraMeta = `  <meta property="article:published_time" content="${isoDate}" />
+  <meta property="article:section" content="${escapeHtml(post.category)}" />
+  <meta property="article:author" content="${escapeHtml(post.author || "CartNova Editorial")}" />
+`;
+
+  const head = renderHead({
+    base,
+    title,
+    description,
+    canonicalUrl,
+    ogType: "article",
+    ogImage: post.image,
+    extraMeta,
+    jsonLdItems: [blogSchema, breadcrumbSchema],
+  });
+
+  const catLinksHtml = relatedCategories
+    .map(
+      (c) =>
+        `<li><a href="${base}categories/${encodeURIComponent(c.slug)}/">Shop ${escapeHtml(c.name)}</a></li>`
+    )
+    .join("\n              ");
+
+  const productCardsHtml = recommendedProducts
+    .map((p) => renderStaticProductCard(p, categoryMap, base))
+    .join("\n");
+
+  const otherPostsHtml = otherPosts
+    .map(
+      (b) =>
+        `<li><a href="${base}blog/${encodeURIComponent(b.slug)}/">${escapeHtml(b.title)}</a></li>`
+    )
+    .join("\n              ");
+
+  return `<!DOCTYPE html>
+<html lang="en-IN">
+${head}
+<body>
+${renderGtmNoScript()}
+  <div id="site-header"></div>
+
+  <main>
+    <article class="section">
+      <div class="container" style="max-width:920px;">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="${base}index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="${base}blog.html">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${escapeHtml(post.title)}</span>
+        </nav>
+
+        <header style="margin-bottom:28px;">
+          <div class="eyebrow">${escapeHtml(post.category)}</div>
+          <h1 style="margin:8px 0 12px;font-size:clamp(28px,3.6vw,42px);line-height:1.18;">${escapeHtml(post.title)}</h1>
+          <p style="margin:0 0 18px;font-size:17px;color:var(--muted);line-height:1.6;">${escapeHtml(post.excerpt)}</p>
+          <div style="font-size:13px;color:var(--muted);">
+            By <strong>${escapeHtml(post.author || "CartNova Editorial")}</strong> • <time datetime="${isoDate}">${escapeHtml(post.date)}</time>
+          </div>
+        </header>
+
+        <div class="card" style="overflow:hidden;border-radius:20px;margin-bottom:32px;aspect-ratio:16/9;">
+          <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)} — CartNova ${escapeHtml(post.category)} guide" width="1200" height="675" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+
+        <div style="font-size:16px;line-height:1.8;color:#1f2937;">
+          ${post.content}
+        </div>
+
+        <div class="seo-crosslinks">
+          <h2 class="seo-crosslinks-title">Shop Categories Featured in This Guide</h2>
+          <ul class="seo-crosslinks-list">
+              ${catLinksHtml}
+              <li><a href="${base}shop.html">View Full Store</a></li>
+          </ul>
+        </div>
+      </div>
+
+      ${
+        recommendedProducts.length
+          ? `<div class="container" style="margin-top:48px;">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Featured Products</div>
+            <h2 class="section-title">Shop Recommended Picks</h2>
+          </div>
+          <a href="${base}shop.html" class="btn btn-outline btn-sm">Browse All →</a>
+        </div>
+        <div class="grid-4">
+${productCardsHtml}
+        </div>
+      </div>`
+          : ""
+      }
+
+      <div class="container" style="max-width:920px;margin-top:32px;">
+        <div class="seo-crosslinks">
+          <h2 class="seo-crosslinks-title">More Stories from CartNova Journal</h2>
+          <ul class="seo-crosslinks-list">
+              <li><a href="${base}blog.html">All Editorial Guides</a></li>
+              ${otherPostsHtml}
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CARTNOVA_BASE = "${base}";</script>
+  <script src="${base}assets/data.js"></script>
+  <script src="${base}assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("blog");
+  </script>
+</body>
+</html>
+`;
+}
+
+function buildSitemapXml(data) {
+  const urls = [
+    { loc: `${SITE_URL}/`, changefreq: "daily", priority: "1.0" },
+    { loc: `${SITE_URL}/shop.html`, changefreq: "daily", priority: "0.9" },
+    { loc: `${SITE_URL}/blog.html`, changefreq: "weekly", priority: "0.8" },
+    { loc: `${SITE_URL}/about.html`, changefreq: "monthly", priority: "0.6" },
+    { loc: `${SITE_URL}/contact.html`, changefreq: "monthly", priority: "0.6" },
+    ...data.categories.map((c) => ({
+      loc: `${SITE_URL}/categories/${encodeURIComponent(c.slug)}/`,
+      changefreq: "weekly",
+      priority: "0.8",
+    })),
+    ...data.products.map((p) => ({
+      loc: `${SITE_URL}/products/${encodeURIComponent(p.slug)}/`,
+      changefreq: "weekly",
+      priority: "0.85",
+    })),
+    ...data.blogPosts.map((b) => ({
+      loc: `${SITE_URL}/blog/${encodeURIComponent(b.slug)}/`,
+      changefreq: "monthly",
+      priority: "0.75",
+    })),
+  ];
+
+  const entries = urls
+    .map(
+      (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${LASTMOD}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+    )
+    .join("\n");
+
+  return {
+    count: urls.length,
+    xml: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`,
+  };
+}
+
+function buildLlmsTxt(data, categoryMap) {
+  const catLines = data.categories
+    .map(
+      (c) =>
+        `- [${c.name}](${SITE_URL}/categories/${encodeURIComponent(c.slug)}/): ${c.description}`
+    )
+    .join("\n");
+
+  const productLines = data.products
+    .map((p) => {
+      const cat = categoryMap.get(p.category)?.name || p.category;
+      const price = effectivePrice(p);
+      return `- [${p.name}](${SITE_URL}/products/${encodeURIComponent(p.slug)}/) (${cat}, ${formatINR(price)}): ${p.description}`;
+    })
+    .join("\n");
+
+  const blogLines = data.blogPosts
+    .map((b) => `- [${b.title}](${SITE_URL}/blog/${encodeURIComponent(b.slug)}/): ${b.excerpt}`)
+    .join("\n");
+
+  return `# CartNova
+
+> CartNova is an Indian curated lifestyle, fashion, electronics, and home goods store based in Rajkot, Gujarat, India. Orders ship nationwide with free express delivery over ₹999 (₹99 flat shipping below ₹999) and support Razorpay UPI/Cards as well as Cash on Delivery (COD).
+
+## Store Policies & Contact
+- Storefront URL: ${SITE_URL}/
+- Address: ${data.brand.address}
+- Phone / WhatsApp: ${data.brand.phone}
+- Email: ${data.brand.email}
+- Support Hours: ${data.brand.hours}
+
+## Core Pages
+- [Homepage](${SITE_URL}/): Featured products, bestsellers, and curated collections
+- [Shop Catalog](${SITE_URL}/shop.html): Filterable catalog of all ${data.products.length} products across ${data.categories.length} categories
+- [Editorial Blog](${SITE_URL}/blog.html): Style, home decor, skincare, and audio guides
+- [About CartNova](${SITE_URL}/about.html): Brand story, mission, and quality commitments
+- [Contact Us](${SITE_URL}/contact.html): Customer support details and store location
+
+## Categories (${data.categories.length})
+${catLines}
+
+## Products (${data.products.length})
+${productLines}
+
+## Editorial Guides (${data.blogPosts.length})
+${blogLines}
+`;
+}
+
+function writeCleanFile(targetPath, content) {
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.writeFileSync(targetPath, content, "utf8");
+}
+
+function main() {
+  const data = loadCatalogData();
+  const categoryMap = new Map(data.categories.map((c) => [c.slug, c]));
+
+  for (const cat of data.categories) {
+    const outFile = path.join(HTML_DIR, "categories", cat.slug, "index.html");
+    writeCleanFile(outFile, buildCategoryPage(cat, data, categoryMap));
+  }
+
+  for (const prod of data.products) {
+    const outFile = path.join(HTML_DIR, "products", prod.slug, "index.html");
+    writeCleanFile(outFile, buildProductPage(prod, data, categoryMap));
+  }
+
+  for (const post of data.blogPosts) {
+    const outFile = path.join(HTML_DIR, "blog", post.slug, "index.html");
+    writeCleanFile(outFile, buildBlogPage(post, data, categoryMap));
+  }
+
+  const { count, xml } = buildSitemapXml(data);
+  writeCleanFile(path.join(HTML_DIR, "sitemap.xml"), xml);
+  writeCleanFile(path.join(HTML_DIR, "llms.txt"), buildLlmsTxt(data, categoryMap));
+
+  console.log(
+    `Generated ${data.categories.length} category pages, ${data.products.length} product pages, ${data.blogPosts.length} blog pages, sitemap.xml (${count} URLs), and llms.txt.`
+  );
+}
+
+main();

@@ -10,11 +10,12 @@
     gtag('js', new Date());
   </script>
   <meta name="google-adsense-account" content="ca-pub-9041728530401183" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#111827" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>Shopping Cart — CartNova</title>
   <meta name="description" content="Review selected fashion, electronics, beauty, and lifestyle items in your CartNova shopping cart with instant discount totals and free shipping over Rs 999." />
-  <link rel="canonical" href="https://cartnova-g9ky.onrender.com/cart.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CartNova" />
   <meta property="og:locale" content="en_IN" />
@@ -79,11 +80,11 @@
             </div>
             ${s.detailed.map(({ product, qty, unit, lineTotal }) => `
               <div class="card" style="display:flex;gap:16px;align-items:center;">
-                <a href="product.html?slug=${encodeURIComponent(product.slug)}" style="width:92px;height:92px;border-radius:14px;overflow:hidden;flex-shrink:0;background:#f9fafb;border:1px solid #e5e7eb;">
-                  <img src="${product.images[0]}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;" />
+                <a href="${CartNova.productHref(product.slug)}" style="width:92px;height:92px;border-radius:14px;overflow:hidden;flex-shrink:0;background:#f9fafb;border:1px solid #e5e7eb;">
+                  <img src="${product.images[0]}" alt="${CartNova.escapeHtml(product.name)} at CartNova Store" width="92" height="92" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
                 </a>
                 <div style="flex:1;">
-                  <a href="product.html?slug=${encodeURIComponent(product.slug)}" style="font-weight:700;font-size:15px;">${product.name}</a>
+                  <a href="${CartNova.productHref(product.slug)}" style="font-weight:700;font-size:15px;">${CartNova.escapeHtml(product.name)}</a>
                   <p style="margin:4px 0 10px;font-size:13px;color:#4b5563;">${CartNova.formatINR(unit)} each</p>
                   <div style="display:flex;align-items:center;gap:12px;">
                     <div style="display:inline-flex;align-items:center;border:1px solid #e5e7eb;border-radius:999px;">

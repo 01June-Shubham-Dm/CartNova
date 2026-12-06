@@ -7,7 +7,8 @@ import {
   WhatsAppIcon,
   GoogleBusinessIcon,
 } from '@/components/ui/SocialIcons';
-import { buildOpenGraph, BUSINESS_INFO } from '@/lib/utils';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildOpenGraph, buildTwitterCard, BUSINESS_INFO, SITE_URL } from '@/lib/utils';
 import ContactForm from '@/components/contact/ContactForm';
 
 const CONTACT_TITLE = 'Contact Customer Support and Rajkot Store';
@@ -21,11 +22,31 @@ export const metadata: Metadata = {
     canonical: '/contact',
   },
   openGraph: buildOpenGraph(`${CONTACT_TITLE} | CartNova`, CONTACT_DESC, '/contact'),
+  twitter: buildTwitterCard(`${CONTACT_TITLE} | CartNova`, CONTACT_DESC),
+};
+
+const contactPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `${CONTACT_TITLE} | CartNova`,
+  description: CONTACT_DESC,
+  url: `${SITE_URL}/contact`,
+};
+
+const contactBreadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${SITE_URL}/contact` },
+  ],
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <JsonLd data={contactPageJsonLd} />
+      <JsonLd data={contactBreadcrumbJsonLd} />
       <div className="max-w-2xl mb-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">
           Customer Support
