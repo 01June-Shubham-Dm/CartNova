@@ -277,7 +277,7 @@ function renderSsrHeader(base, data, activePage = "") {
         </div>
         <header class="site-header">
           <div class="container nav-row">
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="${base}index.html" class="brand">
                 <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
@@ -307,7 +307,7 @@ function renderSsrHeader(base, data, activePage = "") {
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" style="margin-bottom:12px;">
+            <form id="mobile-search-form" class="mobile-search-form">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
             </form>
             <a href="${base}index.html">Home</a>
@@ -336,12 +336,12 @@ function renderSsrFooter(base, data) {
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="${base}index.html" class="brand" style="color:#fff;">
+                <a href="${base}index.html" class="brand brand-footer">
                   <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
-                <p style="color:#fff;font-weight:600;margin:14px 0 6px;font-size:14px;">${escapeHtml(data.brand.tagline)}</p>
-                <p style="font-size:13px;color:#9ca3af;margin:0;">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
+                <p class="footer-tagline">${escapeHtml(data.brand.tagline)}</p>
+                <p class="footer-blurb">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
                 <div class="social-row">
                   <a href="${escapeHtml(data.brand.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Facebook" class="social-btn">${FACEBOOK_ICON}<span>Facebook</span></a>
                   <a href="${escapeHtml(data.brand.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Instagram" class="social-btn">${INSTAGRAM_ICON}<span>Instagram</span></a>
@@ -367,8 +367,8 @@ function renderSsrFooter(base, data) {
               </div>
               <div>
                 <h2 class="footer-title">Contact Us</h2>
-                <ul class="footer-list" style="color:#9ca3af;">
-                  <li>${escapeHtml(data.brand.address)}</li>
+                <ul class="footer-list footer-contact-list">
+                  <li><address class="footer-address">${escapeHtml(data.brand.address)}, India</address></li>
                   <li><a href="${telHref}">${escapeHtml(data.brand.phone)}</a></li>
                   <li><a href="mailto:${escapeHtml(data.brand.email)}">${escapeHtml(data.brand.email)}</a></li>
                   <li>${escapeHtml(data.brand.hours)}</li>

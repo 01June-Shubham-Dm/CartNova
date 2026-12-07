@@ -1559,3 +1559,152 @@ button, input, select, textarea {
 .seo-crosslinks-list a:hover {
   border-color: var(--text);
 }
+
+
+/* Layout & Component Utilities (replaces inline styles for cleaner HTML/performance) */
+.brand-inline-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-search-form {
+  margin-bottom: 12px;
+}
+
+.brand-footer {
+  color: #ffffff;
+}
+
+.footer-tagline {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+
+.footer-blurb {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.footer-contact-list {
+  color: #9ca3af;
+}
+
+.footer-address {
+  font-style: normal;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-view-all {
+  font-weight: 700;
+}
+
+.promo-pill-dark {
+  background: linear-gradient(135deg, #0d2853, #0284c7);
+  color: #ffffff;
+  border: none;
+}
+
+.promo-cta {
+  background: #ffffff;
+  color: #030712;
+}
+
+.section-center-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.testimonial-stars {
+  color: #f59e0b;
+  margin-bottom: 10px;
+}
+
+.testimonial-quote {
+  font-size: 14px;
+  color: #374151;
+  margin: 0;
+}
+
+.testimonial-author {
+  margin: 14px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.testimonial-city {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.newsletter-card {
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.newsletter-copy {
+  max-width: 480px;
+}
+
+.newsletter-sub {
+  color: #4b5563;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+  max-width: 440px;
+}
+
+.newsletter-input {
+  flex: 1;
+  min-width: 220px;
+  border-radius: 999px;
+}
+
+.faq-grid {
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.faq-q {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.faq-a {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seo-crosslinks-spaced {
+  margin-top: 32px;
+}
+
+.seo-crosslinks-compact {
+  margin-top: 20px;
+}
+
+.editorial-overview {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #374151;
+}

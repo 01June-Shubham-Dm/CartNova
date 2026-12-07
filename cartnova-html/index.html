@@ -88,6 +88,37 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "@id": "https://cartnova-g9ky.onrender.com/#store",
+    "name": "CartNova",
+    "url": "https://cartnova-g9ky.onrender.com/",
+    "image": "https://cartnova-g9ky.onrender.com/assets/logo.png",
+    "telephone": "+91-9512309677",
+    "email": "shubhammarketing20@gmail.com",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ajmera Shastri Nagar, Nana Mava Main Road",
+      "addressLocality": "Rajkot",
+      "addressRegion": "Gujarat",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "20:00"
+      }
+    ],
+    "parentOrganization": {
+      "@id": "https://cartnova-g9ky.onrender.com/#organization"
+    }
+  }
+  </script>
   <!-- SSR:HOME_ITEMLIST_START -->
   <script type="application/ld+json">
 {
@@ -219,7 +250,7 @@
         </div>
         <header class="site-header">
           <div class="container nav-row">
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="index.html" class="brand">
                 <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
@@ -249,7 +280,7 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" style="margin-bottom:12px;">
+            <form id="mobile-search-form" class="mobile-search-form">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
             </form>
             <a href="index.html">Home</a>
@@ -271,7 +302,7 @@
           <span class="hero-pill"><span class="hero-dot"></span> CartNova Store • Up to 35% Off Select Categories</span>
           <h1>Your Style. Your Choice. <span class="brand-accent">Your Store.</span></h1>
           <p>Shop curated fashion, footwear, electronics, beauty, and home living essentials at CartNova Store—built for one effortless shopping experience.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <div class="hero-actions">
             <a href="shop.html" class="btn btn-primary">Shop Now →</a>
             <a href="shop.html?deals=true" class="btn btn-outline">View Special Offers</a>
           </div>
@@ -305,7 +336,7 @@
             <p class="eyebrow">Explore Collections</p>
             <h2 class="section-title">Shop Fashion, Beauty &amp; Home Living Categories</h2>
           </div>
-          <a href="shop.html" class="nav-link" style="font-weight:700;">View All →</a>
+          <a href="shop.html" class="nav-link nav-view-all">View All →</a>
         </div>
         <div class="grid-4" id="home-categories"><!-- SSR:HOME_CATEGORIES:START -->
         <a href="categories/mens-fashion/" class="cat-card">
@@ -376,7 +407,7 @@
             <p class="eyebrow">Curated Highlights</p>
             <h2 class="section-title">Trending Electronics &amp; Style Highlights</h2>
           </div>
-          <a href="shop.html" class="nav-link" style="font-weight:700;">Shop Trending →</a>
+          <a href="shop.html" class="nav-link nav-view-all">Shop Trending →</a>
         </div>
         <div class="grid-4" id="home-trending"><!-- SSR:HOME_TRENDING:START -->
           <article class="product-card">
@@ -460,11 +491,11 @@
       <div class="container">
         <div class="promo-banner">
           <div>
-            <span class="hero-pill" style="background:linear-gradient(135deg,#0d2853,#0284c7);color:#fff;border:none;">Limited Time Offers</span>
+            <span class="hero-pill promo-pill-dark">Limited Time Offers</span>
             <h2>Save Up to 35% Across Fashion &amp; Home Living</h2>
             <p>Handpicked price drops at CartNova Store across tailored fashion, wireless electronics, skincare rituals, and home living favorites.</p>
           </div>
-          <a href="shop.html?deals=true" class="btn" style="background:#fff;color:#030712;">Explore All Offers →</a>
+          <a href="shop.html?deals=true" class="btn promo-cta">Explore All Offers →</a>
         </div>
         <div class="grid-4" id="home-offers"><!-- SSR:HOME_OFFERS:START -->
           <article class="product-card">
@@ -551,7 +582,7 @@
             <p class="eyebrow">Most Loved</p>
             <h2 class="section-title">Best Sellers in Electronics &amp; Home Living</h2>
           </div>
-          <a href="shop.html" class="nav-link" style="font-weight:700;">Browse All →</a>
+          <a href="shop.html" class="nav-link nav-view-all">Browse All →</a>
         </div>
         <div class="grid-4" id="home-bestsellers"><!-- SSR:HOME_BESTSELLERS:START -->
           <article class="product-card">
@@ -638,7 +669,7 @@
             <p class="eyebrow">Just Dropped</p>
             <h2 class="section-title">New Arrivals at CartNova Store</h2>
           </div>
-          <a href="shop.html" class="nav-link" style="font-weight:700;">See What's New →</a>
+          <a href="shop.html" class="nav-link nav-view-all">See What's New →</a>
         </div>
         <div class="grid-4" id="home-arrivals"><!-- SSR:HOME_ARRIVALS:START -->
           <article class="product-card">
@@ -720,25 +751,25 @@
     <!-- Testimonials -->
     <section class="section section-muted">
       <div class="container">
-        <div style="text-align:center;margin-bottom:36px;">
+        <div class="section-center-head">
           <p class="eyebrow">Trusted by Shoppers</p>
           <h2 class="section-title">What CartNova Store Shoppers Say</h2>
         </div>
         <div class="grid-3">
           <div class="card">
-            <div style="color:#f59e0b;margin-bottom:10px;">★★★★★</div>
-            <p style="font-size:14px;color:#374151;margin:0;">"CartNova has completely streamlined how I shop. The quality of their linen shirts and wireless audio gear feels thoughtfully curated."</p>
-            <p style="margin:14px 0 0;font-weight:700;font-size:14px;">Ananya Sharma — <span style="color:#6b7280;font-weight:500;">Mumbai</span></p>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"CartNova has completely streamlined how I shop. The quality of their linen shirts and wireless audio gear feels thoughtfully curated."</p>
+            <p class="testimonial-author">Ananya Sharma — <span class="testimonial-city">Mumbai</span></p>
           </div>
           <div class="card">
-            <div style="color:#f59e0b;margin-bottom:10px;">★★★★★</div>
-            <p style="font-size:14px;color:#374151;margin:0;">"Super crisp interface, transparent pricing, and fast dispatch. My Mechanical Keyboard arrived neatly packed in under 48 hours."</p>
-            <p style="margin:14px 0 0;font-weight:700;font-size:14px;">Karthik Rao — <span style="color:#6b7280;font-weight:500;">Bengaluru</span></p>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"Super crisp interface, transparent pricing, and fast dispatch. My Mechanical Keyboard arrived neatly packed in under 48 hours."</p>
+            <p class="testimonial-author">Karthik Rao — <span class="testimonial-city">Bengaluru</span></p>
           </div>
           <div class="card">
-            <div style="color:#f59e0b;margin-bottom:10px;">★★★★★</div>
-            <p style="font-size:14px;color:#374151;margin:0;">"Love that I can grab skincare staples, home candles, and gifts for my kids in one clean checkout without clutter."</p>
-            <p style="margin:14px 0 0;font-weight:700;font-size:14px;">Meera Nair — <span style="color:#6b7280;font-weight:500;">Delhi</span></p>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"Love that I can grab skincare staples, home candles, and gifts for my kids in one clean checkout without clutter."</p>
+            <p class="testimonial-author">Meera Nair — <span class="testimonial-city">Delhi</span></p>
           </div>
         </div>
       </div>
@@ -747,40 +778,41 @@
     <!-- Newsletter -->
     <section class="section">
       <div class="container">
-        <div class="card-muted" style="padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
-          <div style="max-width:480px;">
+        <div class="card-muted newsletter-card">
+          <div class="newsletter-copy">
             <p class="eyebrow">Stay Informed</p>
             <h2 class="section-title">Join the CartNova Store Club</h2>
-            <p style="color:#4b5563;font-size:14px;margin:8px 0 0;">Subscribe for early access to seasonal launches, editorial style guides, and subscriber-only promotions.</p>
+            <p class="newsletter-sub">Subscribe for early access to seasonal launches, editorial style guides, and subscriber-only promotions.</p>
           </div>
-          <form id="newsletter-form" style="display:flex;flex-wrap:wrap;gap:10px;flex:1;max-width:440px;">
-            <input type="email" id="newsletter-email" required class="input" placeholder="Enter your email address" style="flex:1;min-width:220px;border-radius:999px;" />
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" id="newsletter-email" required class="input newsletter-input" placeholder="Enter your email address" />
             <button type="submit" class="btn btn-primary">Subscribe →</button>
           </form>
         </div>
-        <div class="seo-crosslinks" style="margin-top:32px;">
-          <h2 class="seo-crosslinks-title">Frequently Asked Shopping Questions</h2>
-          <div class="grid-2" style="gap:16px;margin-top:12px;">
+        <div class="seo-crosslinks seo-crosslinks-spaced">
+          <h2 class="seo-crosslinks-title">Online Fashion, Electronics &amp; Lifestyle Shopping at CartNova India</h2>
+          <p class="editorial-overview">CartNova brings curated everyday essentials across eight core collections in India: Men's Fashion (combed cotton Oxford shirts, slim chinos, wool blazers), Women's Fashion (floral dresses, cashmere cardigans, palazzo pants, embroidered kurti sets), Consumer Electronics (ANC wireless headphones, AMOLED smartwatches, Bluetooth speakers, mechanical keyboards), Beauty &amp; Personal Care, Home &amp; Living, Shoes &amp; Footwear, Accessories, and Kids Collection. Based in Rajkot, Gujarat, every order qualifies for transparent INR pricing, Cash on Delivery (COD) or Razorpay UPI payment, and complimentary express delivery above ₹999.</p>
+          <div class="grid-2 faq-grid">
             <div>
-              <h3 style="margin:0 0 6px;font-size:15px;">Does CartNova offer free shipping across India?</h3>
-              <p style="margin:0;font-size:13px;color:var(--muted);">Yes. Orders above ₹999 qualify for complimentary express shipping, while orders below ₹999 ship for a flat ₹99 fee.</p>
+              <h3 class="faq-q">Does CartNova offer free shipping across India?</h3>
+              <p class="faq-a">Yes. Orders above ₹999 qualify for complimentary express shipping, while orders below ₹999 ship for a flat ₹99 fee.</p>
             </div>
             <div>
-              <h3 style="margin:0 0 6px;font-size:15px;">What payment methods are accepted at checkout?</h3>
-              <p style="margin:0;font-size:13px;color:var(--muted);">CartNova supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</p>
+              <h3 class="faq-q">What payment methods are accepted at checkout?</h3>
+              <p class="faq-a">CartNova supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</p>
             </div>
             <div>
-              <h3 style="margin:0 0 6px;font-size:15px;">What is your return and support policy?</h3>
-              <p style="margin:0;font-size:13px;color:var(--muted);">We offer 7-day customer return assistance from our Rajkot studio (Mon – Sat, 9:00 AM – 8:00 PM IST).</p>
+              <h3 class="faq-q">What is your return and support policy?</h3>
+              <p class="faq-a">We offer 7-day customer return assistance from our Rajkot studio (Mon – Sat, 9:00 AM – 8:00 PM IST).</p>
             </div>
             <div>
-              <h3 style="margin:0 0 6px;font-size:15px;">Where is CartNova Store located?</h3>
-              <p style="margin:0;font-size:13px;color:var(--muted);">Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India. Contact us at +91 9512309677.</p>
+              <h3 class="faq-q">Where is CartNova Store located?</h3>
+              <p class="faq-a">Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India. Contact us at +91 9512309677.</p>
             </div>
           </div>
         </div>
 
-        <div class="seo-crosslinks" style="margin-top:20px;">
+        <div class="seo-crosslinks seo-crosslinks-compact">
           <h2 class="seo-crosslinks-title">Explore Curated Collections &amp; Buying Guides</h2>
           <ul class="seo-crosslinks-list">
             <li><a href="categories/mens-fashion/">Men's Fashion</a></li>
@@ -806,12 +838,12 @@
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="index.html" class="brand" style="color:#fff;">
+                <a href="index.html" class="brand brand-footer">
                   <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
-                <p style="color:#fff;font-weight:600;margin:14px 0 6px;font-size:14px;">Your Style. Your Choice. Your Store.</p>
-                <p style="font-size:13px;color:#9ca3af;margin:0;">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
+                <p class="footer-tagline">Your Style. Your Choice. Your Store.</p>
+                <p class="footer-blurb">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
                 <div class="social-row">
                   <a href="https://www.facebook.com/profile.php?id=61596858727622" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Facebook" class="social-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56H16.8V4.12c-.3-.04-1.32-.12-2.51-.12-2.48 0-4.19 1.52-4.19 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg><span>Facebook</span></a>
                   <a href="https://www.instagram.com/cartnova_20" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Instagram" class="social-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span>Instagram</span></a>
@@ -837,8 +869,8 @@
               </div>
               <div>
                 <h2 class="footer-title">Contact Us</h2>
-                <ul class="footer-list" style="color:#9ca3af;">
-                  <li>Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat</li>
+                <ul class="footer-list footer-contact-list">
+                  <li><address class="footer-address">Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India</address></li>
                   <li><a href="tel:+919512309677">+91 9512309677</a></li>
                   <li><a href="mailto:shubhammarketing20@gmail.com">shubhammarketing20@gmail.com</a></li>
                   <li>Mon – Sat, 9:00 AM – 8:00 PM IST</li>

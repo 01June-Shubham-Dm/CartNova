@@ -460,7 +460,7 @@
         </div>
         <header class="site-header">
           <div class="container nav-row">
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="${BASE}index.html" class="brand">
                 <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
@@ -490,7 +490,7 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" style="margin-bottom:12px;">
+            <form id="mobile-search-form" class="mobile-search-form">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
             </form>
             <a href="${BASE}index.html">Home</a>
@@ -536,12 +536,12 @@
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="${BASE}index.html" class="brand" style="color:#fff;">
+                <a href="${BASE}index.html" class="brand brand-footer">
                   <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
-                <p style="color:#fff;font-weight:600;margin:14px 0 6px;font-size:14px;">${DATA.brand.tagline}</p>
-                <p style="font-size:13px;color:#9ca3af;margin:0;">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
+                <p class="footer-tagline">${DATA.brand.tagline}</p>
+                <p class="footer-blurb">Curated fashion, technology, home architecture, and lifestyle essentials crafted for modern living.</p>
                 <div class="social-row">
                   <a href="${DATA.brand.facebook}" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Facebook" class="social-btn">${FACEBOOK_ICON}<span>Facebook</span></a>
                   <a href="${DATA.brand.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Follow CartNova on Instagram" class="social-btn">${INSTAGRAM_ICON}<span>Instagram</span></a>
@@ -567,8 +567,8 @@
               </div>
               <div>
                 <h2 class="footer-title">Contact Us</h2>
-                <ul class="footer-list" style="color:#9ca3af;">
-                  <li>${DATA.brand.address}</li>
+                <ul class="footer-list footer-contact-list">
+                  <li><address class="footer-address">${DATA.brand.address}, India</address></li>
                   <li><a href="tel:${DATA.brand.phone.replace(/\s+/g, "")}">${DATA.brand.phone}</a></li>
                   <li><a href="mailto:${DATA.brand.email}">${DATA.brand.email}</a></li>
                   <li>${DATA.brand.hours}</li>
