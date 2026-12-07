@@ -69,7 +69,7 @@ export default function AboutPage() {
                 About CartNova
               </p>
               <h1 className="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#021331] leading-tight">
-                Your Style. Your Choice. Your Store.
+                About CartNova: Quality Everyday Essentials
               </h1>
               <p className="mt-5 text-base text-gray-600 leading-relaxed">
                 CartNova was founded to replace cluttered online marketplaces with a calm, modern

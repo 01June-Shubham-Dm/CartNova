@@ -46,13 +46,14 @@ export const metadata: Metadata = {
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'OnlineStore'],
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   slogan: SITE_TAGLINE,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   email: BUSINESS_INFO.email,
+  areaServed: 'IN',
   telephone: BUSINESS_INFO.phone,
   address: {
     '@type': 'PostalAddress',

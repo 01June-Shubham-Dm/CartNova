@@ -1466,9 +1466,16 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 768px) {
+  .grid-2,
+  .product-gallery-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media (max-width: 640px) {
   .grid-4, .grid-3, .grid-2, .footer-grid, .value-grid, .admin-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
   .promo-banner { padding: 26px; }
   .admin-topbar, .admin-main { padding-left: 16px; padding-right: 16px; }

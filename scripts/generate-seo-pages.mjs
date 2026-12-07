@@ -19,6 +19,72 @@ const INSTAGRAM_ICON = `<svg viewBox="0 0 24 24" width="15" height="15" fill="cu
 const WHATSAPP_ICON = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.08 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>`;
 const GOOGLE_BUSINESS_ICON = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
 
+const BLOG_SEO_MAP = {
+  "10-wardrobe-essentials-2025": {
+    title: "10 Wardrobe Essentials for Minimalists | CartNova Blog",
+    description:
+      "Build a capsule wardrobe with Oxford shirts, tailored outerwear, and sneakers. Explore our minimalist clothing guide and shop CartNova essentials.",
+  },
+  "style-home-on-budget": {
+    title: "Style a Calm Home on a Budget | CartNova Blog",
+    description:
+      "Interior styling ideas on a budget: warm ambient task lighting, woven throws, and ceramic accents. Explore Home & Living picks at CartNova India.",
+  },
+  "ultimate-guide-choosing-headphones": {
+    title: "Noise-Cancelling Headphones Buying Guide | CartNova Blog",
+    description:
+      "Compare hybrid ANC, 40-hour battery life, and Bluetooth audio codecs before buying wireless headphones. Read CartNova tech buying advice.",
+  },
+  "5-skincare-mistakes": {
+    title: "5 Daily Skincare Habits for Clear Skin | CartNova Blog",
+    description:
+      "Improve skin clarity with Vitamin C serum, daily SPF protection, and gentle barrier-safe routines. Explore CartNova beauty guides.",
+  },
+};
+
+const CATEGORY_SEO_MAP = {
+  "womens-fashion": {
+    title: "Women's Clothing & Fashion Online India | CartNova",
+    description:
+      "Shop women's clothing online in India at CartNova: floral dresses, ethnic kurti sets, palazzo trousers, and cashmere cardigans with free delivery over ₹999.",
+  },
+  "mens-fashion": {
+    title: "Men's Clothing & Apparel Online India | CartNova",
+    description:
+      "Shop men's clothing online in India at CartNova: Oxford shirts, slim stretch chinos, leather jackets, and navy blazers with free delivery over ₹999.",
+  },
+  electronics: {
+    title: "Consumer Electronics & Audio Online India | CartNova",
+    description:
+      "Buy wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards online at CartNova India with COD and fast shipping.",
+  },
+  "beauty-personal-care": {
+    title: "Skincare & Beauty Products Online India | CartNova",
+    description:
+      "Shop Vitamin C facial serum, matte lipsticks, argan hair care kits, and luxury fragrance online in India at CartNova with free shipping over ₹999.",
+  },
+  "home-living": {
+    title: "Modern Home Decor & Living Online India | CartNova",
+    description:
+      "Shop LED desk lamps, organic cotton throws, stoneware planters, and botanical soy candles online at CartNova India with free express shipping above ₹999.",
+  },
+  "shoes-footwear": {
+    title: "Shoes, Sneakers & Boots Online India | CartNova",
+    description:
+      "Buy handcrafted Chelsea boots, canvas sneakers, knit running shoes, and suede block heels online in India at CartNova with free shipping over ₹999.",
+  },
+  accessories: {
+    title: "Watches, Bags & Fashion Accessories India | CartNova",
+    description:
+      "Shop minimalist watches, full-grain leather tote bags, polarized aviator sunglasses, and mulberry silk scarves online in India at CartNova.",
+  },
+  "kids-collection": {
+    title: "Kids Clothing, Shoes & Toys Online India | CartNova",
+    description:
+      "Shop organic cotton kids tees, weatherproof rain boots, animal daypacks, and 500-piece building blocks online in India at CartNova Store.",
+  },
+};
+
 const BLOG_CATEGORY_MAP = {
   "10-wardrobe-essentials-2025": [
     "mens-fashion",
@@ -92,26 +158,70 @@ function fitTitle(primary, suffix = " | CartNova") {
   return `${clean}${suffix}`;
 }
 
+const DANGLING_STOP_WORDS = new Set([
+  "and",
+  "or",
+  "for",
+  "from",
+  "to",
+  "with",
+  "of",
+  "in",
+  "on",
+  "at",
+  "by",
+  "the",
+  "a",
+  "an",
+  "as",
+  "into",
+  "onto",
+]);
+
+function trimCleanWords(text, maxLen) {
+  let clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean.replace(/[,:;.\s-]+$/, "");
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(" ");
+  let cut = (lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s-]+$/, "");
+  const parts = cut.split(" ");
+  while (parts.length > 5 && DANGLING_STOP_WORDS.has(parts[parts.length - 1].toLowerCase())) {
+    parts.pop();
+  }
+  return parts.join(" ").replace(/[,:;.\s-]+$/, "");
+}
+
 function fitDescription(
   primary,
-  extra = "Shop online at CartNova India with free express delivery over ₹999."
+  extra = "Shop online at CartNova India with free shipping over ₹999."
 ) {
   const cleanPrimary = String(primary || "").replace(/\s+/g, " ").trim();
-  if (cleanPrimary.length >= 120 && cleanPrimary.length <= 160) {
-    return cleanPrimary;
+  if (cleanPrimary.length >= 120 && cleanPrimary.length <= 155) {
+    return cleanPrimary.endsWith(".") ? cleanPrimary : `${cleanPrimary}.`;
   }
-  let combined = cleanPrimary.endsWith(".")
-    ? `${cleanPrimary} ${extra}`
-    : `${cleanPrimary}. ${extra}`;
+  const firstSentenceMatch = cleanPrimary.match(/^[^.!?]+[.!?]/);
+  const firstSentence = firstSentenceMatch ? firstSentenceMatch[0].trim() : cleanPrimary;
+  if (firstSentence.length <= 105) {
+    const withExtra = `${firstSentence} ${extra}`;
+    if (withExtra.length >= 120 && withExtra.length <= 155) {
+      return withExtra;
+    }
+    if (withExtra.length < 120) {
+      return `${withExtra} COD and UPI accepted.`;
+    }
+    return `${trimCleanWords(withExtra, 154)}.`;
+  }
+  let combined = cleanPrimary.endsWith(".") ? `${cleanPrimary} ${extra}` : `${cleanPrimary}. ${extra}`;
   if (combined.length < 120) {
     combined += " COD and UPI supported.";
   }
-  if (combined.length <= 160) {
+  if (combined.length <= 155) {
     return combined;
   }
-  const sliced = combined.slice(0, 157);
-  const lastSpace = sliced.lastIndexOf(" ");
-  return (lastSpace > 115 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s-]+$/, "") + ".";
+  if (firstSentence.length >= 115 && firstSentence.length <= 155) {
+    return firstSentence;
+  }
+  return `${trimCleanWords(combined, 154)}.`;
 }
 
 function parseDateToISO(dateStr) {
@@ -363,11 +473,14 @@ function buildCategoryPage(cat, data, categoryMap) {
   const relatedBlogSlug = CATEGORY_BLOG_MAP[cat.slug];
   const relatedBlog = data.blogPosts.find((b) => b.slug === relatedBlogSlug);
 
-  const title = fitTitle(`${cat.name} Online India`, " | CartNova");
-  const description = fitDescription(
-    `Shop ${cat.name} online at CartNova India: ${cat.description}`,
-    `Browse ${catProducts.length} curated items with free shipping over ₹999.`
-  );
+  const seoOverride = CATEGORY_SEO_MAP[cat.slug];
+  const title = seoOverride ? seoOverride.title : fitTitle(`${cat.name} Online India`, " | CartNova");
+  const description = seoOverride
+    ? seoOverride.description
+    : fitDescription(
+        `Shop ${cat.name} online at CartNova India: ${cat.description}`,
+        `Browse ${catProducts.length} curated items with free shipping over ₹999.`
+      );
 
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -535,10 +648,14 @@ function buildProductPage(product, data, categoryMap) {
   const reviews = (data.reviews && data.reviews[product.slug]) || [];
 
   const title = fitTitle(`Buy ${product.name} Online`, " | CartNova");
-  const description = fitDescription(
-    `${product.name} (${catName}) at ${formatINR(price)}. ${product.description}`,
-    "Order online at CartNova India."
-  );
+  const prodFirstSentence = String(product.description || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/)[0] || product.description;
+  const rawProdDesc = `Buy ${product.name} (${catName}) for ${formatINR(price)} at CartNova India. ${prodFirstSentence}`;
+  const description =
+    rawProdDesc.length <= 158
+      ? rawProdDesc.length >= 120
+        ? rawProdDesc
+        : `${rawProdDesc} Free shipping over ₹999.`
+      : `${trimCleanWords(rawProdDesc, 154)}.`;
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -841,11 +958,14 @@ function buildBlogPage(post, data, categoryMap) {
   const base = "../../";
   const canonicalUrl = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}/`;
   const isoDate = parseDateToISO(post.date);
-  const title = fitTitle(post.title, " | CartNova Blog");
-  const description = fitDescription(
-    post.excerpt,
-    "Read the full curated lifestyle and shopping guide from CartNova India."
-  );
+  const seoOverride = BLOG_SEO_MAP[post.slug];
+  const title = seoOverride ? seoOverride.title : fitTitle(post.title, " | CartNova Blog");
+  const description = seoOverride
+    ? seoOverride.description
+    : fitDescription(
+        post.excerpt,
+        "Read the full curated lifestyle and shopping guide from CartNova India."
+      );
 
   const relatedCatSlugs = BLOG_CATEGORY_MAP[post.slug] || [];
   const relatedCategories = relatedCatSlugs
