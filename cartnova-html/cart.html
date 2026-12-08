@@ -195,18 +195,18 @@
             ${s.detailed.map(({ product, qty, unit, lineTotal }) => `
               <div class="card" style="display:flex;gap:16px;align-items:center;">
                 <a href="${CartNova.productHref(product.slug)}" style="width:92px;height:92px;border-radius:14px;overflow:hidden;flex-shrink:0;background:#f9fafb;border:1px solid #e5e7eb;">
-                  <img src="${product.images[0]}" alt="${CartNova.escapeHtml(product.name)} at CartNova Store" width="92" height="92" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+                  <img src="${CartNova.escapeHtml((product.images && product.images[0]) || "")}" alt="${CartNova.escapeHtml(product.name)} at CartNova Store" width="92" height="92" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
                 </a>
                 <div style="flex:1;">
                   <a href="${CartNova.productHref(product.slug)}" style="font-weight:700;font-size:15px;">${CartNova.escapeHtml(product.name)}</a>
                   <p style="margin:4px 0 10px;font-size:13px;color:#4b5563;">${CartNova.formatINR(unit)} each</p>
                   <div style="display:flex;align-items:center;gap:12px;">
                     <div style="display:inline-flex;align-items:center;border:1px solid #e5e7eb;border-radius:999px;">
-                      <button type="button" onclick="setItemQty('${product.id}', ${qty - 1})" style="border:none;background:transparent;padding:4px 10px;cursor:pointer;">−</button>
+                      <button type="button" aria-label="Decrease quantity" data-pid="${CartNova.escapeHtml(product.id)}" onclick="setItemQty(this.getAttribute('data-pid'), ${qty - 1})" style="border:none;background:transparent;padding:4px 10px;cursor:pointer;">−</button>
                       <span style="font-size:13px;font-weight:700;min-width:22px;text-align:center;">${qty}</span>
-                      <button type="button" onclick="setItemQty('${product.id}', ${qty + 1})" style="border:none;background:transparent;padding:4px 10px;cursor:pointer;">+</button>
+                      <button type="button" aria-label="Increase quantity" data-pid="${CartNova.escapeHtml(product.id)}" onclick="setItemQty(this.getAttribute('data-pid'), ${qty + 1})" style="border:none;background:transparent;padding:4px 10px;cursor:pointer;">+</button>
                     </div>
-                    <button type="button" onclick="delItem('${product.id}')" style="border:none;background:transparent;color:#dc2626;font-size:12px;font-weight:600;cursor:pointer;">Remove</button>
+                    <button type="button" data-pid="${CartNova.escapeHtml(product.id)}" onclick="delItem(this.getAttribute('data-pid'))" style="border:none;background:transparent;color:#dc2626;font-size:12px;font-weight:600;cursor:pointer;">Remove</button>
                   </div>
                 </div>
                 <strong style="font-size:16px;">${CartNova.formatINR(lineTotal)}</strong>

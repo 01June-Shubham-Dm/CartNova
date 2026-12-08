@@ -216,15 +216,21 @@
 
     const related = CartNova.DATA.blogPosts.filter((p) => p.slug !== post.slug);
 
+    const safeTitle = CartNova.escapeHtml(post.title);
+    const safeCat = CartNova.escapeHtml(post.category);
+    const safeAuthor = CartNova.escapeHtml(post.author || "CartNova Editorial");
+    const safeDate = CartNova.escapeHtml(post.date);
+    const safeImg = CartNova.escapeHtml(post.image);
+
     document.getElementById("post-root").innerHTML = `
       <div style="font-size:12px;color:#6b7280;margin-bottom:14px;">
-        <a href="index.html">Home</a> / <a href="blog.html">Blog</a> / <strong style="color:#111827;">${post.title}</strong>
+        <a href="index.html">Home</a> / <a href="blog.html">Blog</a> / <strong style="color:#111827;">${safeTitle}</strong>
       </div>
-      <span class="pill active">${post.category}</span>
-      <h1 style="font-size:clamp(28px,4vw,42px);margin:14px 0;line-height:1.15;">${post.title}</h1>
-      <p style="font-size:14px;color:#6b7280;border-bottom:1px solid #e5e7eb;padding-bottom:16px;">By <strong style="color:#111827;">${post.author}</strong> • ${post.date}</p>
+      <span class="pill active">${safeCat}</span>
+      <h1 style="font-size:clamp(28px,4vw,42px);margin:14px 0;line-height:1.15;">${safeTitle}</h1>
+      <p style="font-size:14px;color:#6b7280;border-bottom:1px solid #e5e7eb;padding-bottom:16px;">By <strong style="color:#111827;">${safeAuthor}</strong> • ${safeDate}</p>
       <div style="border-radius:20px;overflow:hidden;margin:24px 0;border:1px solid #e5e7eb;">
-        <img src="${post.image}" alt="${CartNova.escapeHtml(post.title)} — CartNova ${CartNova.escapeHtml(post.category)} guide" width="1200" height="675" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;" />
+        <img src="${safeImg}" alt="${safeTitle} — CartNova ${safeCat} guide" width="1200" height="675" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;" />
       </div>
       <div style="font-size:16px;line-height:1.8;color:#374151;">${post.content}</div>
       <div style="margin-top:36px;padding-top:24px;border-top:1px solid #e5e7eb;">

@@ -10,7 +10,7 @@ const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
 const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
-const LASTMOD = "2026-12-06";
+const LASTMOD = "2026-12-08";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 

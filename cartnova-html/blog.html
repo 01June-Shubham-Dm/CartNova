@@ -262,7 +262,7 @@
 
     function renderBlog() {
       document.getElementById("blog-pills").innerHTML = cats
-        .map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`)
+        .map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" data-cat="${CartNova.escapeHtml(c)}" onclick="setCat(this.getAttribute('data-cat'))">${CartNova.escapeHtml(c)}</button>`)
         .join("");
 
       const posts = CartNova.DATA.blogPosts.filter((p) => activeCat === "All" || p.category === activeCat);
@@ -271,12 +271,12 @@
           (p) => `
           <article class="product-card">
             <a href="${CartNova.blogHref(p.slug)}" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
-              <img src="${p.image}" alt="${CartNova.escapeHtml(p.title)} — CartNova ${CartNova.escapeHtml(p.category)} guide" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="${CartNova.escapeHtml(p.image)}" alt="${CartNova.escapeHtml(p.title)} — CartNova ${CartNova.escapeHtml(p.category)} guide" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
             </a>
             <div class="product-body">
-              <span class="product-cat" style="color:#0284c7;">${p.category} • ${p.date}</span>
+              <span class="product-cat" style="color:#0284c7;">${CartNova.escapeHtml(p.category)} • ${CartNova.escapeHtml(p.date)}</span>
               <a href="${CartNova.blogHref(p.slug)}" class="product-title" style="font-size:18px;margin:8px 0;">${CartNova.escapeHtml(p.title)}</a>
-              <p style="font-size:13px;color:#4b5563;margin:0 0 14px;flex:1;">${p.excerpt}</p>
+              <p style="font-size:13px;color:#4b5563;margin:0 0 14px;flex:1;">${CartNova.escapeHtml(p.excerpt)}</p>
               <a href="${CartNova.blogHref(p.slug)}" style="font-size:13px;font-weight:700;">Read More →</a>
             </div>
           </article>
