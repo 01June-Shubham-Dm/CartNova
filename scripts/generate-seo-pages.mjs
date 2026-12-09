@@ -11,7 +11,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
 const LASTMOD = "2026-12-09";
-const ASSET_VERSION = "20261209p";
+const ASSET_VERSION = "20261209m";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -409,7 +409,7 @@ function renderSsrHeader(base, data, activePage = "") {
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="${base}index.html" class="brand">
-                <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
+                <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
@@ -466,7 +466,7 @@ function renderSsrFooter(base, data) {
             <div class="footer-grid">
               <div>
                 <a href="${base}index.html" class="brand brand-footer">
-                  <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
+                  <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p class="footer-tagline">${escapeHtml(data.brand.tagline)}</p>
@@ -1555,7 +1555,8 @@ function updateRootSsrContent(data, categoryMap) {
     html = html
       .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
       .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${ASSET_VERSION}`)
-      .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`);
+      .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`)
+      .replace(/assets\/admin\.js(?:\?v=[^"']*)?/g, `assets/admin.js?v=${ASSET_VERSION}`);
     fs.writeFileSync(filePath, html, "utf8");
   }
 

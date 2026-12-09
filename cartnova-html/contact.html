@@ -33,7 +33,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261209p" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261209m" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -106,7 +106,7 @@
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="index.html" class="brand">
-                <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
+                <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
@@ -160,7 +160,7 @@
         <p style="color:#4b5563;margin:6px 0 0;">Questions about orders, sizing, or returns? Write to us and our team will respond promptly.</p>
       </div>
 
-      <div class="grid-2" style="grid-template-columns:1fr 1.3fr;align-items:start;">
+      <div class="grid-2 split-contact">
         <div class="card-muted" style="display:flex;flex-direction:column;gap:14px;">
           <h2 style="margin:0;font-size:18px;">Contact Information</h2>
           <p style="margin:0;font-size:14px;"><strong>Email:</strong> <a href="mailto:shubhammarketing20@gmail.com" style="text-decoration:underline;">shubhammarketing20@gmail.com</a></p>
@@ -231,7 +231,7 @@
             <div class="footer-grid">
               <div>
                 <a href="index.html" class="brand brand-footer">
-                  <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
+                  <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p class="footer-tagline">Your Style. Your Choice. Your Store.</p>
@@ -281,8 +281,8 @@
         </footer>
 <!-- SSR:FOOTER:END --></div>
 
-  <script src="assets/data.js?v=20261209p"></script>
-  <script src="assets/app.js?v=20261209p"></script>
+  <script src="assets/data.js?v=20261209m"></script>
+  <script src="assets/app.js?v=20261209m"></script>
   <script>
     CartNova.renderLayout("contact");
     document.getElementById("contact-form").addEventListener("submit", function (e) {
@@ -291,8 +291,13 @@
       const email = document.getElementById("c-email").value.trim();
       const phone = document.getElementById("c-phone").value.trim();
       const msg = document.getElementById("c-msg").value.trim();
-      if (name.length < 2 || msg.length < 10) {
-        CartNova.showToast("Please enter a valid name and at least 10 characters in your message.", "error");
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 10) {
+        CartNova.showToast("Please enter your name, a valid email, and a message of at least 10 characters.", "error");
+        return;
+      }
+      if (phone && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
+        CartNova.showToast("Please enter a valid 10-digit phone number or leave phone blank.", "error");
         return;
       }
       CartNova.Store.addContact({ name, email, phone, message: msg });

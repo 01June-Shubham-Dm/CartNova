@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261209p" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261209m" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -55,7 +55,7 @@
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="index.html" class="brand">
-                <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
+                <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
@@ -111,7 +111,7 @@
             <div class="footer-grid">
               <div>
                 <a href="index.html" class="brand brand-footer">
-                  <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
+                  <img src="assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p class="footer-tagline">Your Style. Your Choice. Your Store.</p>
@@ -161,8 +161,8 @@
         </footer>
 <!-- SSR:FOOTER:END --></div>
 
-  <script src="assets/data.js?v=20261209p"></script>
-  <script src="assets/app.js?v=20261209p"></script>
+  <script src="assets/data.js?v=20261209m"></script>
+  <script src="assets/app.js?v=20261209m"></script>
   <script>
     CartNova.renderLayout("cart");
     const s = CartNova.getCartSummary();
@@ -172,7 +172,7 @@
       root.innerHTML = `<div class="card-muted" style="text-align:center;padding:48px;"><h2>Your cart is empty</h2><a href="shop.html" class="btn btn-primary" style="margin-top:12px;">Browse Products</a></div>`;
     } else {
       root.innerHTML = `
-        <form id="checkout-form" class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start;">
+        <form id="checkout-form" class="grid-2 split-checkout">
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
             <h2 style="margin:0 0 4px;font-size:18px;">Shipping Information</h2>
             <input type="text" id="co-name" required class="input" placeholder="Full Name *" />
@@ -210,14 +210,38 @@
 
       document.getElementById("checkout-form").addEventListener("submit", function (e) {
         e.preventDefault();
+        const feedbackEl = document.getElementById("checkout-feedback");
+        const customer_name = document.getElementById("co-name").value.trim();
+        const email = document.getElementById("co-email").value.trim();
+        const phone = document.getElementById("co-phone").value.trim();
+        const address = document.getElementById("co-address").value.trim();
+        const city = document.getElementById("co-city").value.trim();
+        const postal_code = document.getElementById("co-postal").value.trim();
         const pmEl = document.querySelector('input[name="pm"]:checked');
+
+        const phoneDigits = phone.replace(/\D/g, "");
+        let validationError = "";
+        if (customer_name.length < 2) validationError = "Please enter your full name (at least 2 characters).";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) validationError = "Please enter a valid email address.";
+        else if (phoneDigits.length < 10 || phoneDigits.length > 15) validationError = "Please enter a valid 10-digit phone number.";
+        else if (address.length < 5) validationError = "Please enter your complete street address.";
+        else if (city.length < 2) validationError = "Please enter a valid city name.";
+        else if (!/^\d{6}$/.test(postal_code)) validationError = "Please enter a valid 6-digit Indian PIN code.";
+
+        if (validationError) {
+          feedbackEl.textContent = validationError;
+          CartNova.showToast(validationError, "error");
+          return;
+        }
+        feedbackEl.textContent = "";
+
         const result = CartNova.Store.createOrder({
-          customer_name: document.getElementById("co-name").value.trim(),
-          email: document.getElementById("co-email").value.trim(),
-          phone: document.getElementById("co-phone").value.trim(),
-          address: document.getElementById("co-address").value.trim(),
-          city: document.getElementById("co-city").value.trim(),
-          postal_code: document.getElementById("co-postal").value.trim(),
+          customer_name,
+          email,
+          phone,
+          address,
+          city,
+          postal_code,
           payment_method: pmEl ? pmEl.value : "cod",
         });
 

@@ -176,6 +176,9 @@
       if (!summary.detailed.length) return null;
 
       for (const line of summary.detailed) {
+        if (!Number.isFinite(line.qty) || line.qty <= 0) {
+          return { error: `Invalid quantity for ${line.product.name}.` };
+        }
         const prod = store.products.find((p) => p.id === line.product.id);
         if (!prod || prod.stock < line.qty) {
           return { error: `Insufficient stock for ${line.product.name}.` };
@@ -298,6 +301,8 @@
   }
 
   function addToCart(productId, qty = 1) {
+    const cleanQty = Math.floor(Number(qty));
+    if (!Number.isFinite(cleanQty) || cleanQty <= 0) return;
     const product = DATA.products.find((p) => p.id === productId);
     if (!product) return;
     if (product.stock <= 0) {
@@ -307,23 +312,24 @@
     const cart = getCart();
     const existing = cart.find((item) => item.id === productId);
     if (existing) {
-      existing.qty = Math.min(product.stock, existing.qty + qty);
+      existing.qty = Math.min(product.stock, existing.qty + cleanQty);
     } else {
-      cart.push({ id: product.id, qty: Math.min(product.stock, qty) });
+      cart.push({ id: product.id, qty: Math.min(product.stock, cleanQty) });
     }
     saveCart(cart);
     showToast(`${product.name} added to cart`);
   }
 
   function updateQty(productId, qty) {
+    const cleanQty = Math.floor(Number(qty));
     let cart = getCart();
-    if (qty <= 0) {
+    if (!Number.isFinite(cleanQty) || cleanQty <= 0) {
       cart = cart.filter((item) => item.id !== productId);
     } else {
       const product = DATA.products.find((p) => p.id === productId);
       const max = product ? product.stock : 99;
       cart = cart.map((item) =>
-        item.id === productId ? { ...item, qty: Math.min(max, qty) } : item
+        item.id === productId ? { ...item, qty: Math.min(max, cleanQty) } : item
       );
     }
     saveCart(cart);
@@ -348,12 +354,13 @@
 
     for (const entry of cart) {
       const product = DATA.products.find((p) => p.id === entry.id);
-      if (!product) continue;
+      const cleanQty = Math.floor(Number(entry.qty));
+      if (!product || !Number.isFinite(cleanQty) || cleanQty <= 0) continue;
       const unit = effectivePrice(product);
-      itemCount += entry.qty;
-      originalSubtotal += product.price * entry.qty;
-      subtotal += unit * entry.qty;
-      detailed.push({ product, qty: entry.qty, unit, lineTotal: unit * entry.qty });
+      itemCount += cleanQty;
+      originalSubtotal += product.price * cleanQty;
+      subtotal += unit * cleanQty;
+      detailed.push({ product, qty: cleanQty, unit, lineTotal: unit * cleanQty });
     }
 
     const discount = Math.max(0, originalSubtotal - subtotal);
@@ -449,9 +456,11 @@
         <div class="announcement">
           <div class="container announcement-inner">
             <div class="announcement-contact">
-              <a href="tel:${DATA.brand.phone.replace(/\s+/g, "")}">${DATA.brand.phone}</a>
-              <span class="sep">•</span>
-              <a href="mailto:${DATA.brand.email}">${DATA.brand.email}</a>
+              <a href="tel:${DATA.brand.phone.replace(/\s+/g, "")}">☎ ${DATA.brand.phone}</a>
+              <span class="sep">|</span>
+              <a href="mailto:${DATA.brand.email}">✉ ${DATA.brand.email}</a>
+              <span class="sep">|</span>
+              <a href="${DATA.brand.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
             </div>
             <div class="announcement-promo">
               Free express shipping on orders over ₹999 • <a href="${BASE}shop.html?deals=true">Shop Special Offers</a>
@@ -463,7 +472,7 @@
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="${BASE}index.html" class="brand">
-                <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" decoding="async" />
+                <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
@@ -537,7 +546,7 @@
             <div class="footer-grid">
               <div>
                 <a href="${BASE}index.html" class="brand brand-footer">
-                  <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" decoding="async" />
+                  <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p class="footer-tagline">${DATA.brand.tagline}</p>

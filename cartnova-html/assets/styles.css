@@ -1846,3 +1846,62 @@ button, input, select, textarea {
     scroll-margin-top: 84px;
   }
 }
+
+/* Responsive split grids & mobile cart rows (preserving desktop ratios without inline overrides) */
+.split-cart {
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+}
+
+.split-checkout {
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+}
+
+.split-contact {
+  grid-template-columns: 1fr 1.3fr;
+  align-items: start;
+}
+
+.cart-item-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-total {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.product-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .split-cart,
+  .split-checkout,
+  .split-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-item-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cart-item-total {
+    margin-left: auto;
+  }
+  .product-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
