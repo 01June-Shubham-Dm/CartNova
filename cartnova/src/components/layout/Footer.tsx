@@ -139,6 +139,38 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/policies#privacy"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/policies#terms"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/policies#shipping"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/policies#returns"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Returns &amp; Refund Policy
+                </Link>
+              </li>
+              <li>
                 <Link href="/cart" className="text-gray-400 hover:text-white transition-colors">
                   Shopping Cart
                 </Link>

@@ -561,6 +561,10 @@
                   <li><a href="${BASE}blog.html">Editorial Blog</a></li>
                   <li><a href="${BASE}about.html">About CartNova</a></li>
                   <li><a href="${BASE}contact.html">Contact Us</a></li>
+                  <li><a href="${BASE}policies#privacy">Privacy Policy</a></li>
+                  <li><a href="${BASE}policies#terms">Terms of Service</a></li>
+                  <li><a href="${BASE}policies#shipping">Shipping Policy</a></li>
+                  <li><a href="${BASE}policies#returns">Returns &amp; Refund Policy</a></li>
                   <li><a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a></li>
                   <li><a href="${BASE}admin.html" rel="nofollow">Admin Panel</a></li>
                 </ul>

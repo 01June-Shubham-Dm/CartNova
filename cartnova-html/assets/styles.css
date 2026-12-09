@@ -1754,3 +1754,95 @@ button, input, select, textarea {
   font-weight: 600;
   text-decoration: underline;
 }
+
+
+/* Store Policies Page (reuses card, pill, and typography tokens) */
+.policy-hero-box {
+  margin-bottom: 24px;
+}
+
+.policy-hero-sub {
+  color: var(--muted);
+  margin: 8px 0 18px;
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+.policy-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.policy-stack {
+  display: grid;
+  gap: 28px;
+}
+
+.policy-card {
+  scroll-margin-top: 96px;
+}
+
+.policy-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.policy-card-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+.policy-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.policy-card h3 {
+  margin: 20px 0 8px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.policy-card p {
+  margin: 0 0 12px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.policy-card a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.policy-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.policy-list li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 640px) {
+  .policy-card {
+    padding: 20px;
+    scroll-margin-top: 84px;
+  }
+}

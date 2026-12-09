@@ -489,6 +489,10 @@ function renderSsrFooter(base, data) {
                   <li><a href="${base}blog.html">Editorial Blog</a></li>
                   <li><a href="${base}about.html">About CartNova</a></li>
                   <li><a href="${base}contact.html">Contact Us</a></li>
+                  <li><a href="${base}policies#privacy">Privacy Policy</a></li>
+                  <li><a href="${base}policies#terms">Terms of Service</a></li>
+                  <li><a href="${base}policies#shipping">Shipping Policy</a></li>
+                  <li><a href="${base}policies#returns">Returns &amp; Refund Policy</a></li>
                   <li><a href="${base}cart.html" rel="nofollow">Shopping Cart</a></li>
                   <li><a href="${base}admin.html" rel="nofollow">Admin Panel</a></li>
                 </ul>
@@ -1301,6 +1305,218 @@ ${productCardsHtml}
 `;
 }
 
+function buildPoliciesPage(data) {
+  const base = "../";
+  const canonicalUrl = `${SITE_URL}/policies`;
+  const title = "Store Policies — Privacy, Terms, Shipping & Returns | CartNova";
+  const description =
+    "Read CartNova India's Privacy Policy, Terms of Service, Shipping Policy (free over ₹999), and Returns & Refund Policy for online orders.";
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Policies", item: canonicalUrl },
+    ],
+  };
+
+  const head = renderHead({
+    base,
+    title,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    ogImage: `${SITE_URL}/assets/logo.png`,
+    jsonLdItems: [webPageSchema, breadcrumbSchema],
+  });
+
+  const email = escapeHtml(data.brand.email);
+  const phone = escapeHtml(data.brand.phone);
+  const telHref = `tel:${data.brand.phone.replace(/\s+/g, "")}`;
+  const address = escapeHtml(data.brand.address);
+  const hours = escapeHtml(data.brand.hours);
+
+  return `<!DOCTYPE html>
+<html lang="en-IN">
+${head}
+<body>
+${renderGtmNoScript()}
+  <div id="site-header">${renderSsrHeader(base, data, "")}</div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="${base}index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Store Policies</span>
+        </nav>
+
+        <div class="policy-hero-box">
+          <p class="eyebrow">Customer Care &amp; Legal</p>
+          <h1 class="section-title">CartNova Store Policies</h1>
+          <p class="policy-hero-sub">Transparent customer policies governing personal data privacy, terms of service, Pan-India shipping, and returns or refunds for online clothing and lifestyle orders placed at CartNova. Last updated: December 9, 2026.</p>
+          <nav class="policy-nav-pills" aria-label="Policy sections">
+            <a href="#privacy" class="pill active" data-policy-link="privacy">Privacy Policy</a>
+            <a href="#terms" class="pill" data-policy-link="terms">Terms of Service</a>
+            <a href="#shipping" class="pill" data-policy-link="shipping">Shipping Policy</a>
+            <a href="#returns" class="pill" data-policy-link="returns">Returns &amp; Refund Policy</a>
+          </nav>
+        </div>
+
+        <div class="policy-stack">
+          <section id="privacy" class="card policy-card">
+            <div class="policy-card-head">
+              <div>
+                <p class="eyebrow">Section 01</p>
+                <h2>Privacy Policy</h2>
+              </div>
+              <span class="policy-badge">Data Protection</span>
+            </div>
+            <p>CartNova (<strong>[Registered Business / Legal Entity Name]</strong>) values your trust and handles customer information responsibly in line with applicable Indian digital data and consumer protection laws.</p>
+
+            <h3>1. Personal Information We Collect</h3>
+            <ul class="policy-list">
+              <li><strong>Order &amp; Contact Information:</strong> Full name, email address, phone number, street address, city, and PIN code submitted during checkout or via our <a href="${base}contact.html">Contact Us</a> form.</li>
+              <li><strong>Transaction Details:</strong> Ordered apparel or lifestyle items, order reference code, and payment mode selected (Cash on Delivery or Razorpay). Card numbers, UPI PINs, and bank passwords are processed directly by Razorpay and are not stored in plaintext on CartNova.</li>
+              <li><strong>Technical &amp; Usage Information:</strong> Browser storage used locally for your shopping cart and session state, along with site analytics and ad measurement signals from Google Tag Manager and Google AdSense.</li>
+            </ul>
+
+            <h3>2. How We Use Information &amp; Cookies</h3>
+            <p>Customer contact and shipping details are used strictly to confirm orders, coordinate delivery, process return requests, answer customer queries, and optionally send promotional updates if you subscribe via our newsletter form. Essential browser storage keeps your shopping bag items saved, while analytics and advertising cookies may be controlled in your browser settings.</p>
+
+            <h3>3. Data Retention, Sharing &amp; Grievance Contact</h3>
+            <p>Information is shared only with fulfillment couriers, payment gateways (Razorpay), and statutory authorities where required by law, and retained for <strong>[Retention Period, e.g., as required under Indian tax and accounting laws]</strong>. For data access, correction, or privacy requests, contact <strong>[Grievance Officer Name]</strong> at <a href="mailto:${email}">${email}</a>, call <a href="${telHref}">${phone}</a> (${hours}), or write to ${address}, [PIN Code], India.</p>
+          </section>
+
+          <section id="terms" class="card policy-card">
+            <div class="policy-card-head">
+              <div>
+                <p class="eyebrow">Section 02</p>
+                <h2>Terms of Service</h2>
+              </div>
+              <span class="policy-badge">Website &amp; Orders</span>
+            </div>
+            <p>Welcome to CartNova (<code>https://cartnova-g9ky.onrender.com/</code>). By browsing our store or placing an order, you agree to the terms outlined below for our Indian online storefront.</p>
+
+            <h3>1. Website Access, Eligibility &amp; Customer Responsibilities</h3>
+            <ul class="policy-list">
+              <li><strong>Contractual Capacity:</strong> You confirm that you are at least 18 years of age (or shopping under parental/guardian supervision) as required under the Indian Contract Act, 1872.</li>
+              <li><strong>Accurate Order Details:</strong> You agree to provide accurate contact, phone, and shipping address details so deliveries and order confirmations reach you without delay.</li>
+              <li><strong>Acceptable Use:</strong> Automated scraping, unauthorized reproduction of catalog photography or copy, and interference with storefront or admin systems are prohibited.</li>
+            </ul>
+
+            <h3>2. Product Accuracy, Pricing &amp; Order Acceptance</h3>
+            <p>We strive to display garment textures, shades, stock counts, and product descriptions accurately; slight color variance may appear due to lighting or screen calibration. All product prices appear in Indian Rupees (INR). <strong>[GST Disclosure Placeholder: e.g., Listed prices are inclusive/exclusive of applicable GST.]</strong> In the event of a pricing, typographical, or stock discrepancy, CartNova reserves the right to cancel an affected order prior to dispatch and notify you promptly.</p>
+
+            <h3>3. Payments, Intellectual Property &amp; Governing Law</h3>
+            <p>Checkout supports Cash on Delivery (COD) and online Razorpay payments. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>[Jurisdiction City &amp; State, e.g., Rajkot, Gujarat, India]</strong>.</p>
+          </section>
+
+          <section id="shipping" class="card policy-card">
+            <div class="policy-card-head">
+              <div>
+                <p class="eyebrow">Section 03</p>
+                <h2>Shipping Policy</h2>
+              </div>
+              <span class="policy-badge">Delivery &amp; Tracking</span>
+            </div>
+            <p>CartNova ships clothing, footwear, electronics, home decor, beauty, accessories, and kids products across serviceable locations in India from Rajkot, Gujarat.</p>
+
+            <h3>1. Verified Shipping Charges</h3>
+            <ul class="policy-list">
+              <li><strong>Orders ₹999 &amp; Above:</strong> Free express shipping.</li>
+              <li><strong>Orders Below ₹999:</strong> Flat ₹99 shipping fee clearly calculated at checkout before order placement.</li>
+              <li><strong>COD / Remote Area Conditions:</strong> <strong>[Specify whether Cash on Delivery fees or PIN serviceability exceptions apply, or state None.]</strong></li>
+            </ul>
+
+            <h3>2. Order Processing, Timelines &amp; Tracking</h3>
+            <p>Orders are checked, packed, and handed over to our delivery partner (<strong>[Courier Partner Name(s)]</strong>) within <strong>[Order Processing Window, e.g., 1–2 business days]</strong>. Once shipped, estimated transit times are <strong>[Metro Cities Estimate, e.g., 3–5 business days]</strong> for major metros and <strong>[Rest of India Estimate, e.g., 5–8 business days]</strong> for other PIN codes, excluding Sundays and public holidays. Tracking IDs are sent via <strong>[Tracking Channel, e.g., Email / SMS / WhatsApp]</strong>.</p>
+
+            <h3>3. Delivery Attempts &amp; Address Changes</h3>
+            <p>Shipping address changes can only be accommodated before dispatch by contacting <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If a shipment returns due to an incorrect address or missed delivery attempts, re-dispatch arrangements will be coordinated directly with you.</p>
+          </section>
+
+          <section id="returns" class="card policy-card">
+            <div class="policy-card-head">
+              <div>
+                <p class="eyebrow">Section 04</p>
+                <h2>Returns &amp; Refund Policy</h2>
+              </div>
+              <span class="policy-badge">7-Day Support</span>
+            </div>
+            <p>Customer satisfaction matters to us. CartNova provides <strong>7-day return support</strong> from our Rajkot studio for eligible orders delivered across India (<strong>[Confirm exact statutory/merchant return eligibility terms]</strong>).</p>
+
+            <h3>1. Return &amp; Exchange Eligibility Conditions</h3>
+            <ul class="policy-list">
+              <li><strong>Clothing &amp; Accessories Condition:</strong> Apparel must be unworn, unwashed, unaltered, odor-free, and returned with original brand tags, price labels, and intact packaging/invoice.</li>
+              <li><strong>Exchanges &amp; Size Availability:</strong> <strong>[Specify size-exchange rules and stock dependency.]</strong></li>
+              <li><strong>Non-Returnable Exceptions:</strong> <strong>[Specify hygiene/clearance exceptions, e.g., opened skincare, lipsticks, fragrances, innerwear, or final-sale items.]</strong></li>
+            </ul>
+
+            <h3>2. Order Cancellations &amp; Damaged / Wrong Products</h3>
+            <p>You may request cancellation <strong>[Cancellation Cutoff Window, e.g., prior to dispatch]</strong> by reaching support on <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If an item arrives damaged, defective, or incorrect, report it within <strong>[Damage Reporting Window, e.g., 24–48 hours of delivery]</strong> along with clear parcel photos/unboxing proof for prioritized resolution.</p>
+
+            <h3>3. Return Process &amp; Refund Procedures</h3>
+            <p>To initiate a return, contact us with your CartNova order reference (<code>CN-...</code>). <strong>[Reverse Pickup / Self-Ship Condition Details.]</strong> Once the returned item passes inspection at our Rajkot studio, approved refunds are issued within <strong>[Refund Processing Timeline, e.g., 5–7 business days]</strong> to your original Razorpay UPI/card method for prepaid orders, or via <strong>[COD Refund Mode, e.g., UPI / Bank Transfer]</strong> for Cash on Delivery orders.</p>
+          </section>
+        </div>
+
+        <div class="seo-crosslinks">
+          <h2 class="seo-crosslinks-title">Continue Shopping &amp; Support</h2>
+          <ul class="seo-crosslinks-list">
+            <li><a href="${base}shop.html">Shop All Products</a></li>
+            <li><a href="${base}categories/womens-fashion/">Women's Fashion</a></li>
+            <li><a href="${base}categories/mens-fashion/">Men's Fashion</a></li>
+            <li><a href="${base}contact.html">Contact Support</a></li>
+            <li><a href="${base}about.html">About CartNova</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer">${renderSsrFooter(base, data)}</div>
+
+  <script>window.CARTNOVA_BASE = "${base}";</script>
+  <script src="${base}assets/data.js"></script>
+  <script src="${base}assets/app.js"></script>
+  <script>
+    CartNova.renderLayout("policies");
+
+    (function () {
+      const links = document.querySelectorAll("[data-policy-link]");
+      function syncActivePill() {
+        const current = (window.location.hash || "#privacy").replace("#", "");
+        links.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("data-policy-link") === current);
+        });
+      }
+      window.addEventListener("hashchange", syncActivePill);
+      links.forEach((a) => {
+        a.addEventListener("click", () => {
+          setTimeout(syncActivePill, 10);
+        });
+      });
+      syncActivePill();
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
 function replaceBlock(html, startMarker, endMarker, innerContent) {
   const startIdx = html.indexOf(startMarker);
   const endIdx = html.indexOf(endMarker);
@@ -1478,6 +1694,7 @@ function buildSitemapXml(data) {
     { loc: `${SITE_URL}/blog.html`, changefreq: "weekly", priority: "0.8" },
     { loc: `${SITE_URL}/about.html`, changefreq: "monthly", priority: "0.6" },
     { loc: `${SITE_URL}/contact.html`, changefreq: "monthly", priority: "0.6" },
+    { loc: `${SITE_URL}/policies`, changefreq: "monthly", priority: "0.6" },
     ...data.categories.map((c) => ({
       loc: `${SITE_URL}/categories/${encodeURIComponent(c.slug)}/`,
       changefreq: "weekly",
@@ -1553,6 +1770,7 @@ function buildLlmsTxt(data, categoryMap) {
 - [Editorial Blog](${SITE_URL}/blog.html): Style, home decor, skincare, and audio guides
 - [About CartNova](${SITE_URL}/about.html): Brand story, mission, and quality commitments
 - [Contact Us](${SITE_URL}/contact.html): Customer support details and store location
+- [Store Policies](${SITE_URL}/policies): Privacy Policy, Terms of Service, Shipping Policy, and Returns & Refund Policy
 
 ## Categories (${data.categories.length})
 ${catLines}
@@ -1589,6 +1807,8 @@ function main() {
     writeCleanFile(outFile, buildBlogPage(post, data, categoryMap));
   }
 
+  writeCleanFile(path.join(HTML_DIR, "policies", "index.html"), buildPoliciesPage(data));
+
   updateRootSsrContent(data, categoryMap);
 
   const { count, xml } = buildSitemapXml(data);
@@ -1596,7 +1816,7 @@ function main() {
   writeCleanFile(path.join(HTML_DIR, "llms.txt"), buildLlmsTxt(data, categoryMap));
 
   console.log(
-    `Generated ${data.categories.length} category pages, ${data.products.length} product pages, ${data.blogPosts.length} blog pages, updated SSR markers on root HTML, sitemap.xml (${count} URLs), and llms.txt.`
+    `Generated ${data.categories.length} category pages, ${data.products.length} product pages, ${data.blogPosts.length} blog pages, policies page, updated SSR markers on root HTML, sitemap.xml (${count} URLs), and llms.txt.`
   );
 }
 

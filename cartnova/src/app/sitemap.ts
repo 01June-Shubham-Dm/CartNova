@@ -3,7 +3,7 @@ import { getBlogPosts, getCategories, getProducts } from '@/lib/data';
 import { SITE_URL } from '@/lib/utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticDate = '2026-12-06T00:00:00.000Z';
+  const staticDate = '2026-12-09T00:00:00.000Z';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: staticDate, changeFrequency: 'daily', priority: 1.0 },
@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/blog`, lastModified: staticDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: staticDate, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/contact`, lastModified: staticDate, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/policies`, lastModified: staticDate, changeFrequency: 'monthly', priority: 0.6 },
   ];
 
   const [{ categories }, { products }, { posts }] = await Promise.all([
