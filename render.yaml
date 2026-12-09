@@ -20,6 +20,15 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=2592000, stale-while-revalidate=604800
+      - path: /assets/styles.css
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /assets/app.js
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /assets/data.js
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
       - path: /admin.html
         name: X-Robots-Tag
         value: noindex, nofollow

@@ -11,6 +11,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
 const LASTMOD = "2026-12-09";
+const ASSET_VERSION = "20261209p";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -560,7 +561,7 @@ ${extraMeta}  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
-  <link rel="stylesheet" href="${base}assets/styles.css" />
+  <link rel="stylesheet" href="${base}assets/styles.css?v=${ASSET_VERSION}" />
 ${jsonLdScripts}
 </head>`;
 }
@@ -755,8 +756,8 @@ ${cardsHtml}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js"></script>
-  <script src="${base}assets/app.js"></script>
+  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("shop");
 
@@ -1077,8 +1078,8 @@ ${relatedCards}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js"></script>
-  <script src="${base}assets/app.js"></script>
+  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("shop");
 
@@ -1295,8 +1296,8 @@ ${productCardsHtml}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js"></script>
-  <script src="${base}assets/app.js"></script>
+  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("blog");
   </script>
@@ -1490,8 +1491,8 @@ ${renderGtmNoScript()}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js"></script>
-  <script src="${base}assets/app.js"></script>
+  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("policies");
 
@@ -1542,7 +1543,22 @@ function updateRootSsrContent(data, categoryMap) {
     ["404.html", ""],
   ];
 
-  // Sync SSR header and footer in root HTML pages when markers exist
+  // Sync SSR header, footer, and versioned asset URLs across root HTML pages
+  const rootAssetFiles = [
+    ...rootHeaderMap.map(([fileName]) => fileName),
+    "admin.html",
+  ];
+  for (const fileName of rootAssetFiles) {
+    const filePath = path.join(HTML_DIR, fileName);
+    if (!fs.existsSync(filePath)) continue;
+    let html = fs.readFileSync(filePath, "utf8");
+    html = html
+      .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
+      .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${ASSET_VERSION}`)
+      .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`);
+    fs.writeFileSync(filePath, html, "utf8");
+  }
+
   for (const [fileName, activePage] of rootHeaderMap) {
     const filePath = path.join(HTML_DIR, fileName);
     if (!fs.existsSync(filePath)) continue;
