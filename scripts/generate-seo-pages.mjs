@@ -10,7 +10,7 @@ const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
 const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
-const LASTMOD = "2026-12-08";
+const LASTMOD = "2026-12-09";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -95,6 +95,134 @@ const BLOG_CATEGORY_MAP = {
   "style-home-on-budget": ["home-living"],
   "ultimate-guide-choosing-headphones": ["electronics"],
   "5-skincare-mistakes": ["beauty-personal-care"],
+};
+
+const BLOG_ENRICHMENT_MAP = {
+  "10-wardrobe-essentials-2025": `
+        <section class="guide-section">
+          <h2>How to Match &amp; Layer Core Capsule Pieces</h2>
+          <p>A dependable everyday wardrobe in India balances breathable natural weaves with versatile silhouettes you can wear from weekday desk hours to weekend evenings. Start with structured foundations and layer selectively according to season and occasion.</p>
+          <h3>Workwear &amp; Smart-Casual Pairings</h3>
+          <ul class="guide-list">
+            <li>Pair the <a href="../../products/classic-oxford-shirt/">Classic Oxford Shirt</a> with <a href="../../products/slim-fit-chinos/">Slim Fit Stretch Chinos</a> for breathable weekday tailoring, or layer with our <a href="../../products/formal-blazer-navy/">Tailored Navy Wool Blazer</a> for client meetings.</li>
+            <li>For relaxed women's smart-casual looks, combine the <a href="../../products/high-waist-palazzo-pants/">High-Waist Crepe Palazzo</a> with natural knitwear such as the <a href="../../products/cashmere-cardigan/">Pure Cashmere Crew Cardigan</a>.</li>
+            <li>For ethnic-to-fusion occasions, opt for breathable heritage tailoring like the <a href="../../products/embroidered-kurti-set/">Chikankari Embroidered Kurti Set</a> or flowy <a href="../../products/floral-maxi-dress/">Botanical Floral Maxi Dress</a>.</li>
+          </ul>
+          <h3>Footwear &amp; Finishing Accessories</h3>
+          <p>Minimal accessories elevate foundational outfits without adding wardrobe clutter. Ground tailored denim and chinos in <a href="../../products/white-canvas-sneakers/">Court Classic Canvas Sneakers</a> or step up to <a href="../../products/leather-chelsea-boots/">handcrafted leather Chelsea boots</a>, finished with a <a href="../../products/minimalist-watch-silver/">minimalist silver watch</a> and a <a href="../../products/leather-tote-bag/">structured pebble leather tote</a>.</p>
+          <h3>Capsule Wardrobe FAQ</h3>
+          <ul class="guide-list">
+            <li><strong>Which fabrics work best year-round in India?</strong> Combed cotton, light crepe, and breathable knit blends regulate heat well during warmer months and layer effortlessly indoors or during winter evenings.</li>
+            <li><strong>Where can I browse individual collections?</strong> Explore curated filters across <a href="../../categories/mens-fashion/">Men's Fashion</a>, <a href="../../categories/womens-fashion/">Women's Fashion</a>, <a href="../../categories/shoes-footwear/">Shoes &amp; Footwear</a>, and <a href="../../categories/accessories/">Accessories</a>.</li>
+          </ul>
+        </section>`,
+  "style-home-on-budget": `
+        <section class="guide-section">
+          <h2>Room-by-Room Styling Checklist on a Budget</h2>
+          <p>Refreshing a bedroom, study desk, or living corner does not require replacing heavy furniture. Focusing on warm lighting, layered textiles, and tactile ceramic surfaces transforms both visual warmth and everyday utility at a modest budget.</p>
+          <h3>Three High-Impact Living &amp; Workspace Upgrades</h3>
+          <ul class="guide-list">
+            <li><strong>Upgrade Desk &amp; Reading Lighting:</strong> Replace harsh overhead glare with focused directional task illumination like the <a href="../../products/ergonomic-desk-lamp/">Architect LED Task Lamp</a> to define an ergonomic study or reading zone.</li>
+            <li><strong>Introduce Tactile Cotton Layers:</strong> Drape a neutral herringbone <a href="../../products/handwoven-cotton-throw/">Handloom Organic Cotton Throw</a> across sofas or footboards to soften crisp edges with breathable unbleached texture.</li>
+            <li><strong>Anchor Shelves with Ceramic &amp; Scent:</strong> Pair matte botanical vessels such as the <a href="../../products/ceramic-planter-set/">Matte Stoneware Planter Trio</a> with subtle natural ambiance from our <a href="../../products/scented-candle-collection/">Botanical Soy Candle Quartet</a>.</li>
+          </ul>
+          <h3>Home Decor Care &amp; Buying FAQ</h3>
+          <ul class="guide-list">
+            <li><strong>Do unbleached organic cotton throws suit humid Indian climates?</strong> Yes. Handwoven organic cotton offers breathable warmth for air-conditioned rooms without trapping excess heat.</li>
+            <li><strong>How can I shop the full decor collection?</strong> Visit our curated <a href="../../categories/home-living/">Home &amp; Living category</a>, with free shipping on orders above ₹999.</li>
+          </ul>
+        </section>`,
+  "ultimate-guide-choosing-headphones": `
+        <section class="guide-section">
+          <h2>Wireless Audio Buying Checklist for Indian Commuters &amp; Remote Work</h2>
+          <p>When comparing wireless headphones and desktop audio gear in India, prioritize physical breathability, multi-hour clamping comfort, clean call pickup, and fast USB-C charging alongside Active Noise Cancellation (ANC).</p>
+          <h3>Key Technical &amp; Comfort Benchmarks</h3>
+          <ul class="guide-list">
+            <li><strong>ANC vs. Call Clarity:</strong> Look for hybrid dual-microphone ANC to soften metro, flight, or fan drone, paired with clean vocal pickup for calls—featured in our <a href="../../products/wireless-nc-headphones/">Studio ANC Wireless Headphones</a>.</li>
+            <li><strong>Long-Session Cushion Breathability:</strong> Lightweight earcups and balanced headband tension reduce heat buildup and ear fatigue during multi-hour workdays.</li>
+            <li><strong>Pairing Desk &amp; Portable Audio:</strong> Complement over-ear headphones with a compact travel speaker like the <a href="../../products/portable-bt-speaker/">Acoustic 360 Bluetooth Speaker</a>, or pair with wrist activity tracking via the <a href="../../products/smart-fitness-watch/">Pulse AMOLED Fitness Watch</a> and responsive typing from the <a href="../../products/mechanical-gaming-keyboard/">Tactile Pro Mechanical Keyboard</a>.</li>
+          </ul>
+          <h3>Audio Buying FAQ</h3>
+          <ul class="guide-list">
+            <li><strong>How long should ANC headphone batteries last?</strong> Targeting 30+ hours of ANC playback with quick USB-C top-ups ensures reliable multi-day commuting without carrying chargers daily.</li>
+            <li><strong>Where can I compare prices across Electronics?</strong> Browse all audio and tech gear in our <a href="../../categories/electronics/">Electronics collection</a> with COD and Razorpay UPI support.</li>
+          </ul>
+        </section>`,
+  "5-skincare-mistakes": `
+        <section class="guide-section">
+          <h2>Building a Practical Morning &amp; Evening Personal Care Routine</h2>
+          <p>Effective daily skincare and hair care rely on ingredient stability and consistency rather than overflowing vanity shelves. Focusing on antioxidant daytime protection and gentle nourishment helps avoid barrier sensitivity.</p>
+          <h3>Essential Steps &amp; Curated Routine Pairings</h3>
+          <ul class="guide-list">
+            <li><strong>Morning Antioxidant Step:</strong> Apply a stabilized formula like the <a href="../../products/vitamin-c-serum/">Radiance 15% Vitamin C Serum</a> onto clean skin before moisturizer and daily broad-spectrum sunscreen to brighten tone.</li>
+            <li><strong>Non-Drying Color &amp; Fragrance:</strong> Choose hydrating everyday pigments such as the <a href="../../products/matte-lipstick-collection/">Velvet Matte Lip Quartet</a> and clean signature notes like <a href="../../products/luxury-perfume-noir/">Obsidian Noir Eau de Parfum</a>.</li>
+            <li><strong>Gentle Scalp &amp; Strand Care:</strong> Pair skin routines with cold-pressed hair conditioning using the <a href="../../products/premium-hair-care-kit/">Botanical Argan Hair Ritual</a> for smooth, manageable strands.</li>
+          </ul>
+          <h3>Skincare &amp; Personal Care FAQ</h3>
+          <ul class="guide-list">
+            <li><strong>In what order should Vitamin C serum and SPF be applied?</strong> Apply Vitamin C serum right after cleansing onto dry or slightly damp skin, follow with moisturizer if needed, and finish with broad-spectrum SPF 30+ every morning.</li>
+            <li><strong>Where can I explore all beauty essentials?</strong> Shop tested favorites in our <a href="../../categories/beauty-personal-care/">Beauty &amp; Personal Care collection</a>.</li>
+          </ul>
+        </section>`,
+};
+
+const CATEGORY_GUIDE_MAP = {
+  "womens-fashion": {
+    tips: [
+      "Mix everyday fusion staples like the Chikankari Embroidered Kurti Set with flowy western options such as the Botanical Floral Maxi Dress.",
+      "Choose breathable natural drapes and soft layering knits—pair the High-Waist Crepe Palazzo with our Pure Cashmere Crew Cardigan for desk-to-evening versatility.",
+      "Check product descriptions carefully for fabric weave, fit notes, and transparent single-price vs discounted INR savings.",
+    ],
+  },
+  "mens-fashion": {
+    tips: [
+      "Build a dependable rotation starting with breathable 100% combed cotton in the Classic Oxford Shirt paired with Slim Fit Stretch Chinos.",
+      "Elevate smart-casual and evening outfits with structured outerwear such as the Full-Grain Leather Bomber or Tailored Navy Wool Blazer.",
+      "All orders above ₹999 qualify automatically for free express shipping across India, with COD and Razorpay UPI available at checkout.",
+    ],
+  },
+  electronics: {
+    tips: [
+      "Compare wireless audio endurance and ergonomic fit across the Studio ANC Wireless Headphones and portable Acoustic 360 Bluetooth Speaker.",
+      "Optimize daily productivity and fitness tracking with our Tactile Pro Mechanical Keyboard and Pulse AMOLED Fitness Watch.",
+      "Every Electronics item shows real-time stock count, transparent INR discount pricing, and 7-day customer return assistance from Rajkot.",
+    ],
+  },
+  "beauty-personal-care": {
+    tips: [
+      "Keep skincare simple with stabilized morning antioxidants like the Radiance 15% Vitamin C Serum followed by broad-spectrum sunscreen.",
+      "Pair sulfate-free strand nourishment in the Botanical Argan Hair Ritual with hydration-friendly Velvet Matte Lip Quartet shades.",
+      "Add Obsidian Noir Eau de Parfum or bundle above ₹999 to unlock complimentary express shipping nationwide.",
+    ],
+  },
+  "home-living": {
+    tips: [
+      "Balance workspace ergonomics and warm lighting using the Architect LED Task Lamp alongside soft ambient Soy Candle accents.",
+      "Introduce natural organic textures effortlessly with the Handloom Organic Cotton Throw and Matte Stoneware Planter Trio.",
+      "Curated for modern Indian homes with protective packaging, transparent pricing, and easy Cash on Delivery.",
+    ],
+  },
+  "shoes-footwear": {
+    tips: [
+      "Select cushioned knit comfort in Velocity Knit Running Shoes for active daily walks or minimalist Court Classic Canvas Sneakers for everyday styling.",
+      "Upgrade formal and smart-casual rotation with handcrafted Leather Chelsea Boots or Sculpted Suede Block Heels.",
+      "Compare discounted INR prices and stock availability directly on each footwear product page.",
+    ],
+  },
+  accessories: {
+    tips: [
+      "Choose durable full-grain finishing with our Structured Pebble Leather Tote and timeless Chrono Minimalist Silver Watch.",
+      "Add sunny-day glare reduction using Polarized Titanium Aviators or tactile print accents with the Hand-Rolled Mulberry Silk Scarf.",
+      "All four signature accessories ship with complimentary express delivery across India over ₹999.",
+    ],
+  },
+  "kids-collection": {
+    tips: [
+      "Prioritize breathable all-day comfort for active kids with the Organic Dino Graphic Tee Pack and cushioned Explorer Kids Daypack.",
+      "Stay ready for monsoon play and indoor STEM learning with All-Weather Kids Rain Boots and Creative Architect 500pc Blocks.",
+      "Order toys, school bags, and kids apparel together with COD support and transparent pricing.",
+    ],
+  },
 };
 
 const CATEGORY_BLOG_MAP = {
@@ -534,6 +662,30 @@ function buildCategoryPage(cat, data, categoryMap) {
     )
     .join("\n              ");
 
+  const catPrices = catProducts.map((p) => effectivePrice(p)).filter((n) => n > 0);
+  const lowPrice = catPrices.length ? Math.min(...catPrices) : 0;
+  const highPrice = catPrices.length ? Math.max(...catPrices) : 0;
+  const freeShippingCount = catProducts.filter((p) => effectivePrice(p) >= 999).length;
+  const catGuide = CATEGORY_GUIDE_MAP[cat.slug];
+  const categoryGuideBlock = `
+        <section class="guide-section">
+          <h2>${escapeHtml(cat.name)} Buying Guide &amp; Store Highlights</h2>
+          <p>Explore ${catProducts.length} curated products in <strong>${escapeHtml(cat.name)}</strong> at CartNova India${catPrices.length ? `, with transparent prices ranging from ${formatINR(lowPrice)} to ${formatINR(highPrice)}` : ""}. ${escapeHtml(cat.description)} Shoppers enjoy complimentary express delivery on all orders above ₹999 (₹99 flat shipping below ₹999), flexible Cash on Delivery (COD) or Razorpay UPI payments, and responsive 7-day support from our Rajkot team.</p>
+          ${
+            catGuide?.tips?.length
+              ? `<h3>How to Choose from ${escapeHtml(cat.name)}</h3>
+          <ul class="guide-list">
+            ${catGuide.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("\n            ")}
+          </ul>`
+              : ""
+          }
+          <h3>${escapeHtml(cat.name)} Shopping FAQ</h3>
+          <ul class="guide-list">
+            <li><strong>What is the price range for ${escapeHtml(cat.name)}?</strong> Verified items in this category range from ${formatINR(lowPrice)} to ${formatINR(highPrice)}, with ${freeShippingCount} of ${catProducts.length} items qualifying directly for free express shipping (orders ≥ ₹999).</li>
+            <li><strong>Which payment and return options apply?</strong> Every order supports Cash on Delivery (COD), Razorpay cards/UPI, and 7-day return assistance via our <a href="${base}contact.html">Customer Support page</a>.</li>
+          </ul>
+        </section>`;
+
   const relatedBlogBlock = relatedBlog
     ? `<div class="seo-crosslinks" style="margin-top:20px;">
         <h2 class="seo-crosslinks-title">Editorial Guide</h2>
@@ -580,6 +732,8 @@ ${renderGtmNoScript()}
         <div class="grid-4" id="category-product-grid">
 ${cardsHtml}
         </div>
+
+        ${categoryGuideBlock}
 
         ${relatedBlogBlock}
 
@@ -877,6 +1031,16 @@ ${renderGtmNoScript()}
 
         ${reviewsSection}
 
+        <section class="guide-section">
+          <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
+          <p>${escapeHtml(product.name)} belongs to our curated <a href="${base}categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
+          <ul class="guide-list">
+            <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} units ready for dispatch`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
+            <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
+            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="${base}contact.html">Contact Support</a>).</li>
+          </ul>
+        </section>
+
         <section style="margin-top:52px;">
           <div class="section-head">
             <div>
@@ -1083,6 +1247,8 @@ ${renderGtmNoScript()}
         <div style="font-size:16px;line-height:1.8;color:#1f2937;">
           ${post.content}
         </div>
+
+        ${BLOG_ENRICHMENT_MAP[post.slug] || ""}
 
         <div class="seo-crosslinks">
           <h2 class="seo-crosslinks-title">Shop Categories Featured in This Guide</h2>

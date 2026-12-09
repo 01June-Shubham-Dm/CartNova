@@ -1708,3 +1708,49 @@ button, input, select, textarea {
   line-height: 1.65;
   color: #374151;
 }
+
+
+/* Topic Cluster Guides & Category SEO Sections */
+.guide-section {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.guide-section h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.guide-section h3 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+
+.guide-section p {
+  margin: 0 0 12px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.guide-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.guide-list li {
+  margin-bottom: 6px;
+}
+
+.guide-list a,
+.guide-section a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
