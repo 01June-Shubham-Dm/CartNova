@@ -11,7 +11,6 @@ import {
   X,
   ChevronDown,
   User,
-  ShieldCheck,
   LogOut,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -295,15 +294,6 @@ export default function Navbar() {
                         {userInfo.role}
                       </p>
                     </div>
-                    {userInfo.role === 'admin' && (
-                      <Link
-                        href="/admin"
-                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
-                      >
-                        <ShieldCheck className="h-4 w-4 text-sky-600" />
-                        <span>Admin Dashboard</span>
-                      </Link>
-                    )}
                     <button
                       type="button"
                       onClick={handleSignOut}
@@ -387,14 +377,6 @@ export default function Navbar() {
             >
               Contact Us
             </Link>
-            {userInfo?.role === 'admin' && (
-              <Link
-                href="/admin"
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-sky-600 hover:bg-sky-50"
-              >
-                Admin Dashboard
-              </Link>
-            )}
           </nav>
 
           <div className="pt-2 border-t border-gray-100">

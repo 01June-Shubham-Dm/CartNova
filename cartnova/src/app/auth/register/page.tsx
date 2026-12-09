@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Lock, Mail, User, AlertCircle } from 'lucide-react';
-import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import { useCart } from '@/context/CartContext';
 
 export default function RegisterPage() {
@@ -31,26 +30,21 @@ export default function RegisterPage() {
       return;
     }
 
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      setError('Supabase is not configured. Add credentials in .env.local.');
-      return;
-    }
-
     setLoading(true);
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: {
-          data: {
-            full_name: fullName.trim(),
-          },
-        },
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          password,
+        }),
       });
+      const data = await res.json();
 
-      if (signUpError) {
-        setError(signUpError.message);
+      if (!res.ok) {
+        setError(data.error || 'Could not register right now.');
         setLoading(false);
         return;
       }

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import type { NewsletterSubscriber, Profile } from '@/lib/types';
 import { formatDate, formatPrice } from '@/lib/utils';
+import { adminFetch } from '@/lib/admin-fetch';
 
 interface CustomerRow extends Profile {
   order_count: number;
@@ -15,7 +16,7 @@ export default function AdminCustomersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/admin/customers')
+    adminFetch('/api/admin/customers')
       .then((res) => res.json())
       .then((data) => {
         setCustomers(data.customers || []);

@@ -1,20 +1,19 @@
-import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
+import { adminJson, requireAdmin } from '@/lib/auth';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 
-export async function GET() {
-  const auth = await requireAdmin();
+export async function GET(request: Request) {
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   const [{ data: profiles }, { data: orders }, { data: subscribers }] = await Promise.all([
-    supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+    supabase.from('profiles').select('id, email, full_name, phone, role, created_at').order('created_at', { ascending: false }),
     supabase.from('orders').select('user_id, email, total'),
     supabase.from('newsletter_subscribers').select('*').order('created_at', { ascending: false }),
   ]);
@@ -38,8 +37,13 @@ export async function GET() {
     };
   });
 
-  return NextResponse.json({
-    customers,
-    subscribers: subscribers || [],
-  });
+  return adminJson(
+    {
+      customers,
+      subscribers: subscribers || [],
+    },
+    200,
+    request,
+    auth.session
+  );
 }

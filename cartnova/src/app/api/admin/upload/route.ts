@@ -1,16 +1,23 @@
-import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
+import { adminJson, requireAdmin } from '@/lib/auth';
+import { recordSecurityEvent } from '@/lib/admin-security';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 
+const ALLOWED_IMAGE_MIME = new Map<string, string>([
+  ['image/jpeg', 'jpg'],
+  ['image/jpg', 'jpg'],
+  ['image/png', 'png'],
+  ['image/webp', 'webp'],
+]);
+
 export async function POST(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   try {
@@ -18,19 +25,24 @@ export async function POST(request: Request) {
     const file = formData.get('file') as File | null;
 
     if (!file) {
-      return NextResponse.json({ error: 'No image file provided.' }, { status: 400 });
+      return adminJson({ error: 'No image file provided.' }, 400, request, auth.session);
     }
 
-    if (!file.type.startsWith('image/')) {
-      return NextResponse.json({ error: 'Only image files are allowed.' }, { status: 400 });
+    const safeExt = ALLOWED_IMAGE_MIME.get(file.type.toLowerCase());
+    if (!safeExt) {
+      return adminJson(
+        { error: 'Only JPEG, PNG, and WebP images are permitted.' },
+        400,
+        request,
+        auth.session
+      );
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: 'Image must be smaller than 5MB.' }, { status: 400 });
+      return adminJson({ error: 'Image must be smaller than 5MB.' }, 400, request, auth.session);
     }
 
-    const ext = file.name.split('.').pop() || 'jpg';
-    const fileName = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const fileName = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
     const arrayBuffer = await file.arrayBuffer();
 
     const { error: uploadError } = await supabase.storage
@@ -41,15 +53,23 @@ export async function POST(request: Request) {
       });
 
     if (uploadError) {
-      return NextResponse.json({ error: uploadError.message }, { status: 500 });
+      return adminJson({ error: 'Could not upload image.' }, 500, request, auth.session);
     }
 
     const {
       data: { publicUrl },
     } = supabase.storage.from('product-images').getPublicUrl(fileName);
 
-    return NextResponse.json({ url: publicUrl }, { status: 201 });
+    await recordSecurityEvent({
+      eventType: 'ADMIN_IMAGE_UPLOADED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Uploaded ${fileName}`,
+    });
+
+    return adminJson({ url: publicUrl }, 201, request, auth.session);
   } catch {
-    return NextResponse.json({ error: 'Image upload failed.' }, { status: 500 });
+    return adminJson({ error: 'Image upload failed.' }, 500, request, auth.session);
   }
 }

@@ -1,17 +1,21 @@
-import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
+import { adminJson, requireAdmin } from '@/lib/auth';
+import { recordSecurityEvent } from '@/lib/admin-security';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { slugify } from '@/lib/utils';
 
-export async function GET() {
-  const auth = await requireAdmin();
+function isSafeImageUrl(url: string): boolean {
+  return !url || url.startsWith('https://') || url.startsWith('/');
+}
+
+export async function GET(request: Request) {
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   const { data, error } = await supabase
@@ -19,19 +23,19 @@ export async function GET() {
     .select('*')
     .order('sort_order', { ascending: true });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ categories: data || [] });
+  if (error) return adminJson({ error: 'Unable to load categories.' }, 500, request, auth.session);
+  return adminJson({ categories: data || [] }, 200, request, auth.session);
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   try {
@@ -42,8 +46,8 @@ export async function POST(request: Request) {
     const image_url = String(body?.image_url || '').trim();
     const sort_order = Number(body?.sort_order || 0);
 
-    if (!name || !slug) {
-      return NextResponse.json({ error: 'Category name and slug are required.' }, { status: 400 });
+    if (!name || !slug || !isSafeImageUrl(image_url)) {
+      return adminJson({ error: 'Category name, valid slug, and safe image URL are required.' }, 400, request, auth.session);
     }
 
     const { data, error } = await supabase
@@ -52,34 +56,49 @@ export async function POST(request: Request) {
       .select()
       .single();
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-    return NextResponse.json({ category: data }, { status: 201 });
+    if (error) return adminJson({ error: 'Could not create category.' }, 400, request, auth.session);
+
+    await recordSecurityEvent({
+      eventType: 'ADMIN_CATEGORY_CREATED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Created category ${name} (${slug})`,
+    });
+
+    return adminJson({ category: data }, 201, request, auth.session);
   } catch {
-    return NextResponse.json({ error: 'Invalid payload.' }, { status: 400 });
+    return adminJson({ error: 'Invalid payload.' }, 400, request, auth.session);
   }
 }
 
 export async function PATCH(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   try {
     const body = await request.json();
-    const id = String(body?.id || '');
-    if (!id) return NextResponse.json({ error: 'Category ID required.' }, { status: 400 });
+    const id = String(body?.id || '').trim();
+    if (!id) return adminJson({ error: 'Category ID required.' }, 400, request, auth.session);
 
     const updates: Record<string, unknown> = {};
     if (body.name !== undefined) updates.name = String(body.name).trim();
     if (body.slug !== undefined) updates.slug = slugify(String(body.slug));
     if (body.description !== undefined) updates.description = String(body.description).trim();
-    if (body.image_url !== undefined) updates.image_url = String(body.image_url).trim();
+    if (body.image_url !== undefined) {
+      const url = String(body.image_url).trim();
+      if (!isSafeImageUrl(url)) {
+        return adminJson({ error: 'Invalid image URL protocol.' }, 400, request, auth.session);
+      }
+      updates.image_url = url;
+    }
     if (body.sort_order !== undefined) updates.sort_order = Number(body.sort_order);
 
     const { data, error } = await supabase
@@ -89,29 +108,47 @@ export async function PATCH(request: Request) {
       .select()
       .single();
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-    return NextResponse.json({ category: data });
+    if (error) return adminJson({ error: 'Could not update category.' }, 400, request, auth.session);
+
+    await recordSecurityEvent({
+      eventType: 'ADMIN_CATEGORY_UPDATED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Updated category ${id}`,
+    });
+
+    return adminJson({ category: data }, 200, request, auth.session);
   } catch {
-    return NextResponse.json({ error: 'Invalid payload.' }, { status: 400 });
+    return adminJson({ error: 'Invalid payload.' }, 400, request, auth.session);
   }
 }
 
 export async function DELETE(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
-  if (!id) return NextResponse.json({ error: 'Category ID required.' }, { status: 400 });
+  const id = searchParams.get('id')?.trim();
+  if (!id) return adminJson({ error: 'Category ID required.' }, 400, request, auth.session);
 
   const { error } = await supabase.from('categories').delete().eq('id', id);
-  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  return NextResponse.json({ success: true });
+  if (error) return adminJson({ error: 'Could not delete category.' }, 400, request, auth.session);
+
+  await recordSecurityEvent({
+    eventType: 'ADMIN_CATEGORY_DELETED',
+    actorEmail: auth.user.email,
+    request,
+    status: 'success',
+    detail: `Deleted category ${id}`,
+  });
+
+  return adminJson({ success: true }, 200, request, auth.session);
 }

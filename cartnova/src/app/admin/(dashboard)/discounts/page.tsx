@@ -5,6 +5,7 @@ import { Percent } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { calculateDiscount, formatPrice } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 
 export default function AdminDiscountsPage() {
   const { addToast } = useCart();
@@ -14,7 +15,7 @@ export default function AdminDiscountsPage() {
 
   const loadProducts = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/products');
+      const res = await adminFetch('/api/admin/products');
       const data = await res.json();
       const list = (data.products as Product[]) || [];
       setProducts(list);
@@ -30,7 +31,7 @@ export default function AdminDiscountsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/products')
+    adminFetch('/api/admin/products')
       .then((res) => res.json())
       .then((data) => {
         if (!active) return;
@@ -57,7 +58,7 @@ export default function AdminDiscountsPage() {
       return;
     }
 
-    const res = await fetch('/api/admin/products', {
+    const res = await adminFetch('/api/admin/products', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: product.id, discount_price: parsed }),
@@ -72,7 +73,7 @@ export default function AdminDiscountsPage() {
   };
 
   const toggleFlag = async (product: Product, field: 'is_trending' | 'is_bestseller' | 'is_featured') => {
-    const res = await fetch('/api/admin/products', {
+    const res = await adminFetch('/api/admin/products', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: product.id, [field]: !product[field] }),

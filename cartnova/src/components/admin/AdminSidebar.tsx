@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import BrandWordmark from '@/components/ui/BrandWordmark';
+import { adminFetch } from '@/lib/admin-fetch';
 import {
   LayoutDashboard,
   Package,
@@ -14,7 +15,9 @@ import {
   FileText,
   Mail,
   Users,
+  ShieldCheck,
   ArrowLeft,
+  LogOut,
   Menu,
   X,
 } from 'lucide-react';
@@ -28,11 +31,54 @@ const ADMIN_NAV = [
   { label: 'Blog Posts', href: '/admin/blog', icon: FileText },
   { label: 'Contact Messages', href: '/admin/contacts', icon: Mail },
   { label: 'Customers', href: '/admin/customers', icon: Users },
+  { label: 'Security & Logs', href: '/admin/security', icon: ShieldCheck },
 ];
 
-export default function AdminSidebar({ adminEmail }: { adminEmail: string }) {
+export default function AdminSidebar({
+  adminEmail,
+  idleTimeoutMinutes = 15,
+}: {
+  adminEmail: string;
+  idleTimeoutMinutes?: number;
+}) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleLogout = useCallback(async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await adminFetch('/api/admin/auth/logout', { method: 'POST' });
+    } catch {
+      // Redirect even if network hiccups; server cookie expires on idle
+    } finally {
+      router.push('/admin/login?loggedOut=1');
+      router.refresh();
+    }
+  }, [loggingOut, router]);
+
+  useEffect(() => {
+    const idleMs = Math.max(1, idleTimeoutMinutes) * 60 * 1000;
+    const resetTimer = () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = setTimeout(() => {
+        router.push('/admin/login?reason=expired');
+        router.refresh();
+      }, idleMs + 2000);
+    };
+
+    const events = ['mousedown', 'keydown', 'scroll', 'touchstart'] as const;
+    events.forEach((ev) => window.addEventListener(ev, resetTimer, { passive: true }));
+    resetTimer();
+
+    return () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      events.forEach((ev) => window.removeEventListener(ev, resetTimer));
+    };
+  }, [idleTimeoutMinutes, router]);
 
   const navContent = (
     <div className="flex h-full flex-col justify-between p-4">
@@ -85,7 +131,16 @@ export default function AdminSidebar({ adminEmail }: { adminEmail: string }) {
         </nav>
       </div>
 
-      <div className="pt-4 border-t border-gray-200">
+      <div className="pt-4 border-t border-gray-200 space-y-1.5">
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="w-full flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-60"
+        >
+          <LogOut className="h-4 w-4" />
+          <span>{loggingOut ? 'Signing Out...' : 'Sign Out Safely'}</span>
+        </button>
         <Link
           href="/"
           className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-100 hover:text-gray-900"
@@ -120,10 +175,7 @@ export default function AdminSidebar({ adminEmail }: { adminEmail: string }) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-black/40"
-            onClick={() => setMobileOpen(false)}
-          />
+          <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
           <aside className="relative w-72 max-w-full bg-white h-full shadow-2xl z-10">
             {navContent}
           </aside>

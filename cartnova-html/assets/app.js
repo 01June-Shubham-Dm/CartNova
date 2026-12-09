@@ -491,7 +491,6 @@
               <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
-              <a href="${BASE}admin.html" rel="nofollow" class="admin-nav-btn ${activePage === "admin" ? "active" : ""}">Admin</a>
               <a href="${BASE}cart.html" rel="nofollow" class="cart-btn">
                 <span>Cart</span>
                 <span class="cart-count" data-cart-count>0</span>
@@ -508,7 +507,6 @@
             <a href="${BASE}about.html">About Us</a>
             <a href="${BASE}contact.html">Contact Us</a>
             <a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a>
-            <a href="${BASE}admin.html" rel="nofollow">Admin Panel</a>
           </div>
         </header>
       `;
@@ -575,7 +573,6 @@
                   <li><a href="${BASE}policies#shipping">Shipping Policy</a></li>
                   <li><a href="${BASE}policies#returns">Returns &amp; Refund Policy</a></li>
                   <li><a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a></li>
-                  <li><a href="${BASE}admin.html" rel="nofollow">Admin Panel</a></li>
                 </ul>
               </div>
               <div>

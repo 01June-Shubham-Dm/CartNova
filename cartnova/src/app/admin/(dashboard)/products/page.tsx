@@ -13,6 +13,7 @@ import {
 import type { Category, Product } from '@/lib/types';
 import { formatPrice, getPrimaryImage, slugify } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 import SafeImage from '@/components/ui/SafeImage';
 
 const EMPTY_FORM = {
@@ -50,8 +51,8 @@ export default function AdminProductsPage() {
       if (categoryFilter !== 'all') params.set('categoryId', categoryFilter);
 
       const [prodRes, catRes] = await Promise.all([
-        fetch(`/api/admin/products?${params.toString()}`),
-        fetch('/api/admin/categories'),
+        adminFetch(`/api/admin/products?${params.toString()}`),
+        adminFetch('/api/admin/categories'),
       ]);
       const prodData = await prodRes.json();
       const catData = await catRes.json();
@@ -72,8 +73,8 @@ export default function AdminProductsPage() {
     if (categoryFilter !== 'all') params.set('categoryId', categoryFilter);
 
     Promise.all([
-      fetch(`/api/admin/products?${params.toString()}`).then((r) => r.json()),
-      fetch('/api/admin/categories').then((r) => r.json()),
+      adminFetch(`/api/admin/products?${params.toString()}`).then((r) => r.json()),
+      adminFetch('/api/admin/categories').then((r) => r.json()),
     ])
       .then(([prodData, catData]) => {
         if (!active) return;
@@ -131,7 +132,7 @@ export default function AdminProductsPage() {
     try {
       const formData = new FormData();
       formData.append('file', file);
-      const res = await fetch('/api/admin/upload', {
+      const res = await adminFetch('/api/admin/upload', {
         method: 'POST',
         body: formData,
       });
@@ -159,7 +160,7 @@ export default function AdminProductsPage() {
     setSaving(true);
     try {
       const method = form.id ? 'PATCH' : 'POST';
-      const res = await fetch('/api/admin/products', {
+      const res = await adminFetch('/api/admin/products', {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -189,7 +190,7 @@ export default function AdminProductsPage() {
 
   const handleDelete = async (product: Product) => {
     if (!confirm(`Delete "${product.name}"?`)) return;
-    const res = await fetch(`/api/admin/products?id=${product.id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/admin/products?id=${product.id}`, { method: 'DELETE' });
     const data = await res.json();
     if (!res.ok) {
       addToast(data.error || 'Could not delete product.', 'error');

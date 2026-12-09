@@ -5,6 +5,7 @@ import { Plus, Pencil, Trash2, X } from 'lucide-react';
 import type { BlogCategory, BlogPost } from '@/lib/types';
 import { formatDate, slugify } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 
 const EMPTY_POST = {
   id: '',
@@ -29,7 +30,7 @@ export default function AdminBlogPage() {
 
   const loadBlog = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/blog');
+      const res = await adminFetch('/api/admin/blog');
       const data = await res.json();
       setPosts(data.posts || []);
       setCategories(data.categories || []);
@@ -40,7 +41,7 @@ export default function AdminBlogPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/blog')
+    adminFetch('/api/admin/blog')
       .then((res) => res.json())
       .then((data) => {
         if (!active) return;
@@ -74,7 +75,7 @@ export default function AdminBlogPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await fetch('/api/admin/blog', {
+      const res = await adminFetch('/api/admin/blog', {
         method: form.id ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -97,7 +98,7 @@ export default function AdminBlogPage() {
 
   const handleDelete = async (post: BlogPost) => {
     if (!confirm(`Delete "${post.title}"?`)) return;
-    const res = await fetch(`/api/admin/blog?id=${post.id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/admin/blog?id=${post.id}`, { method: 'DELETE' });
     if (res.ok) {
       addToast('Blog post deleted.', 'info');
       loadBlog();

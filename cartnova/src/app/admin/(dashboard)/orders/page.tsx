@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import type { Order, OrderStatus, PaymentStatus } from '@/lib/types';
 import { formatDate, formatPrice } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 
 const ORDER_STATUSES: OrderStatus[] = [
   'pending',
@@ -23,7 +24,7 @@ export default function AdminOrdersPage() {
 
   const loadOrders = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/orders');
+      const res = await adminFetch('/api/admin/orders');
       const data = await res.json();
       setOrders(data.orders || []);
     } finally {
@@ -33,7 +34,7 @@ export default function AdminOrdersPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/orders')
+    adminFetch('/api/admin/orders')
       .then((res) => res.json())
       .then((data) => {
         if (active) setOrders(data.orders || []);
@@ -50,7 +51,7 @@ export default function AdminOrdersPage() {
     id: string,
     payload: { status?: OrderStatus; payment_status?: PaymentStatus }
   ) => {
-    const res = await fetch('/api/admin/orders', {
+    const res = await adminFetch('/api/admin/orders', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, ...payload }),

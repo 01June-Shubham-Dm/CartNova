@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
+import { connection } from 'next/server';
 import {
   Package,
   ShoppingCart,
@@ -11,9 +12,15 @@ import {
 } from 'lucide-react';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { formatDate, formatPrice } from '@/lib/utils';
+import { requireAdmin } from '@/lib/auth';
 import type { Order, Product } from '@/lib/types';
 
 async function AdminOverviewContent() {
+  await connection();
+  const auth = await requireAdmin();
+  if (!auth.authorized) {
+    return null;
+  }
   const supabase = createServiceSupabaseClient();
 
   if (!supabase) {

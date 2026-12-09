@@ -1,21 +1,30 @@
-import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
+import { adminJson, requireAdmin } from '@/lib/auth';
+import { recordSecurityEvent } from '@/lib/admin-security';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { slugify } from '@/lib/utils';
 
+function sanitizeSearchTerm(raw: string): string {
+  return raw.replace(/[(),.%*\\'";]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+
+function isSafeImageUrl(url: string): boolean {
+  return url.startsWith('https://') || url.startsWith('/');
+}
+
 export async function GET(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   const { searchParams } = new URL(request.url);
-  const search = searchParams.get('search')?.trim();
+  const rawSearch = searchParams.get('search')?.trim() || '';
+  const search = sanitizeSearchTerm(rawSearch);
   const categoryId = searchParams.get('categoryId')?.trim();
 
   let query = supabase
@@ -32,21 +41,21 @@ export async function GET(request: Request) {
 
   const { data, error } = await query;
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return adminJson({ error: 'Unable to load products.' }, 500, request, auth.session);
   }
 
-  return NextResponse.json({ products: data || [] });
+  return adminJson({ products: data || [] }, 200, request, auth.session);
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   try {
@@ -68,13 +77,15 @@ export async function POST(request: Request) {
     const is_bestseller = Boolean(body?.is_bestseller);
     const is_active = body?.is_active !== false;
     const imageUrls: string[] = Array.isArray(body?.image_urls)
-      ? body.image_urls.map((u: string) => String(u).trim()).filter(Boolean)
+      ? body.image_urls.map((u: string) => String(u).trim()).filter(isSafeImageUrl)
       : [];
 
-    if (!name || !slug || price <= 0) {
-      return NextResponse.json(
+    if (!name || !slug || !Number.isFinite(price) || price <= 0) {
+      return adminJson(
         { error: 'Product name, valid slug, and positive price are required.' },
-        { status: 400 }
+        400,
+        request,
+        auth.session
       );
     }
 
@@ -97,7 +108,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error || !product) {
-      return NextResponse.json({ error: error?.message || 'Could not create product.' }, { status: 400 });
+      return adminJson({ error: 'Could not create product.' }, 400, request, auth.session);
     }
 
     if (imageUrls.length > 0) {
@@ -111,28 +122,36 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ product }, { status: 201 });
+    await recordSecurityEvent({
+      eventType: 'ADMIN_PRODUCT_CREATED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Created product ${name} (${slug})`,
+    });
+
+    return adminJson({ product }, 201, request, auth.session);
   } catch {
-    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+    return adminJson({ error: 'Invalid request body.' }, 400, request, auth.session);
   }
 }
 
 export async function PATCH(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   try {
     const body = await request.json();
-    const id = String(body?.id || '');
+    const id = String(body?.id || '').trim();
     if (!id) {
-      return NextResponse.json({ error: 'Product ID is required.' }, { status: 400 });
+      return adminJson({ error: 'Product ID is required.' }, 400, request, auth.session);
     }
 
     const updates: Record<string, unknown> = {};
@@ -140,7 +159,13 @@ export async function PATCH(request: Request) {
     if (body.slug !== undefined) updates.slug = slugify(String(body.slug));
     if (body.description !== undefined) updates.description = String(body.description).trim();
     if (body.category_id !== undefined) updates.category_id = body.category_id || null;
-    if (body.price !== undefined) updates.price = Number(body.price);
+    if (body.price !== undefined) {
+      const p = Number(body.price);
+      if (!Number.isFinite(p) || p <= 0) {
+        return adminJson({ error: 'Price must be positive.' }, 400, request, auth.session);
+      }
+      updates.price = p;
+    }
     if (body.discount_price !== undefined) {
       updates.discount_price =
         body.discount_price === null || body.discount_price === ''
@@ -161,11 +186,11 @@ export async function PATCH(request: Request) {
       .single();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return adminJson({ error: 'Could not update product.' }, 400, request, auth.session);
     }
 
     if (Array.isArray(body.image_urls)) {
-      const urls = body.image_urls.map((u: string) => String(u).trim()).filter(Boolean);
+      const urls = body.image_urls.map((u: string) => String(u).trim()).filter(isSafeImageUrl);
       await supabase.from('product_images').delete().eq('product_id', id);
       if (urls.length > 0) {
         await supabase.from('product_images').insert(
@@ -179,36 +204,54 @@ export async function PATCH(request: Request) {
       }
     }
 
-    return NextResponse.json({ product });
+    await recordSecurityEvent({
+      eventType: 'ADMIN_PRODUCT_UPDATED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Updated product ${id}`,
+    });
+
+    return adminJson({ product }, 200, request, auth.session);
   } catch {
-    return NextResponse.json({ error: 'Invalid update payload.' }, { status: 400 });
+    return adminJson({ error: 'Invalid update payload.' }, 400, request, auth.session);
   }
 }
 
 export async function DELETE(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin(request);
   if (!auth.authorized) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return adminJson({ error: auth.error }, auth.status);
   }
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return NextResponse.json({ error: 'Server database not configured.' }, { status: 503 });
+    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
   }
 
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
+  const id = searchParams.get('id')?.trim();
   if (!id) {
-    return NextResponse.json({ error: 'Product ID is required.' }, { status: 400 });
+    return adminJson({ error: 'Product ID is required.' }, 400, request, auth.session);
   }
 
   const { error } = await supabase.from('products').delete().eq('id', id);
   if (error) {
-    return NextResponse.json(
+    return adminJson(
       { error: 'Could not delete product (it may be referenced by existing orders). Deactivate it instead.' },
-      { status: 400 }
+      400,
+      request,
+      auth.session
     );
   }
 
-  return NextResponse.json({ success: true });
+  await recordSecurityEvent({
+    eventType: 'ADMIN_PRODUCT_DELETED',
+    actorEmail: auth.user.email,
+    request,
+    status: 'success',
+    detail: `Deleted product ${id}`,
+  });
+
+  return adminJson({ success: true }, 200, request, auth.session);
 }

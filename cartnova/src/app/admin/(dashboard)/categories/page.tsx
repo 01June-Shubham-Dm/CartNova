@@ -5,6 +5,7 @@ import { Plus, Pencil, Trash2, X } from 'lucide-react';
 import type { Category } from '@/lib/types';
 import { slugify } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 
 const EMPTY_CAT = {
   id: '',
@@ -25,7 +26,7 @@ export default function AdminCategoriesPage() {
 
   const loadCategories = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/categories');
+      const res = await adminFetch('/api/admin/categories');
       const data = await res.json();
       setCategories(data.categories || []);
     } finally {
@@ -35,7 +36,7 @@ export default function AdminCategoriesPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/categories')
+    adminFetch('/api/admin/categories')
       .then((res) => res.json())
       .then((data) => {
         if (active) setCategories(data.categories || []);
@@ -64,7 +65,7 @@ export default function AdminCategoriesPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await fetch('/api/admin/categories', {
+      const res = await adminFetch('/api/admin/categories', {
         method: form.id ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -88,7 +89,7 @@ export default function AdminCategoriesPage() {
 
   const handleDelete = async (cat: Category) => {
     if (!confirm(`Delete category "${cat.name}"?`)) return;
-    const res = await fetch(`/api/admin/categories?id=${cat.id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/admin/categories?id=${cat.id}`, { method: 'DELETE' });
     if (res.ok) {
       addToast('Category deleted.', 'info');
       loadCategories();

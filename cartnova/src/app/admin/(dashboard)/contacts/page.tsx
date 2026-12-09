@@ -5,6 +5,7 @@ import { Check, Trash2, MailOpen } from 'lucide-react';
 import type { ContactMessage } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
+import { adminFetch } from '@/lib/admin-fetch';
 
 export default function AdminContactsPage() {
   const { addToast } = useCart();
@@ -13,7 +14,7 @@ export default function AdminContactsPage() {
 
   const loadMessages = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/contacts');
+      const res = await adminFetch('/api/admin/contacts');
       const data = await res.json();
       setMessages(data.messages || []);
     } finally {
@@ -23,7 +24,7 @@ export default function AdminContactsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/contacts')
+    adminFetch('/api/admin/contacts')
       .then((res) => res.json())
       .then((data) => {
         if (active) setMessages(data.messages || []);
@@ -37,7 +38,7 @@ export default function AdminContactsPage() {
   }, []);
 
   const toggleRead = async (msg: ContactMessage) => {
-    const res = await fetch('/api/admin/contacts', {
+    const res = await adminFetch('/api/admin/contacts', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: msg.id, is_read: !msg.is_read }),
@@ -49,7 +50,7 @@ export default function AdminContactsPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this contact message?')) return;
-    const res = await fetch(`/api/admin/contacts?id=${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/admin/contacts?id=${id}`, { method: 'DELETE' });
     if (res.ok) {
       addToast('Message deleted.', 'info');
       loadMessages();

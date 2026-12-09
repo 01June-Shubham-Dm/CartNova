@@ -1,5 +1,13 @@
 import 'server-only';
+import { NextResponse } from 'next/server';
 import { createServerSupabaseClient, createServiceSupabaseClient } from './supabase/server';
+import {
+  recordSecurityEvent,
+  refreshSessionSlideCookies,
+  validateOwnerSessionFromRequest,
+  verifyRequestCsrf,
+} from './admin-security';
+import { isAuthorizedOwnerEmail, type OwnerSessionPayload } from './owner-token-crypto';
 import type { Profile } from './types';
 
 export interface AuthSessionResult {
@@ -10,6 +18,10 @@ export interface AuthSessionResult {
   profile: Profile | null;
 }
 
+/**
+ * Customer storefront authentication session reader.
+ * Strictly strips admin privileges from any account other than the verified owner email.
+ */
 export async function getAuthSession(): Promise<AuthSessionResult> {
   const supabase = await createServerSupabaseClient();
   if (!supabase) return { user: null, profile: null };
@@ -23,33 +35,88 @@ export async function getAuthSession(): Promise<AuthSessionResult> {
     return { user: null, profile: null };
   }
 
-  // Use service client if available to reliably inspect role, otherwise user-scoped client
   const reader = createServiceSupabaseClient() ?? supabase;
-  const { data: profile } = await reader
+  const { data: profileData } = await reader
     .from('profiles')
     .select('*')
     .eq('id', user.id)
     .maybeSingle();
 
+  const profile = (profileData as Profile | null) ?? null;
+  if (profile && profile.role === 'admin' && !isAuthorizedOwnerEmail(user.email)) {
+    profile.role = 'customer';
+  }
+
   return {
     user: { id: user.id, email: user.email },
-    profile: (profile as Profile | null) ?? null,
+    profile,
   };
 }
 
-export async function requireAdmin(): Promise<
-  | { authorized: true; user: { id: string; email?: string }; profile: Profile }
+export async function requireAdmin(request?: Request): Promise<
+  | {
+      authorized: true;
+      user: { id: string; email: string };
+      profile: Profile;
+      session: OwnerSessionPayload;
+    }
   | { authorized: false; status: number; error: string }
 > {
-  const { user, profile } = await getAuthSession();
-
-  if (!user) {
-    return { authorized: false, status: 401, error: 'Authentication required' };
+  const result = await validateOwnerSessionFromRequest(request);
+  if (!result.valid) {
+    if (request) {
+      await recordSecurityEvent({
+        eventType: 'UNAUTHORIZED_ADMIN_API_ACCESS',
+        request,
+        status: 'blocked',
+        detail: `${new URL(request.url).pathname}: ${result.reason}`,
+      });
+    }
+    return { authorized: false, status: result.status, error: result.reason };
   }
 
-  if (!profile || profile.role !== 'admin') {
-    return { authorized: false, status: 403, error: 'Administrator access required' };
+  if (request) {
+    const method = request.method.toUpperCase();
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+      if (!verifyRequestCsrf(request, result.session.sid)) {
+        await recordSecurityEvent({
+          eventType: 'CSRF_BLOCKED',
+          actorEmail: result.owner.email,
+          request,
+          status: 'blocked',
+          detail: `Blocked ${method} ${new URL(request.url).pathname} without valid CSRF/Origin`,
+        });
+        return { authorized: false, status: 403, error: 'CSRF validation failed.' };
+      }
+    }
   }
 
-  return { authorized: true, user, profile };
+  const profile: Profile = {
+    id: 'owner',
+    email: result.owner.email,
+    full_name: 'CartNova Owner',
+    role: 'admin',
+    created_at: result.owner.setupCompletedAt,
+  };
+
+  return {
+    authorized: true,
+    user: { id: 'owner', email: result.owner.email },
+    profile,
+    session: result.session,
+  };
+}
+
+export function adminJson<T>(
+  body: T,
+  status = 200,
+  request?: Request,
+  session?: OwnerSessionPayload
+): NextResponse {
+  const res = NextResponse.json(body, { status });
+  if (request && session) {
+    refreshSessionSlideCookies(res, request, session);
+  }
+  res.headers.set('Cache-Control', 'no-store, private');
+  return res;
 }

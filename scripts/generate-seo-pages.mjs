@@ -11,7 +11,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
 const LASTMOD = "2026-12-09";
-const ASSET_VERSION = "20261209m";
+const ASSET_VERSION = "20261209s";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -428,7 +428,6 @@ function renderSsrHeader(base, data, activePage = "") {
               <form class="search-box" id="nav-search-form">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
-              <a href="${base}admin.html" rel="nofollow" class="admin-nav-btn ${activePage === "admin" ? "active" : ""}">Admin</a>
               <a href="${base}cart.html" rel="nofollow" class="cart-btn">
                 <span>Cart</span>
                 <span class="cart-count" data-cart-count>0</span>
@@ -445,7 +444,6 @@ function renderSsrHeader(base, data, activePage = "") {
             <a href="${base}about.html">About Us</a>
             <a href="${base}contact.html">Contact Us</a>
             <a href="${base}cart.html" rel="nofollow">Shopping Cart</a>
-            <a href="${base}admin.html" rel="nofollow">Admin Panel</a>
           </div>
         </header>
   <!-- SSR:HEADER:END -->`;
@@ -495,7 +493,6 @@ function renderSsrFooter(base, data) {
                   <li><a href="${base}policies#shipping">Shipping Policy</a></li>
                   <li><a href="${base}policies#returns">Returns &amp; Refund Policy</a></li>
                   <li><a href="${base}cart.html" rel="nofollow">Shopping Cart</a></li>
-                  <li><a href="${base}admin.html" rel="nofollow">Admin Panel</a></li>
                 </ul>
               </div>
               <div>
@@ -1544,10 +1541,7 @@ function updateRootSsrContent(data, categoryMap) {
   ];
 
   // Sync SSR header, footer, and versioned asset URLs across root HTML pages
-  const rootAssetFiles = [
-    ...rootHeaderMap.map(([fileName]) => fileName),
-    "admin.html",
-  ];
+  const rootAssetFiles = rootHeaderMap.map(([fileName]) => fileName);
   for (const fileName of rootAssetFiles) {
     const filePath = path.join(HTML_DIR, fileName);
     if (!fs.existsSync(filePath)) continue;
@@ -1555,8 +1549,7 @@ function updateRootSsrContent(data, categoryMap) {
     html = html
       .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
       .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${ASSET_VERSION}`)
-      .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`)
-      .replace(/assets\/admin\.js(?:\?v=[^"']*)?/g, `assets/admin.js?v=${ASSET_VERSION}`);
+      .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`);
     fs.writeFileSync(filePath, html, "utf8");
   }
 
