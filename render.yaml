@@ -1,40 +1,20 @@
 services:
   - type: web
     name: cartnova
-    runtime: static
+    runtime: node
     branch: main
-    staticPublishPath: ./cartnova-html
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
-      - path: /*
-        name: Permissions-Policy
-        value: camera=(), microphone=(), geolocation=()
-      - path: /assets/*
-        name: Cache-Control
-        value: public, max-age=2592000, stale-while-revalidate=604800
-      - path: /assets/styles.css
-        name: Cache-Control
-        value: public, max-age=300, must-revalidate
-      - path: /assets/app.js
-        name: Cache-Control
-        value: public, max-age=300, must-revalidate
-      - path: /assets/data.js
-        name: Cache-Control
-        value: public, max-age=300, must-revalidate
-      - path: /admin.html
-        name: X-Robots-Tag
-        value: noindex, nofollow
-      - path: /cart.html
-        name: X-Robots-Tag
-        value: noindex, nofollow
-      - path: /checkout.html
-        name: X-Robots-Tag
-        value: noindex, nofollow
+    rootDir: cartnova
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/admin/auth/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://cartnova-g9ky.onrender.com
+      - key: ADMIN_OWNER_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        sync: false
