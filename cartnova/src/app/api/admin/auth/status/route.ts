@@ -1,26 +1,18 @@
 import { NextResponse, connection } from 'next/server';
-import {
-  getOwnerSecurityRecord,
-  validateOwnerSessionFromRequest,
-} from '@/lib/admin-security';
-import { getIdleTimeoutMs, getSessionSecret } from '@/lib/owner-token-crypto';
+import { validateOwnerSessionFromRequest } from '@/lib/admin-security';
+import { getIdleTimeoutMs, isOwnerAuthConfigured } from '@/lib/owner-token-crypto';
 
 export async function GET(request: Request) {
   await connection();
-  const secretConfigured = Boolean(getSessionSecret());
-  const owner = await getOwnerSecurityRecord();
-  const setupRequired = !owner;
-  const requiresSetupToken = Boolean(process.env.ADMIN_SETUP_TOKEN?.trim());
-
+  const config = isOwnerAuthConfigured();
   const sessionCheck = await validateOwnerSessionFromRequest(request);
+
   if (sessionCheck.valid) {
     return NextResponse.json(
       {
-        secretConfigured,
-        setupRequired: false,
-        requiresSetupToken: false,
+        configured: config.configured,
         authenticated: true,
-        ownerEmail: sessionCheck.owner.email,
+        ownerEmail: sessionCheck.ownerEmail,
         idleTimeoutMinutes: Math.floor(getIdleTimeoutMs() / 60000),
       },
       { headers: { 'Cache-Control': 'no-store, private' } }
@@ -29,9 +21,7 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     {
-      secretConfigured,
-      setupRequired,
-      requiresSetupToken: setupRequired && requiresSetupToken,
+      configured: config.configured,
       authenticated: false,
       idleTimeoutMinutes: Math.floor(getIdleTimeoutMs() / 60000),
     },

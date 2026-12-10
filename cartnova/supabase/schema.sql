@@ -259,44 +259,6 @@ CREATE TRIGGER ensure_single_owner_admin
   BEFORE INSERT OR UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.enforce_single_owner_admin();
 
--- ============================================
--- Owner-Only Admin Security Tables (No Public RLS Access)
--- ============================================
-CREATE TABLE IF NOT EXISTS owner_security_config (
-  id TEXT PRIMARY KEY DEFAULT 'owner' CHECK (id = 'owner'),
-  email TEXT UNIQUE NOT NULL CHECK (LOWER(TRIM(email)) = 'shubhammarketing20@gmail.com'),
-  password_hash TEXT NOT NULL,
-  totp_secret_enc TEXT NOT NULL,
-  recovery_code_hashes JSONB NOT NULL DEFAULT '[]'::jsonb,
-  token_version INT NOT NULL DEFAULT 1,
-  failed_attempts INT NOT NULL DEFAULT 0,
-  locked_until TIMESTAMPTZ,
-  last_totp_step BIGINT,
-  reset_token_hash TEXT,
-  reset_token_expires_at TIMESTAMPTZ,
-  setup_completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  last_login_at TIMESTAMPTZ,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS security_audit_logs (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  event_type TEXT NOT NULL,
-  actor_email TEXT DEFAULT '',
-  ip_address TEXT DEFAULT '',
-  user_agent TEXT DEFAULT '',
-  status TEXT NOT NULL CHECK (status IN ('success', 'failure', 'blocked')),
-  detail TEXT DEFAULT '',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_security_audit_created ON security_audit_logs(created_at DESC);
-
-ALTER TABLE owner_security_config ENABLE ROW LEVEL SECURITY;
-ALTER TABLE security_audit_logs ENABLE ROW LEVEL SECURITY;
--- Intentionally NO RLS policies on owner_security_config or security_audit_logs:
--- only Next.js server routes using SUPABASE_SERVICE_ROLE_KEY may access them.
-
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users

@@ -1,21 +1,19 @@
 import { NextResponse } from 'next/server';
 import {
-  checkIpRateLimit,
+  attachOwnerSessionCookies,
+  checkLoginRateLimit,
+  clearRateLimitBucket,
   getClientIp,
-  getOwnerSecurityRecord,
-  isAccountLocked,
   isSameOriginRequest,
-  recordFailedOwnerAttempt,
-  recordIpAttempt,
+  recordFailedLoginAttempt,
   recordSecurityEvent,
-  verifyPassword,
+  recordSuccessfulOwnerLogin,
+  verifyOwnerPassword,
 } from '@/lib/admin-security';
 import {
-  OWNER_MFA_COOKIE,
-  createMfaChallengeToken,
-  getSessionSecret,
+  createOwnerSessionToken,
   isAuthorizedOwnerEmail,
-  isHttpsOrigin,
+  isOwnerAuthConfigured,
 } from '@/lib/owner-token-crypto';
 
 export async function POST(request: Request) {
@@ -23,26 +21,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
   }
 
-  if (!getSessionSecret()) {
+  const config = isOwnerAuthConfigured();
+  if (!config.configured) {
     return NextResponse.json(
-      { error: 'Server security configuration incomplete (missing ADMIN_SESSION_SECRET).' },
+      { error: 'Admin authentication is not configured on the server.' },
       { status: 503 }
     );
   }
 
   const ip = getClientIp(request);
-  const bucket = `login:${ip}`;
-  const rate = checkIpRateLimit(bucket);
-  if (!rate.allowed) {
+  const ipBucket = `login:ip:${ip}`;
+  const ipRate = checkLoginRateLimit(ipBucket);
+  if (!ipRate.allowed) {
     await recordSecurityEvent({
       eventType: 'LOGIN_RATE_LIMITED',
       request,
       status: 'blocked',
-      detail: `Rate limit hit from IP (${rate.retryAfterSec}s retry)`,
+      detail: `Rate limit hit from IP (${ipRate.retryAfterSec}s retry)`,
     });
     return NextResponse.json(
-      { error: `Too many login attempts. Please wait ${rate.retryAfterSec} seconds.` },
-      { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+      { error: `Too many login attempts. Please try again in ${ipRate.retryAfterSec} seconds.` },
+      { status: 429, headers: { 'Retry-After': String(ipRate.retryAfterSec) } }
     );
   }
 
@@ -52,66 +51,63 @@ export async function POST(request: Request) {
     const password = String(body?.password || '');
 
     if (!isAuthorizedOwnerEmail(submittedEmail)) {
-      recordIpAttempt(bucket);
+      const ipFailure = recordFailedLoginAttempt(ipBucket);
       await recordSecurityEvent({
         eventType: 'LOGIN_BLOCKED_UNAUTHORIZED_EMAIL',
         actorEmail: submittedEmail,
         request,
         status: 'blocked',
-        detail: 'Rejected login attempt with non-owner email address',
+        detail: 'Rejected login attempt with unauthorized email address',
       });
+      if (ipFailure.locked) {
+        return NextResponse.json(
+          { error: 'Too many failed login attempts. Please try again later.' },
+          { status: 429, headers: { 'Retry-After': String(ipFailure.retryAfterSec) } }
+        );
+      }
       return NextResponse.json(
         { error: 'Access denied. Only the authorized website owner may sign in.' },
         { status: 403 }
       );
     }
 
-    const owner = await getOwnerSecurityRecord();
-    if (!owner) {
-      return NextResponse.json(
-        {
-          error: 'Owner account setup is not completed yet.',
-          setupRequired: true,
-        },
-        { status: 409 }
-      );
-    }
-
-    const lock = isAccountLocked(owner);
-    if (lock.locked) {
+    const ownerBucket = 'login:owner';
+    const ownerRate = checkLoginRateLimit(ownerBucket);
+    if (!ownerRate.allowed) {
       await recordSecurityEvent({
-        eventType: 'LOGIN_LOCKED_ATTEMPT',
-        actorEmail: owner.email,
+        eventType: 'LOGIN_OWNER_LOCKED_ATTEMPT',
+        actorEmail: submittedEmail,
         request,
         status: 'blocked',
-        detail: `Login rejected while owner account locked (${lock.retryAfterSec}s left)`,
+        detail: `Owner login temporarily locked (${ownerRate.retryAfterSec}s remaining)`,
       });
       return NextResponse.json(
         {
-          error: `Account temporarily locked due to repeated failed attempts. Try again in ${Math.ceil(lock.retryAfterSec / 60)} minute(s).`,
+          error: `Too many failed password attempts. Please try again in ${Math.ceil(ownerRate.retryAfterSec / 60)} minute(s).`,
         },
-        { status: 423, headers: { 'Retry-After': String(lock.retryAfterSec) } }
+        { status: 429, headers: { 'Retry-After': String(ownerRate.retryAfterSec) } }
       );
     }
 
-    const passwordOk = await verifyPassword(password, owner.passwordHash);
+    const passwordOk = await verifyOwnerPassword(password);
     if (!passwordOk) {
-      recordIpAttempt(bucket);
-      const failure = await recordFailedOwnerAttempt(owner);
+      const ipFailure = recordFailedLoginAttempt(ipBucket);
+      const ownerFailure = recordFailedLoginAttempt(ownerBucket);
       await recordSecurityEvent({
         eventType: 'LOGIN_FAILED_PASSWORD',
-        actorEmail: owner.email,
+        actorEmail: submittedEmail,
         request,
         status: 'failure',
-        detail: failure.lockedUntil
-          ? 'Owner account locked after repeated invalid password attempts'
-          : `Invalid owner password (${failure.remainingAttempts} attempt(s) left before lockout)`,
+        detail: ownerFailure.locked || ipFailure.locked
+          ? 'Blocked login attempts after repeated wrong passwords'
+          : `Invalid owner password (${ownerFailure.remainingAttempts} attempt(s) left)`,
       });
 
-      if (failure.lockedUntil) {
+      if (ownerFailure.locked || ipFailure.locked) {
+        const retryAfter = Math.max(ownerFailure.retryAfterSec, ipFailure.retryAfterSec, 900);
         return NextResponse.json(
-          { error: 'Too many failed password attempts. Owner account locked for 15 minutes.' },
-          { status: 423, headers: { 'Retry-After': '900' } }
+          { error: 'Too many failed password attempts. Please wait 15 minutes before retrying.' },
+          { status: 429, headers: { 'Retry-After': String(retryAfter) } }
         );
       }
 
@@ -121,29 +117,30 @@ export async function POST(request: Request) {
       );
     }
 
-    const challengeToken = createMfaChallengeToken(owner.email, owner.tokenVersion);
-    if (!challengeToken) {
-      return NextResponse.json({ error: 'Could not initialize 2FA challenge.' }, { status: 500 });
+    const session = createOwnerSessionToken({ email: submittedEmail });
+    if (!session) {
+      return NextResponse.json({ error: 'Unable to initialize session.' }, { status: 500 });
     }
 
+    clearRateLimitBucket(ipBucket);
+    clearRateLimitBucket(ownerBucket);
+    recordSuccessfulOwnerLogin();
+
     await recordSecurityEvent({
-      eventType: 'LOGIN_PASSWORD_VERIFIED',
-      actorEmail: owner.email,
+      eventType: 'OWNER_LOGIN_SUCCESS',
+      actorEmail: submittedEmail,
       request,
       status: 'success',
-      detail: 'Owner password verified; awaiting 2FA verification',
+      detail: 'Owner authenticated with verified email and bcrypt password',
     });
 
     const res = NextResponse.json(
-      { ok: true, mfaRequired: true },
+      { ok: true, redirectTo: '/admin' },
       { headers: { 'Cache-Control': 'no-store, private' } }
     );
-    res.cookies.set(OWNER_MFA_COOKIE, challengeToken, {
-      httpOnly: true,
-      sameSite: 'strict',
-      secure: isHttpsOrigin(request),
-      path: '/',
-      maxAge: 300, // 5 minutes to complete 2FA
+    attachOwnerSessionCookies(res, request, {
+      token: session.token,
+      csrfToken: session.csrfToken,
     });
     return res;
   } catch {

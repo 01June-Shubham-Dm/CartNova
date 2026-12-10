@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
 import {
   clearOwnerAuthCookies,
-  getOwnerSecurityRecord,
   isSameOriginRequest,
   recordSecurityEvent,
-  saveOwnerSecurityRecord,
   validateOwnerSessionFromRequest,
   verifyRequestCsrf,
 } from '@/lib/admin-security';
+import { revokeSessionId } from '@/lib/owner-token-crypto';
 
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) {
@@ -20,20 +19,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'CSRF validation failed.' }, { status: 403 });
     }
 
-    const owner = await getOwnerSecurityRecord();
-    if (owner) {
-      await saveOwnerSecurityRecord({
-        ...owner,
-        tokenVersion: owner.tokenVersion + 1,
-      });
-    }
+    revokeSessionId(sessionCheck.session.sid, sessionCheck.session.exp);
 
     await recordSecurityEvent({
       eventType: 'OWNER_LOGOUT',
-      actorEmail: sessionCheck.owner.email,
+      actorEmail: sessionCheck.ownerEmail,
       request,
       status: 'success',
-      detail: 'Owner signed out and invalidated active session tokens',
+      detail: 'Owner signed out and revoked active session',
     });
   }
 

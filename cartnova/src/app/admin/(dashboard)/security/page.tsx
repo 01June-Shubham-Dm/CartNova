@@ -18,11 +18,9 @@ interface AuditRow {
 
 interface SecuritySummary {
   ownerEmail: string;
-  mfaEnabled: boolean;
+  authMode: string;
   idleTimeoutMinutes: number;
-  remainingBackupCodes: number;
   lastLoginAt: string | null;
-  setupCompletedAt: string | null;
   storageMode: string;
 }
 
@@ -66,7 +64,7 @@ export default function AdminSecurityPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Owner Security &amp; Audit Logs</h1>
           <p className="text-sm text-gray-500">
-            Single-owner authorization enforcement, 2FA protection, and chronological security telemetry.
+            Single-owner authorization enforcement, bcrypt credential protection, and session security telemetry.
           </p>
         </div>
         <button
@@ -93,12 +91,12 @@ export default function AdminSecurityPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5">
             <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
               <KeyRound className="h-4 w-4 text-sky-600" />
-              <span>2FA &amp; Backup Codes</span>
+              <span>Authentication Mode</span>
             </div>
             <p className="mt-2 text-sm font-bold text-gray-900">
-              TOTP Enforced ({status.remainingBackupCodes} backup left)
+              {status.authMode}
             </p>
-            <p className="mt-1 text-[11px] text-gray-500">Bcrypt cost-12 password hash</p>
+            <p className="mt-1 text-[11px] text-gray-500">Rate-limited bcrypt verification</p>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5">

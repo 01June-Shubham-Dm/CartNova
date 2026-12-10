@@ -81,7 +81,7 @@ export async function requireAdmin(request?: Request): Promise<
       if (!verifyRequestCsrf(request, result.session.sid)) {
         await recordSecurityEvent({
           eventType: 'CSRF_BLOCKED',
-          actorEmail: result.owner.email,
+          actorEmail: result.ownerEmail,
           request,
           status: 'blocked',
           detail: `Blocked ${method} ${new URL(request.url).pathname} without valid CSRF/Origin`,
@@ -93,15 +93,15 @@ export async function requireAdmin(request?: Request): Promise<
 
   const profile: Profile = {
     id: 'owner',
-    email: result.owner.email,
+    email: result.ownerEmail,
     full_name: 'CartNova Owner',
     role: 'admin',
-    created_at: result.owner.setupCompletedAt,
+    created_at: new Date(result.session.iat).toISOString(),
   };
 
   return {
     authorized: true,
-    user: { id: 'owner', email: result.owner.email },
+    user: { id: 'owner', email: result.ownerEmail },
     profile,
     session: result.session,
   };

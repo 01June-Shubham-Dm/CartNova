@@ -201,7 +201,7 @@ export default function AdminProductsPage() {
   };
 
   const quickToggle = async (product: Product, field: 'is_featured' | 'is_active') => {
-    const res = await fetch('/api/admin/products', {
+    const res = await adminFetch('/api/admin/products', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: product.id, [field]: !product[field] }),

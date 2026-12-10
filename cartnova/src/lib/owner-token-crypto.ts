@@ -1,25 +1,30 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 
 export const OWNER_SESSION_COOKIE = 'cn_owner_session';
-export const OWNER_MFA_COOKIE = 'cn_owner_mfa';
 export const OWNER_CSRF_COOKIE = 'cn_owner_csrf';
-export const OWNER_SETUP_COOKIE = 'cn_owner_setup';
 
 const DEFAULT_IDLE_MINUTES = 15;
-const ABSOLUTE_MAX_MS = 8 * 60 * 60 * 1000; // 8 hours hard cap
-const MFA_CHALLENGE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-const SETUP_DRAFT_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const ABSOLUTE_MAX_MS = 8 * 60 * 60 * 1000; // 8-hour hard session lifetime
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const BCRYPT_HASH_REGEX = /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/;
 
-export function getAuthorizedOwnerEmail(): string {
-  return (process.env.ADMIN_OWNER_EMAIL || 'shubhammarketing20@gmail.com').trim().toLowerCase();
+export function getAuthorizedOwnerEmail(): string | null {
+  const raw = process.env.ADMIN_OWNER_EMAIL?.trim().toLowerCase();
+  if (!raw || !EMAIL_REGEX.test(raw)) return null;
+  return raw;
 }
 
 export function isAuthorizedOwnerEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  return email.trim().toLowerCase() === getAuthorizedOwnerEmail();
+  const ownerEmail = getAuthorizedOwnerEmail();
+  if (!ownerEmail || !email) return false;
+  return email.trim().toLowerCase() === ownerEmail;
+}
+
+export function getOwnerPasswordHash(): string | null {
+  const raw = process.env.ADMIN_PASSWORD_HASH?.trim();
+  if (!raw || !BCRYPT_HASH_REGEX.test(raw)) return null;
+  return raw;
 }
 
 export function getIdleTimeoutMs(): number {
@@ -34,35 +39,45 @@ export function getSessionSecret(): string | null {
     return envSecret;
   }
 
-  // Fail closed in production when ADMIN_SESSION_SECRET is missing or weak
+  // Always fail closed in production if ADMIN_SESSION_SECRET is missing or shorter than 32 chars
   if (process.env.NODE_ENV === 'production') {
     return null;
   }
 
-  // Non-production local development only: generate and persist an ephemeral random key per workspace
+  // Ephemeral in-memory fallback for non-production local dev only (never persisted to disk)
   const g = globalThis as unknown as { __cartnovaDevSessionSecret?: string };
-  if (g.__cartnovaDevSessionSecret) return g.__cartnovaDevSessionSecret;
-
-  const keyDir = path.join(process.cwd(), '.owner-security');
-  const keyFile = path.join(keyDir, 'dev-session.key');
-  try {
-    if (fs.existsSync(keyFile)) {
-      const existing = fs.readFileSync(keyFile, 'utf8').trim();
-      if (existing.length >= 32) {
-        g.__cartnovaDevSessionSecret = existing;
-        return existing;
-      }
-    }
-    fs.mkdirSync(keyDir, { recursive: true, mode: 0o700 });
-    const fresh = crypto.randomBytes(32).toString('hex');
-    fs.writeFileSync(keyFile, fresh, { encoding: 'utf8', mode: 0o600 });
-    g.__cartnovaDevSessionSecret = fresh;
-    return fresh;
-  } catch {
-    const fallback = crypto.randomBytes(32).toString('hex');
-    g.__cartnovaDevSessionSecret = fallback;
-    return fallback;
+  if (!g.__cartnovaDevSessionSecret) {
+    g.__cartnovaDevSessionSecret = crypto.randomBytes(32).toString('hex');
   }
+  return g.__cartnovaDevSessionSecret;
+}
+
+export function isOwnerAuthConfigured(): {
+  configured: boolean;
+  hasOwnerEmail: boolean;
+  hasPasswordHash: boolean;
+  hasSessionSecret: boolean;
+  missing: string[];
+} {
+  const hasOwnerEmail = Boolean(getAuthorizedOwnerEmail());
+  const hasPasswordHash = Boolean(getOwnerPasswordHash());
+  const rawSecret = process.env.ADMIN_SESSION_SECRET?.trim();
+  const hasSessionSecret = Boolean(rawSecret && rawSecret.length >= 32);
+
+  const missing: string[] = [];
+  if (!hasOwnerEmail) missing.push('ADMIN_OWNER_EMAIL');
+  if (!hasPasswordHash) missing.push('ADMIN_PASSWORD_HASH');
+  if (!hasSessionSecret && process.env.NODE_ENV === 'production') {
+    missing.push('ADMIN_SESSION_SECRET');
+  }
+
+  return {
+    configured: hasOwnerEmail && hasPasswordHash && Boolean(getSessionSecret()),
+    hasOwnerEmail,
+    hasPasswordHash,
+    hasSessionSecret: Boolean(getSessionSecret()),
+    missing,
+  };
 }
 
 export function timingSafeEqualStr(a: string, b: string): boolean {
@@ -70,6 +85,32 @@ export function timingSafeEqualStr(a: string, b: string): boolean {
   const bufB = Buffer.from(b);
   if (bufA.length !== bufB.length) return false;
   return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function getRevokedSessionMap(): Map<string, number> {
+  const g = globalThis as unknown as { __cartnovaRevokedSids?: Map<string, number> };
+  if (!g.__cartnovaRevokedSids) {
+    g.__cartnovaRevokedSids = new Map<string, number>();
+  }
+  const now = Date.now();
+  for (const [sid, exp] of g.__cartnovaRevokedSids.entries()) {
+    if (exp <= now) g.__cartnovaRevokedSids.delete(sid);
+  }
+  return g.__cartnovaRevokedSids;
+}
+
+export function revokeSessionId(sid: string, expMs: number): void {
+  if (!sid) return;
+  const map = getRevokedSessionMap();
+  map.set(sid, expMs);
+  if (map.size > 500) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey) map.delete(oldestKey);
+  }
+}
+
+export function isSessionIdRevoked(sid: string): boolean {
+  return getRevokedSessionMap().has(sid);
 }
 
 function signTokenPayload<T extends object>(payload: T): string | null {
@@ -105,33 +146,13 @@ export interface OwnerSessionPayload {
   kind: 'owner_session';
   sid: string;
   email: string;
-  mfa: true;
-  tv: number;
   iat: number;
   lastActivity: number;
   exp: number;
 }
 
-export interface MfaChallengePayload {
-  kind: 'mfa_challenge';
-  email: string;
-  tv: number;
-  nonce: string;
-  iat: number;
-  exp: number;
-}
-
-export interface SetupDraftPayload {
-  kind: 'setup_draft';
-  email: string;
-  totpSecret: string;
-  iat: number;
-  exp: number;
-}
-
 export function createOwnerSessionToken(params: {
   email: string;
-  tokenVersion: number;
   sid?: string;
   iat?: number;
   exp?: number;
@@ -145,8 +166,6 @@ export function createOwnerSessionToken(params: {
     kind: 'owner_session',
     sid,
     email: params.email.trim().toLowerCase(),
-    mfa: true,
-    tv: params.tokenVersion,
     iat,
     lastActivity: now,
     exp,
@@ -160,19 +179,22 @@ export function createOwnerSessionToken(params: {
 
 export function verifyOwnerSessionToken(token: string | undefined | null):
   | { valid: true; payload: OwnerSessionPayload; expiredReason?: never }
-  | { valid: false; expiredReason?: 'idle' | 'expired' | 'invalid'; payload?: never } {
+  | { valid: false; expiredReason?: 'idle' | 'expired' | 'revoked' | 'invalid'; payload?: never } {
   const payload = verifyTokenPayload<OwnerSessionPayload>(token);
   if (
     !payload ||
     payload.kind !== 'owner_session' ||
-    payload.mfa !== true ||
     !isAuthorizedOwnerEmail(payload.email) ||
     typeof payload.sid !== 'string' ||
-    typeof payload.tv !== 'number' ||
+    typeof payload.iat !== 'number' ||
     typeof payload.lastActivity !== 'number' ||
     typeof payload.exp !== 'number'
   ) {
     return { valid: false, expiredReason: 'invalid' };
+  }
+
+  if (isSessionIdRevoked(payload.sid)) {
+    return { valid: false, expiredReason: 'revoked' };
   }
 
   const now = Date.now();
@@ -186,59 +208,9 @@ export function verifyOwnerSessionToken(token: string | undefined | null):
   return { valid: true, payload };
 }
 
-export function createMfaChallengeToken(email: string, tokenVersion: number): string | null {
-  const now = Date.now();
-  return signTokenPayload<MfaChallengePayload>({
-    kind: 'mfa_challenge',
-    email: email.trim().toLowerCase(),
-    tv: tokenVersion,
-    nonce: crypto.randomBytes(16).toString('hex'),
-    iat: now,
-    exp: now + MFA_CHALLENGE_TTL_MS,
-  });
-}
-
-export function verifyMfaChallengeToken(token: string | undefined | null): MfaChallengePayload | null {
-  const payload = verifyTokenPayload<MfaChallengePayload>(token);
-  if (
-    !payload ||
-    payload.kind !== 'mfa_challenge' ||
-    !isAuthorizedOwnerEmail(payload.email) ||
-    Date.now() > payload.exp
-  ) {
-    return null;
-  }
-  return payload;
-}
-
-export function createSetupDraftToken(email: string, totpSecret: string): string | null {
-  const now = Date.now();
-  return signTokenPayload<SetupDraftPayload>({
-    kind: 'setup_draft',
-    email: email.trim().toLowerCase(),
-    totpSecret,
-    iat: now,
-    exp: now + SETUP_DRAFT_TTL_MS,
-  });
-}
-
-export function verifySetupDraftToken(token: string | undefined | null): SetupDraftPayload | null {
-  const payload = verifyTokenPayload<SetupDraftPayload>(token);
-  if (
-    !payload ||
-    payload.kind !== 'setup_draft' ||
-    !isAuthorizedOwnerEmail(payload.email) ||
-    !payload.totpSecret ||
-    Date.now() > payload.exp
-  ) {
-    return null;
-  }
-  return payload;
-}
-
 export function createCsrfToken(sid: string): string | null {
   const secret = getSessionSecret();
-  if (!secret) return null;
+  if (!secret || !sid) return null;
   const nonce = crypto.randomBytes(16).toString('hex');
   const sig = crypto
     .createHmac('sha256', secret)
@@ -263,40 +235,15 @@ export function verifyCsrfToken(token: string | undefined | null, sid: string): 
   return timingSafeEqualStr(sig, expected);
 }
 
-export function encryptSensitiveValue(plaintext: string): string | null {
-  const secret = getSessionSecret();
-  if (!secret) return null;
-  const key = crypto.createHash('sha256').update(`aes-key:${secret}`).digest();
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
-  const tag = cipher.getAuthTag();
-  return `${iv.toString('base64url')}.${tag.toString('base64url')}.${encrypted.toString('base64url')}`;
-}
-
-export function decryptSensitiveValue(ciphertext: string): string | null {
-  const secret = getSessionSecret();
-  if (!secret || !ciphertext) return null;
-  const parts = ciphertext.split('.');
-  if (parts.length !== 3) return null;
-  try {
-    const key = crypto.createHash('sha256').update(`aes-key:${secret}`).digest();
-    const iv = Buffer.from(parts[0], 'base64url');
-    const tag = Buffer.from(parts[1], 'base64url');
-    const data = Buffer.from(parts[2], 'base64url');
-    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
-    decipher.setAuthTag(tag);
-    return Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');
-  } catch {
-    return null;
-  }
-}
-
 export function isHttpsOrigin(request: Request): boolean {
   const fwdProto = request.headers.get('x-forwarded-proto');
-  if (fwdProto) return fwdProto.split(',')[0].trim() === 'https';
+  if (fwdProto) return fwdProto.split(',')[0].trim().toLowerCase() === 'https';
   try {
-    return new URL(request.url).protocol === 'https:';
+    const url = new URL(request.url);
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+      return url.protocol === 'https:';
+    }
+    return url.protocol === 'https:' || process.env.NODE_ENV === 'production';
   } catch {
     return process.env.NODE_ENV === 'production';
   }

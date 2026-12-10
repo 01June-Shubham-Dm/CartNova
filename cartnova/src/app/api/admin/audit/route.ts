@@ -1,6 +1,6 @@
 import { adminJson, requireAdmin } from '@/lib/auth';
 import {
-  getOwnerSecurityRecord,
+  getLastOwnerLoginAt,
   listSecurityAuditLogs,
 } from '@/lib/admin-security';
 import { getIdleTimeoutMs } from '@/lib/owner-token-crypto';
@@ -11,22 +11,17 @@ export async function GET(request: Request) {
     return adminJson({ error: auth.error }, auth.status);
   }
 
-  const [logs, owner] = await Promise.all([
-    listSecurityAuditLogs(100),
-    getOwnerSecurityRecord(),
-  ]);
+  const logs = await listSecurityAuditLogs(100);
 
   return adminJson(
     {
       logs,
       securityStatus: {
         ownerEmail: auth.user.email,
-        mfaEnabled: true,
+        authMode: 'Environment Variables (Bcrypt + Signed Cookie)',
         idleTimeoutMinutes: Math.floor(getIdleTimeoutMs() / 60000),
-        remainingBackupCodes: owner?.recoveryCodeHashes.length ?? 0,
-        lastLoginAt: owner?.lastLoginAt ?? null,
-        setupCompletedAt: owner?.setupCompletedAt ?? null,
-        storageMode: owner?.source ?? 'file',
+        lastLoginAt: getLastOwnerLoginAt(),
+        storageMode: 'Stateless Env Auth (In-Memory Audit)',
       },
     },
     200,

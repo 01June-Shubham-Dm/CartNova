@@ -5,12 +5,12 @@ import {
   OWNER_CSRF_COOKIE,
   OWNER_SESSION_COOKIE,
   getIdleTimeoutMs,
-  getSessionSecret,
+  isOwnerAuthConfigured,
   verifyOwnerSessionToken,
 } from '@/lib/owner-token-crypto';
 import { refreshSessionSlideCookies } from '@/lib/admin-security';
 
-const PUBLIC_ADMIN_PATHS = new Set(['/admin/login', '/admin/setup', '/admin/recover']);
+const PUBLIC_ADMIN_PATHS = new Set(['/admin/login']);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -29,9 +29,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (pathname.startsWith('/api/admin')) {
-    if (!getSessionSecret()) {
+    if (!isOwnerAuthConfigured().configured) {
       return NextResponse.json(
-        { error: 'Server authentication secret not configured.' },
+        { error: 'Admin authentication is not configured on the server.' },
         { status: 503 }
       );
     }
@@ -39,7 +39,7 @@ export async function proxy(request: NextRequest) {
     const verified = verifyOwnerSessionToken(token);
     if (!verified.valid) {
       const msg =
-        verified.expiredReason === 'idle'
+        verified.expiredReason === 'idle' || verified.expiredReason === 'expired'
           ? 'Session expired due to inactivity.'
           : 'Authentication required';
       return NextResponse.json({ error: msg }, { status: 401 });
@@ -53,7 +53,7 @@ export async function proxy(request: NextRequest) {
     const loginUrl = new URL('/admin/login', request.url);
     loginUrl.searchParams.set('redirect', pathname);
 
-    if (!getSessionSecret()) {
+    if (!isOwnerAuthConfigured().configured) {
       return NextResponse.redirect(loginUrl);
     }
 
