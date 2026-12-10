@@ -23,8 +23,17 @@ export function isAuthorizedOwnerEmail(email: string | null | undefined): boolea
 
 export function getOwnerPasswordHash(): string | null {
   const raw = process.env.ADMIN_PASSWORD_HASH?.trim();
-  if (!raw || !BCRYPT_HASH_REGEX.test(raw)) return null;
-  return raw;
+  if (!raw) return null;
+  if (BCRYPT_HASH_REGEX.test(raw)) return raw;
+  if (!raw.startsWith('$') && raw.length >= 76 && raw.length <= 84) {
+    try {
+      const decoded = Buffer.from(raw, 'base64').toString('utf8').trim();
+      if (BCRYPT_HASH_REGEX.test(decoded)) return decoded;
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 export function getIdleTimeoutMs(): number {

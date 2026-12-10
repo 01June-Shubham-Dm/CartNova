@@ -29,11 +29,12 @@ async function main() {
     }
 
     const passwordHash = bcrypt.hashSync(password, 12);
+    const passwordHashEnv = Buffer.from(passwordHash, 'utf8').toString('base64');
     const sessionSecret = crypto.randomBytes(32).toString('hex');
 
     console.log('\n--- Paste these 3 Environment Variables in Render Dashboard ---\n');
     console.log(`ADMIN_OWNER_EMAIL=${ownerEmail}`);
-    console.log(`ADMIN_PASSWORD_HASH=${passwordHash}`);
+    console.log(`ADMIN_PASSWORD_HASH=${passwordHashEnv}`);
     console.log(`ADMIN_SESSION_SECRET=${sessionSecret}`);
 
     const saveLocal = await prompt(
@@ -44,7 +45,7 @@ async function main() {
       const envPath = path.resolve(process.cwd(), '.env.local');
       const content = [
         `ADMIN_OWNER_EMAIL=${ownerEmail}`,
-        `ADMIN_PASSWORD_HASH='${passwordHash}'`,
+        `ADMIN_PASSWORD_HASH=${passwordHashEnv}`,
         `ADMIN_SESSION_SECRET=${sessionSecret}`,
         'NEXT_PUBLIC_SITE_URL=http://localhost:3000',
         '',
