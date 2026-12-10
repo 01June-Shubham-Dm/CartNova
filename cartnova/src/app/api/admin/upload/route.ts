@@ -17,7 +17,12 @@ export async function POST(request: Request) {
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
+    return adminJson(
+      { error: 'Direct image upload requires Supabase Storage; paste an https:// image URL in Demo Mode.' },
+      400,
+      request,
+      auth.session
+    );
   }
 
   try {

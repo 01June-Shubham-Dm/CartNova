@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getDemoStore, nextDemoId } from '@/lib/demo-store';
 import { createPublicSupabaseClient, createServiceSupabaseClient } from '@/lib/supabase/server';
 
 export async function POST(request: Request) {
@@ -12,10 +13,15 @@ export async function POST(request: Request) {
 
     const supabase = createServiceSupabaseClient() ?? createPublicSupabaseClient();
     if (!supabase) {
-      return NextResponse.json(
-        { error: 'Database is not configured. Add Supabase credentials in .env.local.' },
-        { status: 503 }
-      );
+      const store = getDemoStore();
+      if (!store.subscribers.some((s) => s.email.toLowerCase() === email)) {
+        store.subscribers.unshift({
+          id: nextDemoId('sub'),
+          email,
+          created_at: new Date().toISOString(),
+        });
+      }
+      return NextResponse.json({ success: true, email }, { status: 201 });
     }
 
     const { error } = await supabase

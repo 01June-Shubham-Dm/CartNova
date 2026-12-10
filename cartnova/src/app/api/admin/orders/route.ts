@@ -1,5 +1,6 @@
 import { adminJson, requireAdmin } from '@/lib/auth';
 import { recordSecurityEvent } from '@/lib/admin-security';
+import { getDemoStore } from '@/lib/demo-store';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 
 const VALID_ORDER_STATUSES = new Set([
@@ -20,7 +21,10 @@ export async function GET(request: Request) {
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
+    const orders = [...getDemoStore().orders].sort((a, b) =>
+      b.created_at.localeCompare(a.created_at)
+    );
+    return adminJson({ orders }, 200, request, auth.session);
   }
 
   const { data, error } = await supabase
@@ -39,9 +43,6 @@ export async function PATCH(request: Request) {
   }
 
   const supabase = createServiceSupabaseClient();
-  if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
-  }
 
   try {
     const body = await request.json();
@@ -62,6 +63,22 @@ export async function PATCH(request: Request) {
         return adminJson({ error: 'Invalid payment status.' }, 400, request, auth.session);
       }
       updates.payment_status = ps;
+    }
+
+    if (!supabase) {
+      const store = getDemoStore();
+      const idx = store.orders.findIndex((o) => o.id === id);
+      if (idx < 0) return adminJson({ error: 'Order not found.' }, 404, request, auth.session);
+      const updated = { ...store.orders[idx], ...updates } as (typeof store.orders)[number];
+      store.orders[idx] = updated;
+      await recordSecurityEvent({
+        eventType: 'ADMIN_ORDER_UPDATED',
+        actorEmail: auth.user.email,
+        request,
+        status: 'success',
+        detail: `Updated demo order ${id}`,
+      });
+      return adminJson({ order: updated }, 200, request, auth.session);
     }
 
     const { data, error } = await supabase

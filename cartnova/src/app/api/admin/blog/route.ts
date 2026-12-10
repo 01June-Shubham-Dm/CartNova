@@ -1,5 +1,6 @@
 import { adminJson, requireAdmin } from '@/lib/auth';
 import { recordSecurityEvent } from '@/lib/admin-security';
+import { getDemoStore, nextDemoId } from '@/lib/demo-store';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { slugify } from '@/lib/utils';
 
@@ -15,7 +16,16 @@ export async function GET(request: Request) {
 
   const supabase = createServiceSupabaseClient();
   if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
+    const store = getDemoStore();
+    const catById = new Map(store.blogCategories.map((c) => [c.id, c]));
+    const posts = [...store.blogPosts]
+      .map((p) => ({
+        ...p,
+        category: p.category_id ? (catById.get(p.category_id) ?? null) : null,
+      }))
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+    const categories = [...store.blogCategories].sort((a, b) => a.name.localeCompare(b.name));
+    return adminJson({ posts, categories }, 200, request, auth.session);
   }
 
   const [{ data: posts }, { data: categories }] = await Promise.all([
@@ -36,9 +46,6 @@ export async function POST(request: Request) {
   }
 
   const supabase = createServiceSupabaseClient();
-  if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
-  }
 
   try {
     const body = await request.json();
@@ -58,6 +65,35 @@ export async function POST(request: Request) {
         request,
         auth.session
       );
+    }
+
+    if (!supabase) {
+      const store = getDemoStore();
+      const now = new Date().toISOString();
+      const post = {
+        id: nextDemoId('post'),
+        category_id,
+        author_id: null,
+        title,
+        slug,
+        excerpt,
+        content,
+        featured_image,
+        author_name,
+        is_published,
+        published_at: is_published ? now : null,
+        created_at: now,
+        category: category_id ? (store.blogCategories.find((c) => c.id === category_id) ?? null) : null,
+      };
+      store.blogPosts.unshift(post);
+      await recordSecurityEvent({
+        eventType: 'ADMIN_BLOG_CREATED',
+        actorEmail: auth.user.email,
+        request,
+        status: 'success',
+        detail: `Created demo blog post ${slug}`,
+      });
+      return adminJson({ post }, 201, request, auth.session);
     }
 
     const { data, error } = await supabase
@@ -100,9 +136,6 @@ export async function PATCH(request: Request) {
   }
 
   const supabase = createServiceSupabaseClient();
-  if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
-  }
 
   try {
     const body = await request.json();
@@ -126,6 +159,33 @@ export async function PATCH(request: Request) {
     if (body.is_published !== undefined) {
       updates.is_published = Boolean(body.is_published);
       if (body.is_published) updates.published_at = new Date().toISOString();
+    }
+
+    if (!supabase) {
+      const store = getDemoStore();
+      const idx = store.blogPosts.findIndex((p) => p.id === id);
+      if (idx < 0) return adminJson({ error: 'Post not found.' }, 404, request, auth.session);
+      const nextCatId =
+        updates.category_id !== undefined
+          ? (updates.category_id as string | null)
+          : store.blogPosts[idx].category_id;
+      const updated = {
+        ...store.blogPosts[idx],
+        ...updates,
+        category_id: nextCatId,
+        category: nextCatId
+          ? (store.blogCategories.find((c) => c.id === nextCatId) ?? null)
+          : null,
+      };
+      store.blogPosts[idx] = updated;
+      await recordSecurityEvent({
+        eventType: 'ADMIN_BLOG_UPDATED',
+        actorEmail: auth.user.email,
+        request,
+        status: 'success',
+        detail: `Updated demo blog post ${id}`,
+      });
+      return adminJson({ post: updated }, 200, request, auth.session);
     }
 
     const { data, error } = await supabase
@@ -158,13 +218,24 @@ export async function DELETE(request: Request) {
   }
 
   const supabase = createServiceSupabaseClient();
-  if (!supabase) {
-    return adminJson({ error: 'Server database not configured.' }, 503, request, auth.session);
-  }
-
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id')?.trim();
   if (!id) return adminJson({ error: 'Post ID required.' }, 400, request, auth.session);
+
+  if (!supabase) {
+    const store = getDemoStore();
+    const idx = store.blogPosts.findIndex((p) => p.id === id);
+    if (idx < 0) return adminJson({ error: 'Post not found.' }, 404, request, auth.session);
+    store.blogPosts.splice(idx, 1);
+    await recordSecurityEvent({
+      eventType: 'ADMIN_BLOG_DELETED',
+      actorEmail: auth.user.email,
+      request,
+      status: 'success',
+      detail: `Deleted demo blog post ${id}`,
+    });
+    return adminJson({ success: true }, 200, request, auth.session);
+  }
 
   const { error } = await supabase.from('blog_posts').delete().eq('id', id);
   if (error) return adminJson({ error: 'Could not delete blog post.' }, 400, request, auth.session);

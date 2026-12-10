@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAuthSession } from '@/lib/auth';
+import { getDemoStore, nextDemoId } from '@/lib/demo-store';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import {
   FREE_SHIPPING_THRESHOLD,
@@ -58,12 +59,81 @@ export async function POST(request: Request) {
 
     const supabase = createServiceSupabaseClient();
     if (!supabase) {
+      if (payment_method === 'razorpay') {
+        return NextResponse.json(
+          { error: 'Demo mode supports Cash on Delivery. Configure Supabase + Razorpay for online payments.' },
+          { status: 400 }
+        );
+      }
+
+      const store = getDemoStore();
+      const productMap = new Map(
+        store.products.filter((p) => p.is_active).map((p) => [p.id, p])
+      );
+      let origSub = 0;
+      let sub = 0;
+      const verifiedItems: { product: Product; quantity: number; unitPrice: number }[] = [];
+
+      for (const item of items) {
+        const qty = Number(item.quantity);
+        const product = productMap.get(String(item.product_id));
+        if (!product || !Number.isInteger(qty) || qty < 1) {
+          return NextResponse.json({ error: 'One or more products in your cart are unavailable.' }, { status: 400 });
+        }
+        if (product.stock < qty) {
+          return NextResponse.json(
+            { error: `Insufficient stock for ${product.name} (${product.stock} left).` },
+            { status: 400 }
+          );
+        }
+        const unitPrice = getEffectivePrice(product);
+        origSub += Number(product.price) * qty;
+        sub += unitPrice * qty;
+        verifiedItems.push({ product, quantity: qty, unitPrice });
+      }
+
+      const disc = Math.max(0, origSub - sub);
+      const ship = sub >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+      const tot = sub + ship;
+      const orderId = nextDemoId('ord');
+      const orderNum = generateOrderNumber();
+
+      const createdOrder = {
+        id: orderId,
+        order_number: orderNum,
+        user_id: null,
+        status: 'confirmed' as const,
+        customer_name,
+        email,
+        phone,
+        address,
+        city,
+        postal_code,
+        payment_method: 'cod' as const,
+        payment_status: 'pending' as const,
+        subtotal: sub,
+        shipping: ship,
+        discount: disc,
+        total: tot,
+        created_at: new Date().toISOString(),
+        items: verifiedItems.map(({ product, quantity, unitPrice }) => ({
+          id: nextDemoId('oi'),
+          order_id: orderId,
+          product_id: product.id,
+          product_name: product.name,
+          quantity,
+          price: unitPrice,
+        })),
+      };
+
+      store.orders.unshift(createdOrder);
+      for (const { product, quantity } of verifiedItems) {
+        product.stock = Math.max(0, product.stock - quantity);
+      }
+
       return NextResponse.json(
-        {
-          error:
-            'Server database credentials are missing. Configure SUPABASE_SERVICE_ROLE_KEY in .env.local.',
-        },
-        { status: 503 }
+        { order: createdOrder, razorpayOrder: null, razorpayKeyId: null },
+        { status: 201 }
       );
     }
 

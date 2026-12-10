@@ -10,6 +10,7 @@ import {
   IndianRupee,
   ArrowRight,
 } from 'lucide-react';
+import { getDemoStore } from '@/lib/demo-store';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { formatDate, formatPrice } from '@/lib/utils';
 import { requireAdmin } from '@/lib/auth';
@@ -23,32 +24,37 @@ async function AdminOverviewContent() {
   }
   const supabase = createServiceSupabaseClient();
 
+  let allOrders: Order[] = [];
+  let allProducts: Partial<Product>[] = [];
+  let customerCount: number | null = 0;
+  let unreadContacts: number | null = 0;
+
   if (!supabase) {
-    return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
-        Configure <code className="font-mono">SUPABASE_SERVICE_ROLE_KEY</code> in{' '}
-        <code className="font-mono">.env.local</code> to load live dashboard metrics.
-      </div>
-    );
+    const demo = getDemoStore();
+    allProducts = [...demo.products].sort((a, b) => a.stock - b.stock);
+    allOrders = [...demo.orders].sort((a, b) => b.created_at.localeCompare(a.created_at));
+    customerCount = demo.customers.length;
+    unreadContacts = demo.contacts.filter((c) => !c.is_read).length;
+  } else {
+    const [
+      { data: products },
+      { data: orders },
+      { count: cCount },
+      { count: uCount },
+    ] = await Promise.all([
+      supabase.from('products').select('id, name, stock, price, is_active').order('stock', { ascending: true }),
+      supabase.from('orders').select('*').order('created_at', { ascending: false }),
+      supabase.from('profiles').select('*', { count: 'exact', head: true }),
+      supabase
+        .from('contact_messages')
+        .select('*', { count: 'exact', head: true })
+        .eq('is_read', false),
+    ]);
+    allOrders = (orders as Order[]) || [];
+    allProducts = (products as Partial<Product>[]) || [];
+    customerCount = cCount;
+    unreadContacts = uCount;
   }
-
-  const [
-    { data: products },
-    { data: orders },
-    { count: customerCount },
-    { count: unreadContacts },
-  ] = await Promise.all([
-    supabase.from('products').select('id, name, stock, price, is_active').order('stock', { ascending: true }),
-    supabase.from('orders').select('*').order('created_at', { ascending: false }),
-    supabase.from('profiles').select('*', { count: 'exact', head: true }),
-    supabase
-      .from('contact_messages')
-      .select('*', { count: 'exact', head: true })
-      .eq('is_read', false),
-  ]);
-
-  const allOrders = (orders as Order[]) || [];
-  const allProducts = (products as Partial<Product>[]) || [];
   const totalRevenue = allOrders
     .filter((o) => o.status !== 'cancelled')
     .reduce((sum, o) => sum + Number(o.total || 0), 0);

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getDemoStore, nextDemoId } from '@/lib/demo-store';
 import { createPublicSupabaseClient, createServiceSupabaseClient } from '@/lib/supabase/server';
 
 export async function POST(request: Request) {
@@ -27,10 +28,16 @@ export async function POST(request: Request) {
 
     const supabase = createServiceSupabaseClient() ?? createPublicSupabaseClient();
     if (!supabase) {
-      return NextResponse.json(
-        { error: 'Database is not configured. Add Supabase credentials in .env.local.' },
-        { status: 503 }
-      );
+      getDemoStore().contacts.unshift({
+        id: nextDemoId('msg'),
+        name,
+        email,
+        phone,
+        message,
+        is_read: false,
+        created_at: new Date().toISOString(),
+      });
+      return NextResponse.json({ success: true }, { status: 201 });
     }
 
     const { error } = await supabase.from('contact_messages').insert({

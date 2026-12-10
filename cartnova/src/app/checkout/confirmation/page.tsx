@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, PackageCheck, ArrowRight } from 'lucide-react';
+import { getDemoStore } from '@/lib/demo-store';
 import { createServiceSupabaseClient } from '@/lib/supabase/server';
 import { formatDate, formatPrice } from '@/lib/utils';
 import type { Order } from '@/lib/types';
@@ -28,6 +29,8 @@ async function ConfirmationContent({
         .eq('order_number', orderNumber)
         .maybeSingle();
       order = (data as Order | null) ?? null;
+    } else {
+      order = getDemoStore().orders.find((o) => o.order_number === orderNumber) ?? null;
     }
   }
 
