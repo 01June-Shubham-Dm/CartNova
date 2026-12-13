@@ -1,28 +1,15 @@
-/* CartNova Demo Admin Panel Stylesheet (reuses tokens from assets/styles.css) */
+/* CartNova Admin Panel Stylesheet (reuses tokens from assets/styles.css) */
 
-.demo-warning-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.demo-warning-topbar {
-  background: #fffbeb;
-  border-bottom: 1px solid #fde68a;
-  color: #92400e;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 8px 20px;
-  text-align: center;
+/* Ensure [hidden] overrides display: flex/grid rules in styles.css and admin.css */
+#admin-login-view[hidden],
+#admin-dashboard-view[hidden],
+.admin-login-section[hidden],
+.admin-shell[hidden],
+#admin-backdrop[hidden],
+.admin-modal-overlay[hidden],
+.admin-alert[hidden],
+.admin-field-error[hidden] {
+  display: none !important;
 }
 
 .admin-login-section {
@@ -116,24 +103,6 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-}
-
-.admin-demo-hint {
-  margin-top: 18px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 12.5px;
-  color: #374151;
-  line-height: 1.6;
-}
-
-.admin-demo-hint code {
-  background: #e5e7eb;
-  padding: 1px 6px;
-  border-radius: 6px;
-  font-size: 12px;
 }
 
 .admin-login-footer {
@@ -250,6 +219,7 @@
   .admin-login-card {
     padding: 24px 20px;
   }
+
   .admin-two-col {
     grid-template-columns: 1fr;
   }

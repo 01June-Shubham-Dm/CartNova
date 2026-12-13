@@ -1,79 +1,55 @@
 <!DOCTYPE html>
 <html lang="en-IN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#111827" />
-  <title>Demo Admin Panel — CartNova</title>
+  <title>Owner Admin Panel — CartNova</title>
   <link rel="icon" type="image/png" href="/assets/logo.png" />
   <link rel="apple-touch-icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/assets/styles.css?v=20261209s" />
-  <link rel="stylesheet" href="/assets/admin.css?v=20261213a" />
+  <link rel="stylesheet" href="/assets/admin.css?v=20261213d" />
 </head>
+
 <body class="admin-body">
   <div id="admin-login-view" class="section admin-login-section">
     <div class="container admin-login-container">
       <div class="card admin-login-card">
         <div class="admin-login-head">
           <img src="/assets/logo.png" alt="CartNova logo" class="admin-login-logo" width="64" height="64" />
-          <p class="eyebrow">CartNova Demo Console</p>
-          <h1 class="admin-login-title">Admin Sign In</h1>
-          <p class="admin-login-sub">Sign in with the demo credentials to manage products, categories, blog posts, orders, and contacts.</p>
-        </div>
-
-        <div class="demo-warning-banner" role="note">
-          Demo only. Not secure. Data is saved in this browser only.
+          <p class="eyebrow">CartNova Owner Console</p>
+          <h1 class="admin-login-title">Owner Sign In</h1>
+          <p class="admin-login-sub">Sign in with your authorized owner credentials to manage products, categories, blog
+            posts, orders, and contacts.</p>
         </div>
 
         <div id="login-alert" class="admin-alert error" role="alert" aria-live="polite" hidden></div>
 
         <form id="admin-login-form" class="admin-login-form" novalidate>
           <div>
-            <label for="login-email" class="admin-label">Demo Email</label>
-            <input
-              id="login-email"
-              name="email"
-              type="email"
-              class="input"
-              autocomplete="username"
-              placeholder="demo@cartnova.example"
-              required
-            />
+            <label for="login-email" class="admin-label">Owner Email</label>
+            <input id="login-email" name="email" type="email" class="input" autocomplete="username"
+              placeholder="Enter owner email" required />
           </div>
 
           <div>
-            <label for="login-password" class="admin-label">Demo Password</label>
+            <label for="login-password" class="admin-label">Password</label>
             <div class="admin-password-wrap">
-              <input
-                id="login-password"
-                name="password"
-                type="password"
-                class="input"
-                autocomplete="current-password"
-                placeholder="Enter demo password"
-                required
-              />
-              <button
-                type="button"
-                id="login-toggle-pass"
-                class="admin-eye-btn"
-                aria-label="Show password"
-                aria-pressed="false"
-              >
+              <input id="login-password" name="password" type="password" class="input" autocomplete="current-password"
+                placeholder="Enter password" required />
+              <button type="button" id="login-toggle-pass" class="admin-eye-btn" aria-label="Show password"
+                aria-pressed="false">
                 Show
               </button>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary">
-            Sign In to Demo Panel
+          <button type="submit" id="login-submit-btn" class="btn btn-primary">
+            Sign In
           </button>
         </form>
-
-        <p class="admin-demo-hint">
-          Demo credentials: <code>demo@cartnova.example</code> / <code>cartnova-demo</code>
-        </p>
 
         <div class="admin-login-footer">
           <a href="/index.html" class="btn btn-outline">Return to Storefront</a>
@@ -89,14 +65,9 @@
       <div class="admin-sidebar-head">
         <a href="/index.html" class="admin-brand-link">
           <img src="/assets/logo.png" alt="CartNova logo" width="28" height="28" />
-          <span>CartNova Demo</span>
+          <span>CartNova Admin</span>
         </a>
-        <button
-          type="button"
-          id="admin-close-sidebar"
-          class="admin-close-btn"
-          aria-label="Close navigation menu"
-        >
+        <button type="button" id="admin-close-sidebar" class="admin-close-btn" aria-label="Close navigation menu">
           &times;
         </button>
       </div>
@@ -133,20 +104,10 @@
     </aside>
 
     <div class="admin-main-wrap">
-      <div class="demo-warning-banner demo-warning-topbar" role="note">
-        <strong>Demo only.</strong> Not secure. Data is saved in this browser only. Auto-logout after 15 minutes of inactivity.
-      </div>
-
       <header class="admin-topbar">
         <div class="admin-topbar-left">
-          <button
-            type="button"
-            id="admin-mobile-menu-btn"
-            class="btn btn-outline btn-sm admin-mobile-menu-btn"
-            aria-label="Open navigation menu"
-            aria-controls="admin-sidebar"
-            aria-expanded="false"
-          >
+          <button type="button" id="admin-mobile-menu-btn" class="btn btn-outline btn-sm admin-mobile-menu-btn"
+            aria-label="Open navigation menu" aria-controls="admin-sidebar" aria-expanded="false">
             Menu
           </button>
           <div>
@@ -170,23 +131,12 @@
     </div>
   </div>
 
-  <div
-    id="admin-modal"
-    class="admin-modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="admin-modal-title"
-    hidden
-  >
+  <div id="admin-modal" class="admin-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title"
+    hidden>
     <div class="admin-modal-card">
       <div class="admin-modal-head">
         <h2 id="admin-modal-title">Edit Item</h2>
-        <button
-          type="button"
-          id="admin-modal-close"
-          class="admin-close-btn"
-          aria-label="Close modal"
-        >
+        <button type="button" id="admin-modal-close" class="admin-close-btn" aria-label="Close modal">
           &times;
         </button>
       </div>
@@ -196,6 +146,7 @@
 
   <script src="/assets/data.js?v=20261209s"></script>
   <script src="/assets/app.js?v=20261209s"></script>
-  <script src="/assets/admin.js?v=20261213a"></script>
+  <script src="/assets/admin.js?v=20261213d"></script>
 </body>
+
 </html>

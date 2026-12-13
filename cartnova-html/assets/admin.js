@@ -1,12 +1,23 @@
-// CartNova Demo Admin Panel — Client-side educational demo backed by localStorage & sessionStorage.
-// Do NOT place real credentials or secrets in this file.
+// CartNova Owner Admin Panel — Client-side browser-only demo backed by localStorage & sessionStorage.
+// Do NOT place plaintext email addresses, passwords, or server secrets in this file.
 (function () {
   "use strict";
 
-  const DEMO_EMAIL = "demo@cartnova.example";
-  const DEMO_PASSWORD = "cartnova-demo";
+  // Owner credential verifier (PBKDF2-SHA256, 32-byte output).
+  // Generate these values outside the repository using make-admin-hash.js and paste them here:
+  const OWNER_AUTH = {
+    salt: "25c98413fed7f262ad52bc96a0a8ec20",
+    iterations: 310000,
+    hash: "dcbefb02c63fda0d3507bb66b459757b177c09efe978450bbbfbd2e2a3965c89",
+  };
+  const CREDENTIAL_SEPARATOR = "\u0000";
+  const MIN_PBKDF2_ITERATIONS = 310000;
+
   const STORE_KEY = "cartnova-html-store-v1";
-  const SESSION_KEY = "cartnova-demo-admin-session-v1";
+  const SESSION_KEY = "cartnova-owner-admin-session-v1";
+  const AUTH_LIMIT_KEY = "cartnova-admin-auth-limit-v1";
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes
   const IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15 minutes
 
   const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
@@ -17,11 +28,11 @@
     window.CartNova
       ? window.CartNova.slugify(v)
       : String(v || "")
-          .toLowerCase()
-          .trim()
-          .replace(/[^\w\s-]/g, "")
-          .replace(/[\s_-]+/g, "-")
-          .replace(/^-+|-+$/g, "");
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/[\s_-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
 
   function toast(message, type) {
     if (window.CartNova && typeof window.CartNova.showToast === "function") {
@@ -38,6 +49,130 @@
     } catch {
       return false;
     }
+  }
+
+  // --- Web Crypto PBKDF2 Verification & Client-Side Attempt Limiting ---
+  function hexToBytes(hex) {
+    if (typeof hex !== "string" || !/^[0-9a-f]+$/i.test(hex) || hex.length % 2 !== 0) {
+      return null;
+    }
+    const bytes = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    }
+    return bytes;
+  }
+
+  function constantTimeEqual(aBytes, bBytes) {
+    if (!(aBytes instanceof Uint8Array) || !(bBytes instanceof Uint8Array)) {
+      return false;
+    }
+    const maxLen = Math.max(aBytes.length, bBytes.length);
+    let diff = aBytes.length ^ bBytes.length;
+    for (let i = 0; i < maxLen; i++) {
+      const av = i < aBytes.length ? aBytes[i] : 0;
+      const bv = i < bBytes.length ? bBytes[i] : 0;
+      diff |= av ^ bv;
+    }
+    return diff === 0;
+  }
+
+  function isOwnerAuthConfigured() {
+    const saltBytes = hexToBytes(OWNER_AUTH.salt);
+    const hashBytes = hexToBytes(OWNER_AUTH.hash);
+    const iters = Number(OWNER_AUTH.iterations);
+    return (
+      Boolean(saltBytes && saltBytes.length === 16) &&
+      Boolean(hashBytes && hashBytes.length === 32) &&
+      Number.isFinite(iters) &&
+      iters >= MIN_PBKDF2_ITERATIONS
+    );
+  }
+
+  async function verifyOwnerCredentials(email, password) {
+    if (!isOwnerAuthConfigured()) return false;
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("Web Crypto API is unavailable in this browser context.");
+    }
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const rawPassword = String(password || "");
+    if (!normalizedEmail || !rawPassword) return false;
+
+    const saltBytes = hexToBytes(OWNER_AUTH.salt);
+    const expectedHashBytes = hexToBytes(OWNER_AUTH.hash);
+    const iterations = Number(OWNER_AUTH.iterations);
+    const payloadBytes = new TextEncoder().encode(`${normalizedEmail}${CREDENTIAL_SEPARATOR}${rawPassword}`);
+
+    const keyMaterial = await window.crypto.subtle.importKey(
+      "raw",
+      payloadBytes,
+      "PBKDF2",
+      false,
+      ["deriveBits"]
+    );
+    const derivedBits = await window.crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: saltBytes,
+        iterations,
+        hash: "SHA-256",
+      },
+      keyMaterial,
+      256
+    );
+    return constantTimeEqual(new Uint8Array(derivedBits), expectedHashBytes);
+  }
+
+  // Client-side rate limit backed by localStorage/sessionStorage.
+  // NOTE: Client-side attempt limiting is bypassable (clearing browser storage
+  // or invoking Web Crypto directly); it only slows casual guessing in the UI.
+  function readAuthLimit() {
+    const stores = [];
+    try { stores.push(window.localStorage); } catch { }
+    try { stores.push(window.sessionStorage); } catch { }
+    for (const store of stores) {
+      try {
+        const raw = store.getItem(AUTH_LIMIT_KEY);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.count === "number") {
+          return {
+            count: parsed.count,
+            lockedUntil: typeof parsed.lockedUntil === "number" ? parsed.lockedUntil : 0,
+          };
+        }
+      } catch { }
+    }
+    return { count: 0, lockedUntil: 0 };
+  }
+
+  function writeAuthLimit(state) {
+    const serialized = JSON.stringify(state);
+    try { localStorage.setItem(AUTH_LIMIT_KEY, serialized); } catch { }
+    try { sessionStorage.setItem(AUTH_LIMIT_KEY, serialized); } catch { }
+  }
+
+  function clearAuthLimit() {
+    try { localStorage.removeItem(AUTH_LIMIT_KEY); } catch { }
+    try { sessionStorage.removeItem(AUTH_LIMIT_KEY); } catch { }
+  }
+
+  function getLockoutRemainingMs() {
+    const state = readAuthLimit();
+    if (!state.lockedUntil) return 0;
+    const remaining = state.lockedUntil - Date.now();
+    if (remaining <= 0) {
+      clearAuthLimit();
+      return 0;
+    }
+    return remaining;
+  }
+
+  function formatDuration(ms) {
+    const totalSec = Math.max(1, Math.ceil(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
   }
 
   // --- Safe Storage Wrappers ---
@@ -114,6 +249,7 @@
   const loginEmailInput = document.getElementById("login-email");
   const loginPasswordInput = document.getElementById("login-password");
   const loginToggleBtn = document.getElementById("login-toggle-pass");
+  const loginSubmitBtn = document.getElementById("login-submit-btn");
   const loginAlert = document.getElementById("login-alert");
 
   const sidebarEl = document.getElementById("admin-sidebar");
@@ -232,6 +368,47 @@
   }
 
   // --- View Switching ---
+  let lockoutTicker = null;
+
+  function stopLockoutTicker() {
+    if (lockoutTicker !== null) {
+      clearInterval(lockoutTicker);
+      lockoutTicker = null;
+    }
+  }
+
+  function syncLoginLockState(explicitAlertMsg) {
+    const remainingMs = getLockoutRemainingMs();
+    const isLocked = remainingMs > 0;
+
+    if (loginEmailInput) loginEmailInput.disabled = isLocked;
+    if (loginPasswordInput) loginPasswordInput.disabled = isLocked;
+    if (loginToggleBtn) loginToggleBtn.disabled = isLocked;
+    if (loginSubmitBtn) {
+      loginSubmitBtn.disabled = isLocked;
+      loginSubmitBtn.textContent = isLocked ? "Login Temporarily Locked" : "Sign In";
+    }
+
+    if (isLocked) {
+      loginAlert.textContent = `Too many failed attempts. Form locked for ${formatDuration(remainingMs)}.`;
+      loginAlert.hidden = false;
+      if (lockoutTicker === null) {
+        lockoutTicker = window.setInterval(() => syncLoginLockState(), 1000);
+      }
+      return true;
+    }
+
+    stopLockoutTicker();
+    if (explicitAlertMsg) {
+      loginAlert.textContent = explicitAlertMsg;
+      loginAlert.hidden = false;
+    } else if (loginAlert.textContent.startsWith("Too many failed attempts.")) {
+      loginAlert.textContent = "";
+      loginAlert.hidden = true;
+    }
+    return false;
+  }
+
   function showLoginScreen(alertMsg) {
     document.body.classList.remove("admin-body");
     loginView.hidden = false;
@@ -243,10 +420,12 @@
       loginAlert.hidden = true;
       loginAlert.textContent = "";
     }
-    if (loginEmailInput) loginEmailInput.focus();
+    const locked = syncLoginLockState(alertMsg);
+    if (!locked && loginEmailInput) loginEmailInput.focus();
   }
 
   function showDashboard() {
+    stopLockoutTicker();
     document.body.classList.add("admin-body");
     loginView.hidden = true;
     dashboardView.hidden = false;
@@ -388,12 +567,12 @@
 
     const rows = filtered.length
       ? filtered
-          .map((p) => {
-            const eff = window.CartNova ? window.CartNova.effectivePrice(p) : p.price;
-            const hasDisc = p.discount_price && p.discount_price > 0 && p.discount_price < p.price;
-            const img = (p.images && p.images[0]) || "/assets/logo.png";
-            const isActive = p.active !== false;
-            return `
+        .map((p) => {
+          const eff = window.CartNova ? window.CartNova.effectivePrice(p) : p.price;
+          const hasDisc = p.discount_price && p.discount_price > 0 && p.discount_price < p.price;
+          const img = (p.images && p.images[0]) || "/assets/logo.png";
+          const isActive = p.active !== false;
+          return `
               <tr>
                 <td>
                   <div style="display:flex;align-items:center;gap:12px;">
@@ -425,8 +604,8 @@
                 </td>
               </tr>
             `;
-          })
-          .join("")
+        })
+        .join("")
       : `<tr><td colspan="6" class="admin-empty" style="padding:36px;">No matching products found.</td></tr>`;
 
     contentEl.innerHTML = `
@@ -438,11 +617,11 @@
         <select id="prod-cat-filter" class="select" style="max-width:220px;">
           <option value="all">All Categories</option>
           ${categories
-            .map(
-              (c) =>
-                `<option value="${esc(c.slug)}" ${productCategoryFilter === c.slug ? "selected" : ""}>${esc(c.name)}</option>`
-            )
-            .join("")}
+        .map(
+          (c) =>
+            `<option value="${esc(c.slug)}" ${productCategoryFilter === c.slug ? "selected" : ""}>${esc(c.name)}</option>`
+        )
+        .join("")}
         </select>
       </div>
       <div class="card" style="padding:0;">
@@ -562,11 +741,11 @@
               <label class="admin-label" for="pm-cat">Category *</label>
               <select id="pm-cat" class="select" required>
                 ${categories
-                  .map(
-                    (c) =>
-                      `<option value="${esc(c.slug)}" ${product && product.category === c.slug ? "selected" : ""}>${esc(c.name)}</option>`
-                  )
-                  .join("")}
+        .map(
+          (c) =>
+            `<option value="${esc(c.slug)}" ${product && product.category === c.slug ? "selected" : ""}>${esc(c.name)}</option>`
+        )
+        .join("")}
               </select>
             </div>
             <div>
@@ -721,9 +900,9 @@
 
     const cards = categories.length
       ? categories
-          .map((cat) => {
-            const prodCount = countByCat.get(cat.slug) || 0;
-            return `
+        .map((cat) => {
+          const prodCount = countByCat.get(cat.slug) || 0;
+          return `
               <article class="card admin-cat-card">
                 <div class="admin-cat-head">
                   <div class="admin-cat-meta">
@@ -741,8 +920,8 @@
                 <p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.55;">${esc(cat.description)}</p>
               </article>
             `;
-          })
-          .join("")
+        })
+        .join("")
       : `<div class="card admin-empty">No categories yet. Add one above.</div>`;
 
     contentEl.innerHTML = `${summaryHtml}<div class="admin-cat-grid">${cards}</div>`;
@@ -885,8 +1064,8 @@
     const posts = store.blogPosts || [];
     const rows = posts.length
       ? posts
-          .map(
-            (post) => `
+        .map(
+          (post) => `
             <tr>
               <td>
                 <div style="display:flex;align-items:center;gap:12px;">
@@ -906,8 +1085,8 @@
               </td>
             </tr>
           `
-          )
-          .join("")
+        )
+        .join("")
       : `<tr><td colspan="5" class="admin-empty" style="padding:36px;">No blog articles yet.</td></tr>`;
 
     contentEl.innerHTML = `
@@ -1100,19 +1279,19 @@
     const orders = store.orders || [];
     const listHtml = orders.length
       ? orders
-          .map((ord) => {
-            const itemsHtml = (ord.items || [])
-              .map(
-                (it) => `
+        .map((ord) => {
+          const itemsHtml = (ord.items || [])
+            .map(
+              (it) => `
                   <div class="admin-order-item">
                     <span>${esc(it.name)} × ${Number(it.qty)}</span>
                     <strong>₹${(Number(it.price) * Number(it.qty)).toLocaleString("en-IN")}</strong>
                   </div>
                 `
-              )
-              .join("");
+            )
+            .join("");
 
-            return `
+          return `
               <article class="card">
                 <div class="admin-order-top">
                   <div>
@@ -1146,8 +1325,8 @@
                 <div class="admin-order-items">${itemsHtml}</div>
               </article>
             `;
-          })
-          .join("")
+        })
+        .join("")
       : `<div class="card admin-empty">No orders recorded yet.</div>`;
 
     contentEl.innerHTML = `${summaryHtml}<div class="admin-order-list">${listHtml}</div>`;
@@ -1188,8 +1367,8 @@
     const messages = store.contacts || [];
     const cards = messages.length
       ? messages
-          .map(
-            (msg) => `
+        .map(
+          (msg) => `
             <article class="card ${msg.is_read ? "" : "admin-unread-card"}">
               <div class="admin-contact-head">
                 <div>
@@ -1207,8 +1386,8 @@
               <p class="admin-contact-msg">${esc(msg.message)}</p>
             </article>
           `
-          )
-          .join("")
+        )
+        .join("")
       : `<div class="card admin-empty">No contact messages yet.</div>`;
 
     contentEl.innerHTML = `${summaryHtml}<div class="admin-contact-list">${cards}</div>`;
@@ -1285,25 +1464,70 @@
   }
 
   if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = (loginEmailInput.value || "").trim().toLowerCase();
-      const password = loginPasswordInput.value || "";
-      if (email !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
-        const msg = "Invalid demo credentials. Use demo@cartnova.example / cartnova-demo.";
+
+      if (syncLoginLockState()) {
+        toast(loginAlert.textContent, "error");
+        return;
+      }
+
+      if (!isOwnerAuthConfigured()) {
+        const msg = "Owner credentials are not configured. Run make-admin-hash.js and update assets/admin.js.";
         loginAlert.textContent = msg;
         loginAlert.hidden = false;
         toast(msg, "error");
+        return;
+      }
+
+      const email = loginEmailInput.value || "";
+      const password = loginPasswordInput.value || "";
+
+      if (loginSubmitBtn) {
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = "Verifying...";
+      }
+
+      let ok = false;
+      try {
+        ok = await verifyOwnerCredentials(email, password);
+      } catch (err) {
+        const msg = err && err.message ? err.message : "Unable to verify credentials in this browser.";
+        loginAlert.textContent = msg;
+        loginAlert.hidden = false;
+        toast(msg, "error");
+        syncLoginLockState(msg);
+        return;
+      }
+
+      if (!ok) {
+        const current = readAuthLimit();
+        const nextCount = (current.count || 0) + 1;
+        if (nextCount >= MAX_FAILED_ATTEMPTS) {
+          writeAuthLimit({ count: nextCount, lockedUntil: Date.now() + LOCKOUT_DURATION_MS });
+          syncLoginLockState();
+          toast(loginAlert.textContent, "error");
+          return;
+        }
+        writeAuthLimit({ count: nextCount, lockedUntil: 0 });
+        syncLoginLockState();
+        const msg = "Invalid email or password";
+        loginAlert.textContent = msg;
+        loginAlert.hidden = false;
+        toast(msg, "error");
+        loginPasswordInput.value = "";
         loginPasswordInput.focus();
         return;
       }
 
+      clearAuthLimit();
       const now = Date.now();
-      if (!writeSession({ loggedIn: true, email: DEMO_EMAIL, loginAt: now, lastActivity: now })) {
+      if (!writeSession({ loggedIn: true, role: "owner", loginAt: now, lastActivity: now })) {
+        syncLoginLockState();
         return;
       }
       loginPasswordInput.value = "";
-      toast("Signed in to Demo Admin.", "success");
+      toast("Signed in to CartNova Admin.", "success");
       showDashboard();
     });
   }
