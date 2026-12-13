@@ -56,47 +56,11 @@ button, input, select, textarea {
   padding: 0 20px;
 }
 
-/* Announcement & Header */
-.announcement {
-  background: #021331;
-  color: #ffffff;
-  font-size: 12px;
-  padding: 8px 0;
-}
-
-.announcement-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.announcement-contact {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #d1d5db;
-}
-
-.announcement-contact a:hover {
-  color: #ffffff;
-}
-
-.announcement-contact .sep {
-  color: #4b5563;
-}
-
-.announcement-promo {
-  text-align: center;
-}
-
-.announcement-promo a {
-  text-decoration: underline;
-  margin-left: 4px;
-}
-
-.announcement-promo a:hover {
-  color: #38bdf8;
+/* Site Header */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 .site-header {
@@ -1442,8 +1406,6 @@ button, input, select, textarea {
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr; }
   .value-grid { grid-template-columns: repeat(2, 1fr); }
-  .announcement-contact { display: none; }
-  .announcement-promo { flex: 1; text-align: center; }
   .nav-links, .search-box { display: none; }
   .mobile-toggle { display: inline-flex; }
 

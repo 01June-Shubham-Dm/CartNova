@@ -11,7 +11,8 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
 const LASTMOD = "2026-12-09";
-const ASSET_VERSION = "20261209s";
+const ASSET_VERSION = "20261213e";
+const DATA_ASSET_VERSION = "20261209s";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -387,23 +388,8 @@ function renderSsrHeader(base, data, activePage = "") {
         `<a href="${base}categories/${encodeURIComponent(c.slug)}/"><span>${escapeHtml(c.name)}</span><span>→</span></a>`
     )
     .join("");
-  const telHref = `tel:${data.brand.phone.replace(/\s+/g, "")}`;
 
   return `<!-- SSR:HEADER:START -->
-        <div class="announcement">
-          <div class="container announcement-inner">
-            <div class="announcement-contact">
-              <a href="${telHref}">☎ ${escapeHtml(data.brand.phone)}</a>
-              <span class="sep">|</span>
-              <a href="mailto:${escapeHtml(data.brand.email)}">✉ ${escapeHtml(data.brand.email)}</a>
-              <span class="sep">|</span>
-              <a href="${escapeHtml(data.brand.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
-            </div>
-            <div class="announcement-promo">
-              Free express shipping on orders over ₹999 • <a href="${base}shop.html?deals=true">Shop Special Offers</a>
-            </div>
-          </div>
-        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -753,7 +739,7 @@ ${cardsHtml}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/data.js?v=${DATA_ASSET_VERSION}"></script>
   <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("shop");
@@ -1075,7 +1061,7 @@ ${relatedCards}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/data.js?v=${DATA_ASSET_VERSION}"></script>
   <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("shop");
@@ -1293,7 +1279,7 @@ ${productCardsHtml}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/data.js?v=${DATA_ASSET_VERSION}"></script>
   <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("blog");
@@ -1488,7 +1474,7 @@ ${renderGtmNoScript()}
   <div id="site-footer">${renderSsrFooter(base, data)}</div>
 
   <script>window.CARTNOVA_BASE = "${base}";</script>
-  <script src="${base}assets/data.js?v=${ASSET_VERSION}"></script>
+  <script src="${base}assets/data.js?v=${DATA_ASSET_VERSION}"></script>
   <script src="${base}assets/app.js?v=${ASSET_VERSION}"></script>
   <script>
     CartNova.renderLayout("policies");
@@ -1548,7 +1534,7 @@ function updateRootSsrContent(data, categoryMap) {
     let html = fs.readFileSync(filePath, "utf8");
     html = html
       .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
-      .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${ASSET_VERSION}`)
+      .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${DATA_ASSET_VERSION}`)
       .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`);
     fs.writeFileSync(filePath, html, "utf8");
   }

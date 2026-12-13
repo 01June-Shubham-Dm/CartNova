@@ -453,20 +453,6 @@
         .join("");
 
       headerHost.innerHTML = `
-        <div class="announcement">
-          <div class="container announcement-inner">
-            <div class="announcement-contact">
-              <a href="tel:${DATA.brand.phone.replace(/\s+/g, "")}">☎ ${DATA.brand.phone}</a>
-              <span class="sep">|</span>
-              <a href="mailto:${DATA.brand.email}">✉ ${DATA.brand.email}</a>
-              <span class="sep">|</span>
-              <a href="${DATA.brand.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
-            </div>
-            <div class="announcement-promo">
-              Free express shipping on orders over ₹999 • <a href="${BASE}shop.html?deals=true">Shop Special Offers</a>
-            </div>
-          </div>
-        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
