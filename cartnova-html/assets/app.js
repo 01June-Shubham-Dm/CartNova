@@ -573,7 +573,7 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Static HTML Preview Edition</span>
+              <span>Pan-India Shipping • COD &amp; Razorpay</span>
             </div>
           </div>
         </footer>

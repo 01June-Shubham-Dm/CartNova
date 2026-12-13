@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261213e" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261213f" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +47,14 @@
     "email": "shubhammarketing20@gmail.com",
     "telephone": "+91-9512309677",
     "areaServed": "IN",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-9512309677",
+      "email": "shubhammarketing20@gmail.com",
+      "contactType": "customer service",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    },
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",
       "applicableCountry": "IN",
@@ -227,6 +235,46 @@
 }
   </script>
 <!-- SSR:HOME_ITEMLIST_END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does CartNova offer free shipping across India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Orders above ₹999 qualify for complimentary express shipping, while orders below ₹999 ship for a flat ₹99 fee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What payment methods are accepted at checkout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CartNova supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is your return and support policy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We offer 7-day customer return assistance from our Rajkot studio (Mon – Sat, 9:00 AM – 8:00 PM IST)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is CartNova Store located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ajmera Shastri Nagar, Nana Mava Main Road, Rajkot, Gujarat, India. Contact us at +91 9512309677."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -866,14 +914,14 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Static HTML Preview Edition</span>
+              <span>Pan-India Shipping • COD &amp; Razorpay</span>
             </div>
           </div>
         </footer>
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261209s"></script>
-  <script src="assets/app.js?v=20261213e"></script>
+  <script src="assets/app.js?v=20261213f"></script>
   <script>
     CartNova.renderLayout("home");
     const { categories, products } = CartNova.DATA;

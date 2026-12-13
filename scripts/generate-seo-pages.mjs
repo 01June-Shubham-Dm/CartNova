@@ -10,8 +10,8 @@ const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
 const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
-const LASTMOD = "2026-12-09";
-const ASSET_VERSION = "20261213e";
+const LASTMOD = "2026-12-13";
+const ASSET_VERSION = "20261213f";
 const DATA_ASSET_VERSION = "20261209s";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -493,7 +493,7 @@ function renderSsrFooter(base, data) {
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Static HTML Preview Edition</span>
+              <span>Pan-India Shipping • COD &amp; Razorpay</span>
             </div>
           </div>
         </footer>
@@ -540,6 +540,7 @@ ${preloadImage ? `  <link rel="preload" as="image" href="${escapeHtml(preloadIma
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:image" content="${escapeHtml(ogImage)}" />
+  <meta property="og:image:alt" content="${escapeHtml(title)}" />
 ${extraMeta}  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
@@ -629,6 +630,39 @@ function buildCategoryPage(cat, data, categoryMap) {
     ],
   };
 
+  const catPrices = catProducts.map((p) => effectivePrice(p)).filter((n) => n > 0);
+  const lowPrice = catPrices.length ? Math.min(...catPrices) : 0;
+  const highPrice = catPrices.length ? Math.max(...catPrices) : 0;
+  const freeShippingCount = catProducts.filter((p) => effectivePrice(p) >= 999).length;
+
+  const faqEntries = [
+    {
+      q: `What is the price range for ${cat.name} at CartNova?`,
+      a: `Verified items in ${cat.name} range from ${formatINR(lowPrice)} to ${formatINR(highPrice)}, with ${freeShippingCount} of ${catProducts.length} items qualifying directly for complimentary express shipping (orders ₹999 and above).`,
+    },
+    {
+      q: `Which payment and return options apply to ${cat.name} orders?`,
+      a: `Every order across India supports Cash on Delivery (COD), Razorpay UPI, cards, and 7-day customer return support from our Rajkot studio.`,
+    },
+    {
+      q: `How are shipping charges calculated below ₹999?`,
+      a: `Orders below ₹999 carry a transparent flat ₹99 standard shipping fee shown clearly before checkout, while orders of ₹999 or more ship free.`,
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqEntries.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   const head = renderHead({
     base,
     title,
@@ -636,7 +670,7 @@ function buildCategoryPage(cat, data, categoryMap) {
     canonicalUrl,
     ogType: "website",
     ogImage: cat.image,
-    jsonLdItems: [collectionSchema, breadcrumbSchema],
+    jsonLdItems: [collectionSchema, breadcrumbSchema, faqSchema],
   });
 
   const cardsHtml = catProducts
@@ -650,10 +684,6 @@ function buildCategoryPage(cat, data, categoryMap) {
     )
     .join("\n              ");
 
-  const catPrices = catProducts.map((p) => effectivePrice(p)).filter((n) => n > 0);
-  const lowPrice = catPrices.length ? Math.min(...catPrices) : 0;
-  const highPrice = catPrices.length ? Math.max(...catPrices) : 0;
-  const freeShippingCount = catProducts.filter((p) => effectivePrice(p) >= 999).length;
   const catGuide = CATEGORY_GUIDE_MAP[cat.slug];
   const categoryGuideBlock = `
         <section class="guide-section">
@@ -669,9 +699,9 @@ function buildCategoryPage(cat, data, categoryMap) {
           }
           <h3>${escapeHtml(cat.name)} Shopping FAQ</h3>
           <ul class="guide-list">
-            <li><strong>What is the price range for ${escapeHtml(cat.name)}?</strong> Verified items in this category range from ${formatINR(lowPrice)} to ${formatINR(highPrice)}, with ${freeShippingCount} of ${catProducts.length} items qualifying directly for free express shipping (orders ≥ ₹999).</li>
-            <li><strong>Which payment and return options apply?</strong> Every order supports Cash on Delivery (COD), Razorpay cards/UPI, and 7-day return assistance via our <a href="${base}contact.html">Customer Support page</a>.</li>
+            ${faqEntries.map((item) => `<li><strong>${escapeHtml(item.q)}</strong> ${escapeHtml(item.a)}</li>`).join("\n            ")}
           </ul>
+          <p style="margin:12px 0 0;font-size:14px;">Review full delivery and exchange guidelines on our <a href="${base}policies#shipping" style="text-decoration:underline;font-weight:600;">Shipping</a> and <a href="${base}policies#returns" style="text-decoration:underline;font-weight:600;">Returns Policies</a>, or reach our team on <a href="${base}contact.html" style="text-decoration:underline;font-weight:600;">Customer Support</a>.</p>
         </section>`;
 
   const relatedBlogBlock = relatedBlog
@@ -706,9 +736,9 @@ ${renderGtmNoScript()}
             <h1 class="section-title" style="margin-top:6px;">${escapeHtml(cat.name)}</h1>
             <p style="margin:8px 0 0;color:var(--muted);max-width:680px;">${escapeHtml(cat.description)}</p>
           </div>
-          <div style="display:flex;align-items:center;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
             <span id="cat-count" style="font-size:13px;font-weight:600;color:var(--muted);">${catProducts.length} products</span>
-            <select id="cat-sort" class="select" aria-label="Sort category products" style="width:auto;min-width:170px;">
+            <select id="cat-sort" class="select" aria-label="Sort category products" style="width:auto;min-width:155px;max-width:100%;">
               <option value="featured">Featured First</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -1025,7 +1055,7 @@ ${renderGtmNoScript()}
           <ul class="guide-list">
             <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} units ready for dispatch`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
-            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="${base}contact.html">Contact Support</a>).</li>
+            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="${base}policies#returns">Returns Policy</a> • <a href="${base}policies#shipping">Shipping Policy</a> • <a href="${base}contact.html">Contact Support</a>).</li>
           </ul>
         </section>
 
@@ -1292,7 +1322,7 @@ ${productCardsHtml}
 function buildPoliciesPage(data) {
   const base = "../";
   const canonicalUrl = `${SITE_URL}/policies`;
-  const title = "Store Policies — Privacy, Terms, Shipping & Returns | CartNova";
+  const title = "Store Policies — Privacy, Shipping & Returns | CartNova";
   const description =
     "Read CartNova India's Privacy Policy, Terms of Service, Shipping Policy (free over ₹999), and Returns & Refund Policy for online orders.";
 
