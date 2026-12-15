@@ -1,0 +1,90 @@
+name: CartNova Daily SEO & Indexing Audit
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 AM IST (UTC+05:30) every day
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  daily-seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load previous audit baseline from seo-reports branch (if present)
+        run: |
+          if git ls-remote --exit-code --heads origin seo-reports >/dev/null 2>&1; then
+            git fetch origin seo-reports
+            git checkout origin/seo-reports -- seo-reports || true
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run CartNova Daily SEO Audit
+        id: audit
+        continue-on-error: true
+        env:
+          SITE_URL: https://cartnova-g9ky.onrender.com
+          GSC_SITE_URL: https://cartnova-g9ky.onrender.com/
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          SEO_ALERT_WEBHOOK_URL: ${{ secrets.SEO_ALERT_WEBHOOK_URL }}
+        run: node scripts/daily-seo-audit.mjs
+
+      - name: Upload daily SEO report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartnova-seo-report-${{ github.run_id }}
+          path: seo-reports/
+          retention-days: 90
+
+      - name: Save historical report to dedicated seo-reports branch
+        if: always()
+        run: |
+          WORK_DIR=$(mktemp -d)
+          cp -r seo-reports "$WORK_DIR/seo-reports"
+          rm -rf seo-reports
+          git config user.name "cartnova-seo-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin seo-reports >/dev/null 2>&1; then
+            git checkout -B seo-reports origin/seo-reports
+          else
+            git checkout --orphan seo-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf seo-reports
+          cp -r "$WORK_DIR/seo-reports" ./seo-reports
+          git add seo-reports
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(seo): daily audit report $(date -u +%Y-%m-%d)"
+            git push origin seo-reports
+          fi
+
+      - name: Open alert issue when critical SEO issues are detected
+        if: steps.audit.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const summary = fs.existsSync('seo-reports/latest.md')
+              ? fs.readFileSync('seo-reports/latest.md', 'utf8')
+              : 'Audit failed before generating latest.md. Check workflow logs.';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[SEO Alert] Critical issue detected on ${new Date().toISOString().slice(0, 10)}`,
+              body: summary.slice(0, 60000),
+            });
+
+      - name: Fail job if critical SEO issues occurred
+        if: steps.audit.outcome == 'failure'
+        run: exit 1
