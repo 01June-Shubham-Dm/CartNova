@@ -1,12 +1,12 @@
-# CartNova Daily SEO & Indexing Audit — 2026-12-16
+# CartNova Daily SEO & Indexing Audit — 2026-12-17
 
-- **Generated:** 2026-12-16 19:09:12 IST
+- **Generated:** 2026-12-17 14:12:54 IST
 - **Target Website:** https://cartnova-g9ky.onrender.com/
 - **Status:** HEALTHY (0 critical issues)
 
 ## 1. Website Availability & Core Checks
-- **Homepage (https://cartnova-g9ky.onrender.com/):** HTTP 200 (242 ms)
-- **Average Indexable Page TTFB/Response:** 182 ms (Max: 321 ms)
+- **Homepage (https://cartnova-g9ky.onrender.com/):** HTTP 200 (145 ms)
+- **Average Indexable Page TTFB/Response:** 151 ms (Max: 249 ms)
 - **404 Probe (`/__seo_nonexistent_404_check__`):** HTTP 404 (noindex=true)
 
 ## 2. Total URLs Checked
@@ -20,7 +20,7 @@
 - **Verified Live Crawl Readiness:** All 50 sitemap URLs return HTTP 200 with self-referencing canonicals and `index, follow`; `/admin`, `/cart.html`, `/checkout.html`, `/product.html`, and `/blog-post.html` return `noindex`.
 
 ## 4. Sitemap.xml & Robots.txt Status
-- **`/sitemap.xml`:** HTTP 200 | Valid URLs: 50 | Distinct `<lastmod>`: 2026-12-13
+- **`/sitemap.xml`:** HTTP 200 | Valid URLs: 50 | Distinct `<lastmod>`: 2026-12-17
 - **`/robots.txt`:** HTTP 200 | Declares Sitemap: true | Disallows `/admin`, `/admin.html`, `/cart.html`, `/checkout.html`: true
 
 ## 5. Broken Links & Images
@@ -31,9 +31,9 @@
 - No technical SEO issues detected across crawled URLs.
 
 ## 7. Comparison vs. Previous Daily Audit
-- **Previous Audit Date:** 2026-12-15 21:57:54 IST
+- **Previous Audit Date:** 2026-12-16 19:09:12 IST
 - **Sitemap URL Delta:** 0 (50 -> 50)
 - **Critical Issues Delta:** 0 (0 -> 0)
 - **Warnings Delta:** 0 (0 -> 0)
-- **Avg Response Time Delta:** 137 ms (45 ms -> 182 ms)
+- **Avg Response Time Delta:** -31 ms (182 ms -> 151 ms)
 
