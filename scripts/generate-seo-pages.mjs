@@ -10,9 +10,9 @@ const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
 const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = "https://cartnova-g9ky.onrender.com";
-const LASTMOD = "2026-12-13";
+const LASTMOD = "2026-12-17";
 const ASSET_VERSION = "20261213f";
-const DATA_ASSET_VERSION = "20261209s";
+const DATA_ASSET_VERSION = "20261217a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -1398,7 +1398,7 @@ ${renderGtmNoScript()}
               </div>
               <span class="policy-badge">Data Protection</span>
             </div>
-            <p>CartNova (<strong>[Registered Business / Legal Entity Name]</strong>) values your trust and handles customer information responsibly in line with applicable Indian digital data and consumer protection laws.</p>
+            <p>CartNova (operated from <strong>Rajkot, Gujarat, India</strong>) values your trust and handles customer information responsibly in line with applicable Indian digital data and consumer protection laws.</p>
 
             <h3>1. Personal Information We Collect</h3>
             <ul class="policy-list">
@@ -1411,7 +1411,7 @@ ${renderGtmNoScript()}
             <p>Customer contact and shipping details are used strictly to confirm orders, coordinate delivery, process return requests, answer customer queries, and optionally send promotional updates if you subscribe via our newsletter form. Essential browser storage keeps your shopping bag items saved, while analytics and advertising cookies may be controlled in your browser settings.</p>
 
             <h3>3. Data Retention, Sharing &amp; Grievance Contact</h3>
-            <p>Information is shared only with fulfillment couriers, payment gateways (Razorpay), and statutory authorities where required by law, and retained for <strong>[Retention Period, e.g., as required under Indian tax and accounting laws]</strong>. For data access, correction, or privacy requests, contact <strong>[Grievance Officer Name]</strong> at <a href="mailto:${email}">${email}</a>, call <a href="${telHref}">${phone}</a> (${hours}), or write to ${address}, [PIN Code], India.</p>
+            <p>Information is shared only with fulfillment couriers, payment gateways (Razorpay), and statutory authorities where required by law, and retained only as needed for order fulfillment, customer support, and applicable Indian accounting regulations. For data access, correction, or privacy requests, contact the <strong>CartNova Support Team</strong> at <a href="mailto:${email}">${email}</a>, call <a href="${telHref}">${phone}</a> (${hours}), or write to ${address}, India.</p>
           </section>
 
           <section id="terms" class="card policy-card">
@@ -1432,10 +1432,10 @@ ${renderGtmNoScript()}
             </ul>
 
             <h3>2. Product Accuracy, Pricing &amp; Order Acceptance</h3>
-            <p>We strive to display garment textures, shades, stock counts, and product descriptions accurately; slight color variance may appear due to lighting or screen calibration. All product prices appear in Indian Rupees (INR). <strong>[GST Disclosure Placeholder: e.g., Listed prices are inclusive/exclusive of applicable GST.]</strong> In the event of a pricing, typographical, or stock discrepancy, CartNova reserves the right to cancel an affected order prior to dispatch and notify you promptly.</p>
+            <p>We strive to display garment textures, shades, stock counts, and product descriptions accurately; slight color variance may appear due to lighting or screen calibration. All product prices appear in Indian Rupees (INR), and the final payable amount is shown clearly before checkout confirmation. In the event of a pricing, typographical, or stock discrepancy, CartNova reserves the right to cancel an affected order prior to dispatch and notify you promptly.</p>
 
             <h3>3. Payments, Intellectual Property &amp; Governing Law</h3>
-            <p>Checkout supports Cash on Delivery (COD) and online Razorpay payments. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>[Jurisdiction City &amp; State, e.g., Rajkot, Gujarat, India]</strong>.</p>
+            <p>Checkout supports Cash on Delivery (COD) and online Razorpay payments. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>Rajkot, Gujarat, India</strong>.</p>
           </section>
 
           <section id="shipping" class="card policy-card">
@@ -1452,11 +1452,11 @@ ${renderGtmNoScript()}
             <ul class="policy-list">
               <li><strong>Orders ₹999 &amp; Above:</strong> Free express shipping.</li>
               <li><strong>Orders Below ₹999:</strong> Flat ₹99 shipping fee clearly calculated at checkout before order placement.</li>
-              <li><strong>COD / Remote Area Conditions:</strong> <strong>[Specify whether Cash on Delivery fees or PIN serviceability exceptions apply, or state None.]</strong></li>
+              <li><strong>Serviceability:</strong> Delivery availability depends on domestic courier coverage at the destination PIN code; any applicable order total and shipping fee are displayed before checkout confirmation.</li>
             </ul>
 
-            <h3>2. Order Processing, Timelines &amp; Tracking</h3>
-            <p>Orders are checked, packed, and handed over to our delivery partner (<strong>[Courier Partner Name(s)]</strong>) within <strong>[Order Processing Window, e.g., 1–2 business days]</strong>. Once shipped, estimated transit times are <strong>[Metro Cities Estimate, e.g., 3–5 business days]</strong> for major metros and <strong>[Rest of India Estimate, e.g., 5–8 business days]</strong> for other PIN codes, excluding Sundays and public holidays. Tracking IDs are sent via <strong>[Tracking Channel, e.g., Email / SMS / WhatsApp]</strong>.</p>
+            <h3>2. Order Processing &amp; Tracking</h3>
+            <p>Orders are verified, packed, and handed over to our domestic courier partners from our Rajkot studio. Dispatch and tracking details are coordinated via your checkout contact information (email or phone/WhatsApp), excluding Sundays and public holidays.</p>
 
             <h3>3. Delivery Attempts &amp; Address Changes</h3>
             <p>Shipping address changes can only be accommodated before dispatch by contacting <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If a shipment returns due to an incorrect address or missed delivery attempts, re-dispatch arrangements will be coordinated directly with you.</p>
@@ -1470,20 +1470,20 @@ ${renderGtmNoScript()}
               </div>
               <span class="policy-badge">7-Day Support</span>
             </div>
-            <p>Customer satisfaction matters to us. CartNova provides <strong>7-day return support</strong> from our Rajkot studio for eligible orders delivered across India (<strong>[Confirm exact statutory/merchant return eligibility terms]</strong>).</p>
+            <p>Customer satisfaction matters to us. CartNova provides <strong>7-day return support</strong> from our Rajkot studio for eligible orders delivered across India.</p>
 
             <h3>1. Return &amp; Exchange Eligibility Conditions</h3>
             <ul class="policy-list">
               <li><strong>Clothing &amp; Accessories Condition:</strong> Apparel must be unworn, unwashed, unaltered, odor-free, and returned with original brand tags, price labels, and intact packaging/invoice.</li>
-              <li><strong>Exchanges &amp; Size Availability:</strong> <strong>[Specify size-exchange rules and stock dependency.]</strong></li>
-              <li><strong>Non-Returnable Exceptions:</strong> <strong>[Specify hygiene/clearance exceptions, e.g., opened skincare, lipsticks, fragrances, innerwear, or final-sale items.]</strong></li>
+              <li><strong>Exchanges &amp; Stock Availability:</strong> Eligible size or variant exchanges are fulfilled subject to current inventory availability.</li>
+              <li><strong>Hygiene &amp; Category Exceptions:</strong> For safety and hygiene, opened skincare, lipsticks, personal care items, and unsealed fragrances are not eligible for return unless received damaged or incorrect.</li>
             </ul>
 
             <h3>2. Order Cancellations &amp; Damaged / Wrong Products</h3>
-            <p>You may request cancellation <strong>[Cancellation Cutoff Window, e.g., prior to dispatch]</strong> by reaching support on <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If an item arrives damaged, defective, or incorrect, report it within <strong>[Damage Reporting Window, e.g., 24–48 hours of delivery]</strong> along with clear parcel photos/unboxing proof for prioritized resolution.</p>
+            <p>You may request order cancellation prior to dispatch by reaching support on <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If an item arrives damaged, defective, or incorrect, report it promptly after delivery with clear parcel photos and your order reference for prioritized assistance.</p>
 
             <h3>3. Return Process &amp; Refund Procedures</h3>
-            <p>To initiate a return, contact us with your CartNova order reference (<code>CN-...</code>). <strong>[Reverse Pickup / Self-Ship Condition Details.]</strong> Once the returned item passes inspection at our Rajkot studio, approved refunds are issued within <strong>[Refund Processing Timeline, e.g., 5–7 business days]</strong> to your original Razorpay UPI/card method for prepaid orders, or via <strong>[COD Refund Mode, e.g., UPI / Bank Transfer]</strong> for Cash on Delivery orders.</p>
+            <p>To initiate a return within 7 days of delivery, contact us with your CartNova order reference (<code>CN-...</code>) so our team can confirm pickup or return instructions. Once the returned item passes quality inspection at our Rajkot studio, approved refunds are issued to your original Razorpay payment method for prepaid orders or via bank transfer/UPI for Cash on Delivery orders.</p>
           </section>
         </div>
 
