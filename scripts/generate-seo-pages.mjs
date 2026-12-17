@@ -49,7 +49,7 @@ const CATEGORY_SEO_MAP = {
   "womens-fashion": {
     title: "Women's Clothing & Fashion Online India | CartNova",
     description:
-      "Shop women's clothing online in India at CartNova: floral dresses, ethnic kurti sets, palazzo trousers, and cashmere cardigans with free delivery over ₹999.",
+      "Shop women's clothing online in India at CartNova: floral dresses, kurti sets, palazzos & cashmere cardigans. Free delivery over ₹999.",
   },
   "mens-fashion": {
     title: "Men's Clothing & Apparel Online India | CartNova",
@@ -281,8 +281,8 @@ function discountPercent(price, discountPrice) {
 
 function fitTitle(primary, suffix = " | CartNova") {
   const full = `${primary}${suffix}`;
-  if (full.length <= 64) return full;
-  const maxPrimary = 64 - suffix.length;
+  if (full.length <= 59) return full;
+  const maxPrimary = 59 - suffix.length;
   const cut = primary.slice(0, Math.max(20, maxPrimary));
   const lastSpace = cut.lastIndexOf(" ");
   const clean = lastSpace > 15 ? cut.slice(0, lastSpace) : cut;
