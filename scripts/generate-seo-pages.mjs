@@ -12,6 +12,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
+const STYLES_ASSET_VERSION = "20261217b";
 const ASSET_VERSION = "20261213f";
 const DATA_ASSET_VERSION = "20261217a";
 const GTM_ID = "GTM-NMZ5VW3K";
@@ -546,7 +547,7 @@ ${extraMeta}  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
-  <link rel="stylesheet" href="${base}assets/styles.css?v=${ASSET_VERSION}" />
+  <link rel="stylesheet" href="${base}assets/styles.css?v=${STYLES_ASSET_VERSION}" />
 ${jsonLdScripts}
 </head>`;
 }
@@ -1578,7 +1579,7 @@ function updateRootSsrContent(data, categoryMap) {
       html = html.replaceAll(previousOrigin, SITE_URL);
     }
     html = html
-      .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
+      .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${STYLES_ASSET_VERSION}`)
       .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${DATA_ASSET_VERSION}`)
       .replace(/assets\/app\.js(?:\?v=[^"']*)?/g, `assets/app.js?v=${ASSET_VERSION}`);
     fs.writeFileSync(filePath, html, "utf8");

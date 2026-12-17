@@ -1586,28 +1586,6 @@ button, input, select, textarea {
   margin-bottom: 36px;
 }
 
-.testimonial-stars {
-  color: #f59e0b;
-  margin-bottom: 10px;
-}
-
-.testimonial-quote {
-  font-size: 14px;
-  color: #374151;
-  margin: 0;
-}
-
-.testimonial-author {
-  margin: 14px 0 0;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.testimonial-city {
-  color: #6b7280;
-  font-weight: 500;
-}
-
 .newsletter-card {
   padding: 40px;
   display: flex;
