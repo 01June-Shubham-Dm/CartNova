@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import siteConfig from "./site-config.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITEMAP_PATH = path.resolve(__dirname, "..", "cartnova-html", "sitemap.xml");
 const INDEXNOW_KEY = "d4e8f9a1c3b7420891e56a2c4f8d7103";
-const HOST = "cartnova-g9ky.onrender.com";
+const HOST = new URL(siteConfig.SITE_URL).host;
 
 async function main() {
   const xml = fs.readFileSync(SITEMAP_PATH, "utf8");

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import siteConfig from "./site-config.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -9,7 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const REPORT_DIR = path.join(ROOT_DIR, "seo-reports");
 const HISTORY_DIR = path.join(REPORT_DIR, "history");
 
-const SITE_URL = (process.env.SITE_URL || "https://cartnova-g9ky.onrender.com").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || siteConfig.SITE_URL).replace(/\/+$/, "");
 const GSC_SITE_URL = process.env.GSC_SITE_URL || `${SITE_URL}/`;
 const REQUEST_TIMEOUT_MS = 15000;
 

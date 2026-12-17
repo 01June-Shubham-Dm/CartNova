@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import siteConfig from "./site-config.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -9,7 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const HTML_DIR = path.join(ROOT_DIR, "cartnova-html");
 const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
-const SITE_URL = "https://cartnova-g9ky.onrender.com";
+const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
 const ASSET_VERSION = "20261213f";
 const DATA_ASSET_VERSION = "20261217a";
@@ -1543,6 +1544,17 @@ function replaceBlock(html, startMarker, endMarker, innerContent) {
 }
 
 function updateRootSsrContent(data, categoryMap) {
+  const robotsPath = path.join(HTML_DIR, "robots.txt");
+  let previousOrigin = null;
+  if (fs.existsSync(robotsPath)) {
+    const robotsTxt = fs.readFileSync(robotsPath, "utf8");
+    const smMatch = robotsTxt.match(/^Sitemap:\s*(https?:\/\/[^/\s]+)\/sitemap\.xml/im);
+    if (smMatch && smMatch[1] && smMatch[1].replace(/\/+$/, "") !== SITE_URL) {
+      previousOrigin = smMatch[1].replace(/\/+$/, "");
+      fs.writeFileSync(robotsPath, robotsTxt.replaceAll(previousOrigin, SITE_URL), "utf8");
+    }
+  }
+
   const rootHeaderMap = [
     ["index.html", "home"],
     ["shop.html", "shop"],
@@ -1562,6 +1574,9 @@ function updateRootSsrContent(data, categoryMap) {
     const filePath = path.join(HTML_DIR, fileName);
     if (!fs.existsSync(filePath)) continue;
     let html = fs.readFileSync(filePath, "utf8");
+    if (previousOrigin) {
+      html = html.replaceAll(previousOrigin, SITE_URL);
+    }
     html = html
       .replace(/assets\/styles\.css(?:\?v=[^"']*)?/g, `assets/styles.css?v=${ASSET_VERSION}`)
       .replace(/assets\/data\.js(?:\?v=[^"']*)?/g, `assets/data.js?v=${DATA_ASSET_VERSION}`)
