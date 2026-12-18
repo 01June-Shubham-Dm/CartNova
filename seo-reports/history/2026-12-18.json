@@ -1,0 +1,71 @@
+{
+  "dateIst": "2026-12-18",
+  "timestampIst": "2026-12-18 14:06:15 IST",
+  "siteUrl": "https://cartnova-g9ky.onrender.com",
+  "homepage": {
+    "status": 200,
+    "elapsedMs": 195
+  },
+  "notFoundProbe": {
+    "status": 404,
+    "noindex": true
+  },
+  "robots": {
+    "status": 200,
+    "hasSitemapDirective": true,
+    "blocksPrivatePaths": true
+  },
+  "sitemap": {
+    "status": 200,
+    "urlCount": 50,
+    "checkedOk": 50,
+    "lastmods": [
+      "2026-12-17"
+    ]
+  },
+  "utilityPages": [
+    {
+      "path": "/admin",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/cart.html",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/checkout.html",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/product.html",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/blog-post.html",
+      "status": 200,
+      "noindex": true
+    }
+  ],
+  "internalLinks": {
+    "checkedCount": 51,
+    "broken": []
+  },
+  "images": {
+    "checkedCount": 53,
+    "broken": []
+  },
+  "metrics": {
+    "avgResponseMs": 184,
+    "maxResponseMs": 286
+  },
+  "gsc": {
+    "configured": false,
+    "status": "not_configured",
+    "reason": "No GSC_SERVICE_ACCOUNT_JSON or GOOGLE_APPLICATION_CREDENTIALS found in environment."
+  },
+  "issues": []
+}
