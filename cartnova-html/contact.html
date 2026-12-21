@@ -33,7 +33,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261217b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,6 +87,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -108,7 +109,7 @@
               <a href="contact.html" class="nav-link active">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
               <a href="cart.html" rel="nofollow" class="cart-btn">
@@ -118,8 +119,8 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="index.html">Home</a>
             <a href="shop.html">Shop All</a>
@@ -131,7 +132,7 @@
         </header>
 <!-- SSR:HEADER:END --></div>
 
-  <main class="section">
+  <main id="main-content" class="section">
     <div class="container">
       <div style="margin-bottom:28px;">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -174,12 +175,12 @@
 
         <form id="contact-form" class="card" style="display:flex;flex-direction:column;gap:14px;">
           <h2 style="margin:0;font-size:18px;">Send Us a Message</h2>
-          <input type="text" id="c-name" required class="input" placeholder="Full Name *" />
+          <input type="text" id="c-name" required class="input" placeholder="Full Name *" aria-label="Full Name" />
           <div class="grid-2" style="gap:12px;">
-            <input type="email" id="c-email" required class="input" placeholder="Email Address *" />
-            <input type="tel" id="c-phone" class="input" placeholder="Phone Number" />
+            <input type="email" id="c-email" required class="input" placeholder="Email Address *" aria-label="Email Address" />
+            <input type="tel" id="c-phone" class="input" placeholder="Phone Number" aria-label="Phone Number" />
           </div>
-          <textarea id="c-msg" rows="5" required class="textarea" placeholder="How can we help you? *"></textarea>
+          <textarea id="c-msg" rows="5" required class="textarea" placeholder="How can we help you? *" aria-label="Message"></textarea>
           <button type="submit" class="btn btn-primary">Send Message</button>
           <p id="c-status" style="margin:0;font-size:13px;color:#059669;"></p>
         </form>
@@ -265,7 +266,7 @@
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261213f"></script>
+  <script src="assets/app.js?v=20261221a"></script>
   <script>
     CartNova.renderLayout("contact");
     document.getElementById("contact-form").addEventListener("submit", function (e) {

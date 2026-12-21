@@ -34,7 +34,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261217b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +62,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -83,7 +84,7 @@
               <a href="contact.html" class="nav-link ">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
               <a href="cart.html" rel="nofollow" class="cart-btn">
@@ -93,8 +94,8 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="index.html">Home</a>
             <a href="shop.html">Shop All</a>
@@ -106,7 +107,7 @@
         </header>
 <!-- SSR:HEADER:END --></div>
 
-  <main class="section">
+  <main id="main-content" class="section">
     <div class="container">
       <div style="margin-bottom:28px;">
         <p class="eyebrow">Curated Catalog</p>
@@ -123,10 +124,10 @@
       <!-- Filter Bar -->
       <div class="card-muted" style="margin-bottom:32px;display:flex;flex-direction:column;gap:16px;">
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
-          <input type="search" id="filter-search" class="input" placeholder="Search products..." style="max-width:360px;border-radius:999px;" />
+          <input type="search" id="filter-search" class="input" placeholder="Search products..." aria-label="Search catalog products" style="max-width:360px;border-radius:999px;" />
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <button type="button" id="deals-toggle" class="pill">Special Offers Only</button>
-            <select id="filter-sort" class="select" style="width:auto;border-radius:999px;">
+            <select id="filter-sort" class="select" aria-label="Sort products" style="width:auto;border-radius:999px;">
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -138,9 +139,9 @@
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e5e7eb;padding-top:12px;">
           <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
             <span>Price (₹):</span>
-            <input type="number" id="min-price" class="input" placeholder="Min" style="width:90px;padding:6px 10px;" />
+            <input type="number" id="min-price" class="input" placeholder="Min" aria-label="Minimum price in rupees" style="width:90px;padding:6px 10px;" />
             <span>–</span>
-            <input type="number" id="max-price" class="input" placeholder="Max" style="width:90px;padding:6px 10px;" />
+            <input type="number" id="max-price" class="input" placeholder="Max" aria-label="Maximum price in rupees" style="width:90px;padding:6px 10px;" />
           </div>
           <span id="result-count" style="font-size:13px;font-weight:600;color:#4b5563;"></span>
         </div>
@@ -798,7 +799,7 @@
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261213f"></script>
+  <script src="assets/app.js?v=20261221a"></script>
   <script>
     CartNova.renderLayout("shop");
     const params = new URLSearchParams(window.location.search);

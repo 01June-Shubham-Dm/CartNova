@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261217b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -282,6 +282,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -303,7 +304,7 @@
               <a href="contact.html" class="nav-link ">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
               <a href="cart.html" rel="nofollow" class="cart-btn">
@@ -313,8 +314,8 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="index.html">Home</a>
             <a href="shop.html">Shop All</a>
@@ -326,7 +327,7 @@
         </header>
 <!-- SSR:HEADER:END --></div>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
@@ -817,7 +818,7 @@
             <p class="newsletter-sub">Subscribe for early access to seasonal launches, editorial style guides, and subscriber-only promotions.</p>
           </div>
           <form id="newsletter-form" class="newsletter-form">
-            <input type="email" id="newsletter-email" required class="input newsletter-input" placeholder="Enter your email address" />
+            <input type="email" id="newsletter-email" required class="input newsletter-input" placeholder="Enter your email address" aria-label="Email address" />
             <button type="submit" class="btn btn-primary">Subscribe →</button>
           </form>
         </div>
@@ -921,7 +922,7 @@
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261213f"></script>
+  <script src="assets/app.js?v=20261221a"></script>
   <script>
     CartNova.renderLayout("home");
     const { categories, products } = CartNova.DATA;

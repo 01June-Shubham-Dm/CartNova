@@ -453,6 +453,7 @@
         .join("");
 
       headerHost.innerHTML = `
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -484,8 +485,8 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="${BASE}index.html">Home</a>
             <a href="${BASE}shop.html">Shop All</a>

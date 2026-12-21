@@ -56,6 +56,24 @@ button, input, select, textarea {
   padding: 0 20px;
 }
 
+/* Skip to main content (keyboard accessibility) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--text);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 0 0 10px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
 /* Site Header */
 #site-header {
   position: sticky;

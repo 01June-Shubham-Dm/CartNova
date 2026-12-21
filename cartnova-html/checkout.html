@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261217b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -36,6 +36,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -57,7 +58,7 @@
               <a href="contact.html" class="nav-link ">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
               <a href="cart.html" rel="nofollow" class="cart-btn">
@@ -67,8 +68,8 @@
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="index.html">Home</a>
             <a href="shop.html">Shop All</a>
@@ -80,7 +81,7 @@
         </header>
 <!-- SSR:HEADER:END --></div>
 
-  <main class="section">
+  <main id="main-content" class="section">
     <div class="container">
       <p class="eyebrow">Checkout</p>
       <h1 class="section-title" style="margin-bottom:24px;">Order Summary &amp; Shipping</h1>
@@ -145,7 +146,7 @@
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261213f"></script>
+  <script src="assets/app.js?v=20261221a"></script>
   <script>
     CartNova.renderLayout("cart");
     const s = CartNova.getCartSummary();
@@ -158,15 +159,15 @@
         <form id="checkout-form" class="grid-2 split-checkout">
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
             <h2 style="margin:0 0 4px;font-size:18px;">Shipping Information</h2>
-            <input type="text" id="co-name" required class="input" placeholder="Full Name *" />
+            <input type="text" id="co-name" required class="input" placeholder="Full Name *" aria-label="Full Name" />
             <div class="grid-2" style="gap:12px;">
-              <input type="email" id="co-email" required class="input" placeholder="Email Address *" />
-              <input type="tel" id="co-phone" required class="input" placeholder="Phone Number *" />
+              <input type="email" id="co-email" required class="input" placeholder="Email Address *" aria-label="Email Address" />
+              <input type="tel" id="co-phone" required class="input" placeholder="Phone Number *" aria-label="Phone Number" />
             </div>
-            <textarea id="co-address" rows="2" required class="textarea" placeholder="Street Address *"></textarea>
+            <textarea id="co-address" rows="2" required class="textarea" placeholder="Street Address *" aria-label="Street Address"></textarea>
             <div class="grid-2" style="gap:12px;">
-              <input type="text" id="co-city" required class="input" placeholder="City *" />
-              <input type="text" id="co-postal" required class="input" placeholder="Postal / PIN Code *" />
+              <input type="text" id="co-city" required class="input" placeholder="City *" aria-label="City" />
+              <input type="text" id="co-postal" required class="input" placeholder="Postal / PIN Code *" aria-label="Postal or PIN Code" />
             </div>
             <h3 style="margin:8px 0 4px;font-size:16px;">Payment Method</h3>
             <label style="display:flex;gap:10px;align-items:center;font-size:14px;">

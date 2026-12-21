@@ -12,8 +12,8 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
-const STYLES_ASSET_VERSION = "20261217b";
-const ASSET_VERSION = "20261213f";
+const STYLES_ASSET_VERSION = "20261221a";
+const ASSET_VERSION = "20261221a";
 const DATA_ASSET_VERSION = "20261217a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -392,6 +392,7 @@ function renderSsrHeader(base, data, activePage = "") {
     .join("");
 
   return `<!-- SSR:HEADER:START -->
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -413,7 +414,7 @@ function renderSsrHeader(base, data, activePage = "") {
               <a href="${base}contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
             </nav>
             <div class="nav-actions">
-              <form class="search-box" id="nav-search-form">
+              <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
               <a href="${base}cart.html" rel="nofollow" class="cart-btn">
@@ -423,8 +424,8 @@ function renderSsrHeader(base, data, activePage = "") {
             </div>
           </div>
           <div class="mobile-drawer" id="mobile-drawer">
-            <form id="mobile-search-form" class="mobile-search-form">
-              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." />
+            <form id="mobile-search-form" class="mobile-search-form" role="search">
+              <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="${base}index.html">Home</a>
             <a href="${base}shop.html">Shop All</a>
@@ -721,7 +722,7 @@ ${head}
 ${renderGtmNoScript()}
   <div id="site-header">${renderSsrHeader(base, data, "shop")}</div>
 
-  <main>
+  <main id="main-content">
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -991,7 +992,7 @@ ${head}
 ${renderGtmNoScript()}
   <div id="site-header">${renderSsrHeader(base, data, "shop")}</div>
 
-  <main>
+  <main id="main-content">
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -1240,7 +1241,7 @@ ${head}
 ${renderGtmNoScript()}
   <div id="site-header">${renderSsrHeader(base, data, "blog")}</div>
 
-  <main>
+  <main id="main-content">
     <article class="section">
       <div class="container" style="max-width:920px;">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -1370,7 +1371,7 @@ ${head}
 ${renderGtmNoScript()}
   <div id="site-header">${renderSsrHeader(base, data, "")}</div>
 
-  <main>
+  <main id="main-content">
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
