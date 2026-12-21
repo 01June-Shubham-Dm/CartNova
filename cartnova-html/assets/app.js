@@ -458,13 +458,13 @@
           <div class="container nav-row">
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
-              <a href="${BASE}index.html" class="brand">
+              <a href="/" class="brand">
                 <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
             <nav class="nav-links" aria-label="Main navigation">
-              <a href="${BASE}index.html" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
+              <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
               <a href="${BASE}shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
                 <a href="${BASE}shop.html" class="nav-link">Categories ▾</a>
@@ -488,7 +488,7 @@
             <form id="mobile-search-form" class="mobile-search-form" role="search">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
-            <a href="${BASE}index.html">Home</a>
+            <a href="/">Home</a>
             <a href="${BASE}shop.html">Shop All</a>
             <a href="${BASE}blog.html">Blog</a>
             <a href="${BASE}about.html">About Us</a>
@@ -530,7 +530,7 @@
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="${BASE}index.html" class="brand brand-footer">
+                <a href="/" class="brand brand-footer">
                   <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>

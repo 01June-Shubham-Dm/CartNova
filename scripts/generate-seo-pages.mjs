@@ -13,7 +13,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
 const STYLES_ASSET_VERSION = "20261221a";
-const ASSET_VERSION = "20261221a";
+const ASSET_VERSION = "20261221b";
 const DATA_ASSET_VERSION = "20261217a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -397,13 +397,13 @@ function renderSsrHeader(base, data, activePage = "") {
           <div class="container nav-row">
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
-              <a href="${base}index.html" class="brand">
+              <a href="/" class="brand">
                 <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
             <nav class="nav-links" aria-label="Main navigation">
-              <a href="${base}index.html" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
+              <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
               <a href="${base}shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
                 <a href="${base}shop.html" class="nav-link">Categories ▾</a>
@@ -427,7 +427,7 @@ function renderSsrHeader(base, data, activePage = "") {
             <form id="mobile-search-form" class="mobile-search-form" role="search">
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
-            <a href="${base}index.html">Home</a>
+            <a href="/">Home</a>
             <a href="${base}shop.html">Shop All</a>
             <a href="${base}blog.html">Blog</a>
             <a href="${base}about.html">About Us</a>
@@ -452,7 +452,7 @@ function renderSsrFooter(base, data) {
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="${base}index.html" class="brand brand-footer">
+                <a href="/" class="brand brand-footer">
                   <img src="${base}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
@@ -726,7 +726,7 @@ ${renderGtmNoScript()}
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="${base}index.html">Home</a>
+          <a href="/">Home</a>
           <span aria-hidden="true">/</span>
           <a href="${base}shop.html">Shop</a>
           <span aria-hidden="true">/</span>
@@ -996,7 +996,7 @@ ${renderGtmNoScript()}
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="${base}index.html">Home</a>
+          <a href="/">Home</a>
           <span aria-hidden="true">/</span>
           <a href="${base}shop.html">Shop</a>
           <span aria-hidden="true">/</span>
@@ -1245,7 +1245,7 @@ ${renderGtmNoScript()}
     <article class="section">
       <div class="container" style="max-width:920px;">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="${base}index.html">Home</a>
+          <a href="/">Home</a>
           <span aria-hidden="true">/</span>
           <a href="${base}blog.html">Blog</a>
           <span aria-hidden="true">/</span>
@@ -1375,7 +1375,7 @@ ${renderGtmNoScript()}
     <section class="section">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="${base}index.html">Home</a>
+          <a href="/">Home</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Store Policies</span>
         </nav>
