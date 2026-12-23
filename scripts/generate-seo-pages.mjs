@@ -13,7 +13,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
 const STYLES_ASSET_VERSION = "20261221a";
-const ASSET_VERSION = "20261221b";
+const ASSET_VERSION = "20261223a";
 const DATA_ASSET_VERSION = "20261217a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -108,16 +108,16 @@ const BLOG_ENRICHMENT_MAP = {
           <p>A dependable everyday wardrobe in India balances breathable natural weaves with versatile silhouettes you can wear from weekday desk hours to weekend evenings. Start with structured foundations and layer selectively according to season and occasion.</p>
           <h3>Workwear &amp; Smart-Casual Pairings</h3>
           <ul class="guide-list">
-            <li>Pair the <a href="../../products/classic-oxford-shirt/">Classic Oxford Shirt</a> with <a href="../../products/slim-fit-chinos/">Slim Fit Stretch Chinos</a> for breathable weekday tailoring, or layer with our <a href="../../products/formal-blazer-navy/">Tailored Navy Wool Blazer</a> for client meetings.</li>
-            <li>For relaxed women's smart-casual looks, combine the <a href="../../products/high-waist-palazzo-pants/">High-Waist Crepe Palazzo</a> with natural knitwear such as the <a href="../../products/cashmere-cardigan/">Pure Cashmere Crew Cardigan</a>.</li>
-            <li>For ethnic-to-fusion occasions, opt for breathable heritage tailoring like the <a href="../../products/embroidered-kurti-set/">Chikankari Embroidered Kurti Set</a> or flowy <a href="../../products/floral-maxi-dress/">Botanical Floral Maxi Dress</a>.</li>
+            <li>Pair the <a href="/products/classic-oxford-shirt/">Classic Oxford Shirt</a> with <a href="/products/slim-fit-chinos/">Slim Fit Stretch Chinos</a> for breathable weekday tailoring, or layer with our <a href="/products/formal-blazer-navy/">Tailored Navy Wool Blazer</a> for client meetings.</li>
+            <li>For relaxed women's smart-casual looks, combine the <a href="/products/high-waist-palazzo-pants/">High-Waist Crepe Palazzo</a> with natural knitwear such as the <a href="/products/cashmere-cardigan/">Pure Cashmere Crew Cardigan</a>.</li>
+            <li>For ethnic-to-fusion occasions, opt for breathable heritage tailoring like the <a href="/products/embroidered-kurti-set/">Chikankari Embroidered Kurti Set</a> or flowy <a href="/products/floral-maxi-dress/">Botanical Floral Maxi Dress</a>.</li>
           </ul>
           <h3>Footwear &amp; Finishing Accessories</h3>
-          <p>Minimal accessories elevate foundational outfits without adding wardrobe clutter. Ground tailored denim and chinos in <a href="../../products/white-canvas-sneakers/">Court Classic Canvas Sneakers</a> or step up to <a href="../../products/leather-chelsea-boots/">handcrafted leather Chelsea boots</a>, finished with a <a href="../../products/minimalist-watch-silver/">minimalist silver watch</a> and a <a href="../../products/leather-tote-bag/">structured pebble leather tote</a>.</p>
+          <p>Minimal accessories elevate foundational outfits without adding wardrobe clutter. Ground tailored denim and chinos in <a href="/products/white-canvas-sneakers/">Court Classic Canvas Sneakers</a> or step up to <a href="/products/leather-chelsea-boots/">handcrafted leather Chelsea boots</a>, finished with a <a href="/products/minimalist-watch-silver/">minimalist silver watch</a> and a <a href="/products/leather-tote-bag/">structured pebble leather tote</a>.</p>
           <h3>Capsule Wardrobe FAQ</h3>
           <ul class="guide-list">
             <li><strong>Which fabrics work best year-round in India?</strong> Combed cotton, light crepe, and breathable knit blends regulate heat well during warmer months and layer effortlessly indoors or during winter evenings.</li>
-            <li><strong>Where can I browse individual collections?</strong> Explore curated filters across <a href="../../categories/mens-fashion/">Men's Fashion</a>, <a href="../../categories/womens-fashion/">Women's Fashion</a>, <a href="../../categories/shoes-footwear/">Shoes &amp; Footwear</a>, and <a href="../../categories/accessories/">Accessories</a>.</li>
+            <li><strong>Where can I browse individual collections?</strong> Explore curated filters across <a href="/categories/mens-fashion/">Men's Fashion</a>, <a href="/categories/womens-fashion/">Women's Fashion</a>, <a href="/categories/shoes-footwear/">Shoes &amp; Footwear</a>, and <a href="/categories/accessories/">Accessories</a>.</li>
           </ul>
         </section>`,
   "style-home-on-budget": `
@@ -126,14 +126,14 @@ const BLOG_ENRICHMENT_MAP = {
           <p>Refreshing a bedroom, study desk, or living corner does not require replacing heavy furniture. Focusing on warm lighting, layered textiles, and tactile ceramic surfaces transforms both visual warmth and everyday utility at a modest budget.</p>
           <h3>Three High-Impact Living &amp; Workspace Upgrades</h3>
           <ul class="guide-list">
-            <li><strong>Upgrade Desk &amp; Reading Lighting:</strong> Replace harsh overhead glare with focused directional task illumination like the <a href="../../products/ergonomic-desk-lamp/">Architect LED Task Lamp</a> to define an ergonomic study or reading zone.</li>
-            <li><strong>Introduce Tactile Cotton Layers:</strong> Drape a neutral herringbone <a href="../../products/handwoven-cotton-throw/">Handloom Organic Cotton Throw</a> across sofas or footboards to soften crisp edges with breathable unbleached texture.</li>
-            <li><strong>Anchor Shelves with Ceramic &amp; Scent:</strong> Pair matte botanical vessels such as the <a href="../../products/ceramic-planter-set/">Matte Stoneware Planter Trio</a> with subtle natural ambiance from our <a href="../../products/scented-candle-collection/">Botanical Soy Candle Quartet</a>.</li>
+            <li><strong>Upgrade Desk &amp; Reading Lighting:</strong> Replace harsh overhead glare with focused directional task illumination like the <a href="/products/ergonomic-desk-lamp/">Architect LED Task Lamp</a> to define an ergonomic study or reading zone.</li>
+            <li><strong>Introduce Tactile Cotton Layers:</strong> Drape a neutral herringbone <a href="/products/handwoven-cotton-throw/">Handloom Organic Cotton Throw</a> across sofas or footboards to soften crisp edges with breathable unbleached texture.</li>
+            <li><strong>Anchor Shelves with Ceramic &amp; Scent:</strong> Pair matte botanical vessels such as the <a href="/products/ceramic-planter-set/">Matte Stoneware Planter Trio</a> with subtle natural ambiance from our <a href="/products/scented-candle-collection/">Botanical Soy Candle Quartet</a>.</li>
           </ul>
           <h3>Home Decor Care &amp; Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>Do unbleached organic cotton throws suit humid Indian climates?</strong> Yes. Handwoven organic cotton offers breathable warmth for air-conditioned rooms without trapping excess heat.</li>
-            <li><strong>How can I shop the full decor collection?</strong> Visit our curated <a href="../../categories/home-living/">Home &amp; Living category</a>, with free shipping on orders above ₹999.</li>
+            <li><strong>How can I shop the full decor collection?</strong> Visit our curated <a href="/categories/home-living/">Home &amp; Living category</a>, with free shipping on orders above ₹999.</li>
           </ul>
         </section>`,
   "ultimate-guide-choosing-headphones": `
@@ -142,14 +142,14 @@ const BLOG_ENRICHMENT_MAP = {
           <p>When comparing wireless headphones and desktop audio gear in India, prioritize physical breathability, multi-hour clamping comfort, clean call pickup, and fast USB-C charging alongside Active Noise Cancellation (ANC).</p>
           <h3>Key Technical &amp; Comfort Benchmarks</h3>
           <ul class="guide-list">
-            <li><strong>ANC vs. Call Clarity:</strong> Look for hybrid dual-microphone ANC to soften metro, flight, or fan drone, paired with clean vocal pickup for calls—featured in our <a href="../../products/wireless-nc-headphones/">Studio ANC Wireless Headphones</a>.</li>
+            <li><strong>ANC vs. Call Clarity:</strong> Look for hybrid dual-microphone ANC to soften metro, flight, or fan drone, paired with clean vocal pickup for calls—featured in our <a href="/products/wireless-nc-headphones/">Studio ANC Wireless Headphones</a>.</li>
             <li><strong>Long-Session Cushion Breathability:</strong> Lightweight earcups and balanced headband tension reduce heat buildup and ear fatigue during multi-hour workdays.</li>
-            <li><strong>Pairing Desk &amp; Portable Audio:</strong> Complement over-ear headphones with a compact travel speaker like the <a href="../../products/portable-bt-speaker/">Acoustic 360 Bluetooth Speaker</a>, or pair with wrist activity tracking via the <a href="../../products/smart-fitness-watch/">Pulse AMOLED Fitness Watch</a> and responsive typing from the <a href="../../products/mechanical-gaming-keyboard/">Tactile Pro Mechanical Keyboard</a>.</li>
+            <li><strong>Pairing Desk &amp; Portable Audio:</strong> Complement over-ear headphones with a compact travel speaker like the <a href="/products/portable-bt-speaker/">Acoustic 360 Bluetooth Speaker</a>, or pair with wrist activity tracking via the <a href="/products/smart-fitness-watch/">Pulse AMOLED Fitness Watch</a> and responsive typing from the <a href="/products/mechanical-gaming-keyboard/">Tactile Pro Mechanical Keyboard</a>.</li>
           </ul>
           <h3>Audio Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>How long should ANC headphone batteries last?</strong> Targeting 30+ hours of ANC playback with quick USB-C top-ups ensures reliable multi-day commuting without carrying chargers daily.</li>
-            <li><strong>Where can I compare prices across Electronics?</strong> Browse all audio and tech gear in our <a href="../../categories/electronics/">Electronics collection</a> with COD and Razorpay UPI support.</li>
+            <li><strong>Where can I compare prices across Electronics?</strong> Browse all audio and tech gear in our <a href="/categories/electronics/">Electronics collection</a> with COD and Razorpay UPI support.</li>
           </ul>
         </section>`,
   "5-skincare-mistakes": `
@@ -158,14 +158,14 @@ const BLOG_ENRICHMENT_MAP = {
           <p>Effective daily skincare and hair care rely on ingredient stability and consistency rather than overflowing vanity shelves. Focusing on antioxidant daytime protection and gentle nourishment helps avoid barrier sensitivity.</p>
           <h3>Essential Steps &amp; Curated Routine Pairings</h3>
           <ul class="guide-list">
-            <li><strong>Morning Antioxidant Step:</strong> Apply a stabilized formula like the <a href="../../products/vitamin-c-serum/">Radiance 15% Vitamin C Serum</a> onto clean skin before moisturizer and daily broad-spectrum sunscreen to brighten tone.</li>
-            <li><strong>Non-Drying Color &amp; Fragrance:</strong> Choose hydrating everyday pigments such as the <a href="../../products/matte-lipstick-collection/">Velvet Matte Lip Quartet</a> and clean signature notes like <a href="../../products/luxury-perfume-noir/">Obsidian Noir Eau de Parfum</a>.</li>
-            <li><strong>Gentle Scalp &amp; Strand Care:</strong> Pair skin routines with cold-pressed hair conditioning using the <a href="../../products/premium-hair-care-kit/">Botanical Argan Hair Ritual</a> for smooth, manageable strands.</li>
+            <li><strong>Morning Antioxidant Step:</strong> Apply a stabilized formula like the <a href="/products/vitamin-c-serum/">Radiance 15% Vitamin C Serum</a> onto clean skin before moisturizer and daily broad-spectrum sunscreen to brighten tone.</li>
+            <li><strong>Non-Drying Color &amp; Fragrance:</strong> Choose hydrating everyday pigments such as the <a href="/products/matte-lipstick-collection/">Velvet Matte Lip Quartet</a> and clean signature notes like <a href="/products/luxury-perfume-noir/">Obsidian Noir Eau de Parfum</a>.</li>
+            <li><strong>Gentle Scalp &amp; Strand Care:</strong> Pair skin routines with cold-pressed hair conditioning using the <a href="/products/premium-hair-care-kit/">Botanical Argan Hair Ritual</a> for smooth, manageable strands.</li>
           </ul>
           <h3>Skincare &amp; Personal Care FAQ</h3>
           <ul class="guide-list">
             <li><strong>In what order should Vitamin C serum and SPF be applied?</strong> Apply Vitamin C serum right after cleansing onto dry or slightly damp skin, follow with moisturizer if needed, and finish with broad-spectrum SPF 30+ every morning.</li>
-            <li><strong>Where can I explore all beauty essentials?</strong> Shop tested favorites in our <a href="../../categories/beauty-personal-care/">Beauty &amp; Personal Care collection</a>.</li>
+            <li><strong>Where can I explore all beauty essentials?</strong> Shop tested favorites in our <a href="/categories/beauty-personal-care/">Beauty &amp; Personal Care collection</a>.</li>
           </ul>
         </section>`,
 };
@@ -387,7 +387,7 @@ function renderSsrHeader(base, data, activePage = "") {
   const catMenu = data.categories
     .map(
       (c) =>
-        `<a href="${base}categories/${encodeURIComponent(c.slug)}/"><span>${escapeHtml(c.name)}</span><span>→</span></a>`
+        `<a href="/categories/${encodeURIComponent(c.slug)}/"><span>${escapeHtml(c.name)}</span><span>→</span></a>`
     )
     .join("");
 
@@ -404,20 +404,20 @@ function renderSsrHeader(base, data, activePage = "") {
             </div>
             <nav class="nav-links" aria-label="Main navigation">
               <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
-              <a href="${base}shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
+              <a href="/shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
-                <a href="${base}shop.html" class="nav-link">Categories ▾</a>
+                <a href="/shop.html" class="nav-link">Categories ▾</a>
                 <div class="nav-dropdown-menu">${catMenu}</div>
               </div>
-              <a href="${base}blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
-              <a href="${base}about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
-              <a href="${base}contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
+              <a href="/blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
+              <a href="/about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
+              <a href="/contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
             </nav>
             <div class="nav-actions">
               <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
-              <a href="${base}cart.html" rel="nofollow" class="cart-btn">
+              <a href="/cart.html" rel="nofollow" class="cart-btn">
                 <span>Cart</span>
                 <span class="cart-count" data-cart-count>0</span>
               </a>
@@ -428,11 +428,11 @@ function renderSsrHeader(base, data, activePage = "") {
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="/">Home</a>
-            <a href="${base}shop.html">Shop All</a>
-            <a href="${base}blog.html">Blog</a>
-            <a href="${base}about.html">About Us</a>
-            <a href="${base}contact.html">Contact Us</a>
-            <a href="${base}cart.html" rel="nofollow">Shopping Cart</a>
+            <a href="/shop.html">Shop All</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About Us</a>
+            <a href="/contact.html">Contact Us</a>
+            <a href="/cart.html" rel="nofollow">Shopping Cart</a>
           </div>
         </header>
   <!-- SSR:HEADER:END -->`;
@@ -442,7 +442,7 @@ function renderSsrFooter(base, data) {
   const catLinks = data.categories
     .map(
       (c) =>
-        `<li><a href="${base}categories/${encodeURIComponent(c.slug)}/">${escapeHtml(c.name)}</a></li>`
+        `<li><a href="/categories/${encodeURIComponent(c.slug)}/">${escapeHtml(c.name)}</a></li>`
     )
     .join("");
   const telHref = `tel:${data.brand.phone.replace(/\s+/g, "")}`;
@@ -472,16 +472,16 @@ function renderSsrFooter(base, data) {
               <div>
                 <h2 class="footer-title">Useful Links</h2>
                 <ul class="footer-list">
-                  <li><a href="${base}shop.html">All Products</a></li>
-                  <li><a href="${base}shop.html?deals=true">Special Offers</a></li>
-                  <li><a href="${base}blog.html">Editorial Blog</a></li>
-                  <li><a href="${base}about.html">About CartNova</a></li>
-                  <li><a href="${base}contact.html">Contact Us</a></li>
-                  <li><a href="${base}policies#privacy">Privacy Policy</a></li>
-                  <li><a href="${base}policies#terms">Terms of Service</a></li>
-                  <li><a href="${base}policies#shipping">Shipping Policy</a></li>
-                  <li><a href="${base}policies#returns">Returns &amp; Refund Policy</a></li>
-                  <li><a href="${base}cart.html" rel="nofollow">Shopping Cart</a></li>
+                  <li><a href="/shop.html">All Products</a></li>
+                  <li><a href="/shop.html?deals=true">Special Offers</a></li>
+                  <li><a href="/blog.html">Editorial Blog</a></li>
+                  <li><a href="/about.html">About CartNova</a></li>
+                  <li><a href="/contact.html">Contact Us</a></li>
+                  <li><a href="/policies#privacy">Privacy Policy</a></li>
+                  <li><a href="/policies#terms">Terms of Service</a></li>
+                  <li><a href="/policies#shipping">Shipping Policy</a></li>
+                  <li><a href="/policies#returns">Returns &amp; Refund Policy</a></li>
+                  <li><a href="/cart.html" rel="nofollow">Shopping Cart</a></li>
                 </ul>
               </div>
               <div>
@@ -561,8 +561,8 @@ function renderStaticProductCard(product, categoryMap, base) {
   const catName = categoryMap.get(product.category)?.name || product.category;
   const safeName = escapeHtml(product.name);
   const safeCat = escapeHtml(catName);
-  const pHref = `${base}products/${encodeURIComponent(product.slug)}/`;
-  const cHref = `${base}categories/${encodeURIComponent(product.category)}/`;
+  const pHref = `/products/${encodeURIComponent(product.slug)}/`;
+  const cHref = `/categories/${encodeURIComponent(product.category)}/`;
   const altText = `${safeName} — ${safeCat} at CartNova Store`;
 
   return `          <article class="product-card">
@@ -683,7 +683,7 @@ function buildCategoryPage(cat, data, categoryMap) {
   const otherCatLinks = otherCategories
     .map(
       (c) =>
-        `<li><a href="${base}categories/${encodeURIComponent(c.slug)}/">${escapeHtml(c.name)}</a></li>`
+        `<li><a href="/categories/${encodeURIComponent(c.slug)}/">${escapeHtml(c.name)}</a></li>`
     )
     .join("\n              ");
 
@@ -704,14 +704,14 @@ function buildCategoryPage(cat, data, categoryMap) {
           <ul class="guide-list">
             ${faqEntries.map((item) => `<li><strong>${escapeHtml(item.q)}</strong> ${escapeHtml(item.a)}</li>`).join("\n            ")}
           </ul>
-          <p style="margin:12px 0 0;font-size:14px;">Review full delivery and exchange guidelines on our <a href="${base}policies#shipping" style="text-decoration:underline;font-weight:600;">Shipping</a> and <a href="${base}policies#returns" style="text-decoration:underline;font-weight:600;">Returns Policies</a>, or reach our team on <a href="${base}contact.html" style="text-decoration:underline;font-weight:600;">Customer Support</a>.</p>
+          <p style="margin:12px 0 0;font-size:14px;">Review full delivery and exchange guidelines on our <a href="/policies#shipping" style="text-decoration:underline;font-weight:600;">Shipping</a> and <a href="/policies#returns" style="text-decoration:underline;font-weight:600;">Returns Policies</a>, or reach our team on <a href="/contact.html" style="text-decoration:underline;font-weight:600;">Customer Support</a>.</p>
         </section>`;
 
   const relatedBlogBlock = relatedBlog
     ? `<div class="seo-crosslinks" style="margin-top:20px;">
         <h2 class="seo-crosslinks-title">Editorial Guide</h2>
         <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">${escapeHtml(relatedBlog.excerpt)}</p>
-        <a href="${base}blog/${encodeURIComponent(relatedBlog.slug)}/" class="btn btn-outline btn-sm">Read: ${escapeHtml(relatedBlog.title)} →</a>
+        <a href="/blog/${encodeURIComponent(relatedBlog.slug)}/" class="btn btn-outline btn-sm">Read: ${escapeHtml(relatedBlog.title)} →</a>
       </div>`
     : "";
 
@@ -728,7 +728,7 @@ ${renderGtmNoScript()}
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="${base}shop.html">Shop</a>
+          <a href="/shop.html">Shop</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${escapeHtml(cat.name)}</span>
         </nav>
@@ -761,7 +761,7 @@ ${cardsHtml}
         <div class="seo-crosslinks">
           <h2 class="seo-crosslinks-title">Explore Other Categories</h2>
           <ul class="seo-crosslinks-list">
-              <li><a href="${base}shop.html">All Products</a></li>
+              <li><a href="/shop.html">All Products</a></li>
               ${otherCatLinks}
           </ul>
         </div>
@@ -998,9 +998,9 @@ ${renderGtmNoScript()}
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="${base}shop.html">Shop</a>
+          <a href="/shop.html">Shop</a>
           <span aria-hidden="true">/</span>
-          <a href="${base}categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a>
+          <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${escapeHtml(product.name)}</span>
         </nav>
@@ -1016,7 +1016,7 @@ ${renderGtmNoScript()}
           </div>
 
           <div>
-            <a href="${base}categories/${encodeURIComponent(product.category)}/" class="eyebrow" style="display:inline-block;margin-bottom:8px;">${escapeHtml(catName)}</a>
+            <a href="/categories/${encodeURIComponent(product.category)}/" class="eyebrow" style="display:inline-block;margin-bottom:8px;">${escapeHtml(catName)}</a>
             <h1 style="margin:0 0 12px;font-size:clamp(26px,3.2vw,36px);line-height:1.2;">${escapeHtml(product.name)}</h1>
 
             <div class="price-row" style="margin-bottom:14px;gap:12px;">
@@ -1045,7 +1045,7 @@ ${renderGtmNoScript()}
             <div class="card card-muted" style="padding:16px;font-size:13px;color:#4b5563;display:grid;gap:8px;">
               <div><strong>Free Express Shipping:</strong> Complimentary delivery on orders above ₹999 (₹99 standard below ₹999).</div>
               <div><strong>Flexible Payment:</strong> Pay securely via Razorpay UPI / Cards or Cash on Delivery (COD).</div>
-              <div><strong>Easy Returns:</strong> 7-day return support from Rajkot, Gujarat. <a href="${base}contact.html" style="text-decoration:underline;">Contact Support</a>.</div>
+              <div><strong>Easy Returns:</strong> 7-day return support from Rajkot, Gujarat. <a href="/contact.html" style="text-decoration:underline;">Contact Support</a>.</div>
             </div>
           </div>
         </div>
@@ -1054,11 +1054,11 @@ ${renderGtmNoScript()}
 
         <section class="guide-section">
           <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
-          <p>${escapeHtml(product.name)} belongs to our curated <a href="${base}categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
+          <p>${escapeHtml(product.name)} belongs to our curated <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
           <ul class="guide-list">
             <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} units ready for dispatch`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
-            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="${base}policies#returns">Returns Policy</a> • <a href="${base}policies#shipping">Shipping Policy</a> • <a href="${base}contact.html">Contact Support</a>).</li>
+            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact Support</a>).</li>
           </ul>
         </section>
 
@@ -1068,7 +1068,7 @@ ${renderGtmNoScript()}
               <div class="eyebrow">You May Also Like</div>
               <h2 class="section-title">More in ${escapeHtml(catName)}</h2>
             </div>
-            <a href="${base}categories/${encodeURIComponent(product.category)}/" class="btn btn-outline btn-sm">View Full Collection →</a>
+            <a href="/categories/${encodeURIComponent(product.category)}/" class="btn btn-outline btn-sm">View Full Collection →</a>
           </div>
           <div class="grid-4">
 ${relatedCards}
@@ -1080,9 +1080,9 @@ ${relatedCards}
             ? `<div class="seo-crosslinks">
           <h2 class="seo-crosslinks-title">Related Reading & Shopping Links</h2>
           <ul class="seo-crosslinks-list">
-            <li><a href="${base}categories/${encodeURIComponent(product.category)}/">All ${escapeHtml(catName)}</a></li>
-            <li><a href="${base}blog/${encodeURIComponent(relatedBlog.slug)}/">Guide: ${escapeHtml(relatedBlog.title)}</a></li>
-            <li><a href="${base}shop.html">Browse Full Catalog</a></li>
+            <li><a href="/categories/${encodeURIComponent(product.category)}/">All ${escapeHtml(catName)}</a></li>
+            <li><a href="/blog/${encodeURIComponent(relatedBlog.slug)}/">Guide: ${escapeHtml(relatedBlog.title)}</a></li>
+            <li><a href="/shop.html">Browse Full Catalog</a></li>
           </ul>
         </div>`
             : ""
@@ -1130,7 +1130,7 @@ ${relatedCards}
       });
       document.getElementById("buy-btn")?.addEventListener("click", () => {
         CartNova.addToCart(productId, qty);
-        window.location.href = "${base}checkout.html";
+        window.location.href = "/checkout.html";
       });
     })();
   </script>
@@ -1219,7 +1219,7 @@ function buildBlogPage(post, data, categoryMap) {
   const catLinksHtml = relatedCategories
     .map(
       (c) =>
-        `<li><a href="${base}categories/${encodeURIComponent(c.slug)}/">Shop ${escapeHtml(c.name)}</a></li>`
+        `<li><a href="/categories/${encodeURIComponent(c.slug)}/">Shop ${escapeHtml(c.name)}</a></li>`
     )
     .join("\n              ");
 
@@ -1230,7 +1230,7 @@ function buildBlogPage(post, data, categoryMap) {
   const otherPostsHtml = otherPosts
     .map(
       (b) =>
-        `<li><a href="${base}blog/${encodeURIComponent(b.slug)}/">${escapeHtml(b.title)}</a></li>`
+        `<li><a href="/blog/${encodeURIComponent(b.slug)}/">${escapeHtml(b.title)}</a></li>`
     )
     .join("\n              ");
 
@@ -1247,7 +1247,7 @@ ${renderGtmNoScript()}
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="${base}blog.html">Blog</a>
+          <a href="/blog.html">Blog</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${escapeHtml(post.title)}</span>
         </nav>
@@ -1275,7 +1275,7 @@ ${renderGtmNoScript()}
           <h2 class="seo-crosslinks-title">Shop Categories Featured in This Guide</h2>
           <ul class="seo-crosslinks-list">
               ${catLinksHtml}
-              <li><a href="${base}shop.html">View Full Store</a></li>
+              <li><a href="/shop.html">View Full Store</a></li>
           </ul>
         </div>
       </div>
@@ -1288,7 +1288,7 @@ ${renderGtmNoScript()}
             <div class="eyebrow">Featured Products</div>
             <h2 class="section-title">Shop Recommended Picks</h2>
           </div>
-          <a href="${base}shop.html" class="btn btn-outline btn-sm">Browse All →</a>
+          <a href="/shop.html" class="btn btn-outline btn-sm">Browse All →</a>
         </div>
         <div class="grid-4">
 ${productCardsHtml}
@@ -1301,7 +1301,7 @@ ${productCardsHtml}
         <div class="seo-crosslinks">
           <h2 class="seo-crosslinks-title">More Stories from CartNova Journal</h2>
           <ul class="seo-crosslinks-list">
-              <li><a href="${base}blog.html">All Editorial Guides</a></li>
+              <li><a href="/blog.html">All Editorial Guides</a></li>
               ${otherPostsHtml}
           </ul>
         </div>
@@ -1405,7 +1405,7 @@ ${renderGtmNoScript()}
 
             <h3>1. Personal Information We Collect</h3>
             <ul class="policy-list">
-              <li><strong>Order &amp; Contact Information:</strong> Full name, email address, phone number, street address, city, and PIN code submitted during checkout or via our <a href="${base}contact.html">Contact Us</a> form.</li>
+              <li><strong>Order &amp; Contact Information:</strong> Full name, email address, phone number, street address, city, and PIN code submitted during checkout or via our <a href="/contact.html">Contact Us</a> form.</li>
               <li><strong>Transaction Details:</strong> Ordered apparel or lifestyle items, order reference code, and payment mode selected (Cash on Delivery or Razorpay). Card numbers, UPI PINs, and bank passwords are processed directly by Razorpay and are not stored in plaintext on CartNova.</li>
               <li><strong>Technical &amp; Usage Information:</strong> Browser storage used locally for your shopping cart and session state, along with site analytics and ad measurement signals from Google Tag Manager and Google AdSense.</li>
             </ul>
@@ -1493,11 +1493,11 @@ ${renderGtmNoScript()}
         <div class="seo-crosslinks">
           <h2 class="seo-crosslinks-title">Continue Shopping &amp; Support</h2>
           <ul class="seo-crosslinks-list">
-            <li><a href="${base}shop.html">Shop All Products</a></li>
-            <li><a href="${base}categories/womens-fashion/">Women's Fashion</a></li>
-            <li><a href="${base}categories/mens-fashion/">Men's Fashion</a></li>
-            <li><a href="${base}contact.html">Contact Support</a></li>
-            <li><a href="${base}about.html">About CartNova</a></li>
+            <li><a href="/shop.html">Shop All Products</a></li>
+            <li><a href="/categories/womens-fashion/">Women's Fashion</a></li>
+            <li><a href="/categories/mens-fashion/">Men's Fashion</a></li>
+            <li><a href="/contact.html">Contact Support</a></li>
+            <li><a href="/about.html">About CartNova</a></li>
           </ul>
         </div>
       </div>
@@ -1610,7 +1610,7 @@ function updateRootSsrContent(data, categoryMap) {
     if (fileName === "index.html") {
       const catsHtml = data.categories
         .map(
-          (c) => `        <a href="categories/${encodeURIComponent(c.slug)}/" class="cat-card">
+          (c) => `        <a href="/categories/${encodeURIComponent(c.slug)}/" class="cat-card">
           <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)} collection at CartNova Store" width="600" height="600" loading="lazy" decoding="async" />
           <div class="cat-card-body">
             <h3>${escapeHtml(c.name)}</h3>
@@ -1711,14 +1711,14 @@ function updateRootSsrContent(data, categoryMap) {
       const blogCards = data.blogPosts
         .map(
           (p) => `          <article class="product-card">
-            <a href="blog/${encodeURIComponent(p.slug)}/" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
+            <a href="/blog/${encodeURIComponent(p.slug)}/" style="aspect-ratio:16/9;overflow:hidden;background:#f3f4f6;">
               <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} — CartNova ${escapeHtml(p.category)} guide" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
             </a>
             <div class="product-body">
               <span class="product-cat" style="color:#0284c7;">${escapeHtml(p.category)} • ${escapeHtml(p.date)}</span>
-              <a href="blog/${encodeURIComponent(p.slug)}/" class="product-title" style="font-size:18px;margin:8px 0;">${escapeHtml(p.title)}</a>
+              <a href="/blog/${encodeURIComponent(p.slug)}/" class="product-title" style="font-size:18px;margin:8px 0;">${escapeHtml(p.title)}</a>
               <p style="font-size:13px;color:#4b5563;margin:0 0 14px;flex:1;">${escapeHtml(p.excerpt)}</p>
-              <a href="blog/${encodeURIComponent(p.slug)}/" style="font-size:13px;font-weight:700;">Read More →</a>
+              <a href="/blog/${encodeURIComponent(p.slug)}/" style="font-size:13px;font-weight:700;">Read More →</a>
             </div>
           </article>`
         )

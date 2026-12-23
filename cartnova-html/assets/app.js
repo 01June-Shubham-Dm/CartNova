@@ -387,23 +387,23 @@
 
   function categoryHref(slug) {
     if (SEEDED_CATEGORY_SLUGS.has(slug)) {
-      return `${BASE}categories/${encodeURIComponent(slug)}/`;
+      return `/categories/${encodeURIComponent(slug)}/`;
     }
-    return `${BASE}shop.html?category=${encodeURIComponent(slug)}`;
+    return `/shop.html?category=${encodeURIComponent(slug)}`;
   }
 
   function productHref(slug) {
     if (SEEDED_PRODUCT_SLUGS.has(slug)) {
-      return `${BASE}products/${encodeURIComponent(slug)}/`;
+      return `/products/${encodeURIComponent(slug)}/`;
     }
-    return `${BASE}product.html?slug=${encodeURIComponent(slug)}`;
+    return `/product.html?slug=${encodeURIComponent(slug)}`;
   }
 
   function blogHref(slug) {
     if (SEEDED_BLOG_SLUGS.has(slug)) {
-      return `${BASE}blog/${encodeURIComponent(slug)}/`;
+      return `/blog/${encodeURIComponent(slug)}/`;
     }
-    return `${BASE}blog-post.html?slug=${encodeURIComponent(slug)}`;
+    return `/blog-post.html?slug=${encodeURIComponent(slug)}`;
   }
 
   function categoryName(slug) {
@@ -465,20 +465,20 @@
             </div>
             <nav class="nav-links" aria-label="Main navigation">
               <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
-              <a href="${BASE}shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
+              <a href="/shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
-                <a href="${BASE}shop.html" class="nav-link">Categories ▾</a>
+                <a href="/shop.html" class="nav-link">Categories ▾</a>
                 <div class="nav-dropdown-menu">${catMenu}</div>
               </div>
-              <a href="${BASE}blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
-              <a href="${BASE}about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
-              <a href="${BASE}contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
+              <a href="/blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
+              <a href="/about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
+              <a href="/contact.html" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a>
             </nav>
             <div class="nav-actions">
               <form class="search-box" id="nav-search-form" role="search">
                 <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products" />
               </form>
-              <a href="${BASE}cart.html" rel="nofollow" class="cart-btn">
+              <a href="/cart.html" rel="nofollow" class="cart-btn">
                 <span>Cart</span>
                 <span class="cart-count" data-cart-count>0</span>
               </a>
@@ -489,11 +489,11 @@
               <input type="search" id="mobile-search-input" class="input" placeholder="Search CartNova..." aria-label="Search CartNova" />
             </form>
             <a href="/">Home</a>
-            <a href="${BASE}shop.html">Shop All</a>
-            <a href="${BASE}blog.html">Blog</a>
-            <a href="${BASE}about.html">About Us</a>
-            <a href="${BASE}contact.html">Contact Us</a>
-            <a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a>
+            <a href="/shop.html">Shop All</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About Us</a>
+            <a href="/contact.html">Contact Us</a>
+            <a href="/cart.html" rel="nofollow">Shopping Cart</a>
           </div>
         </header>
       `;
@@ -511,7 +511,7 @@
           f.addEventListener("submit", (e) => {
             e.preventDefault();
             const q = inp.value.trim();
-            window.location.href = q ? `${BASE}shop.html?search=${encodeURIComponent(q)}` : `${BASE}shop.html`;
+            window.location.href = q ? `/shop.html?search=${encodeURIComponent(q)}` : "/shop.html";
           });
         }
       };
@@ -550,16 +550,16 @@
               <div>
                 <h2 class="footer-title">Useful Links</h2>
                 <ul class="footer-list">
-                  <li><a href="${BASE}shop.html">All Products</a></li>
-                  <li><a href="${BASE}shop.html?deals=true">Special Offers</a></li>
-                  <li><a href="${BASE}blog.html">Editorial Blog</a></li>
-                  <li><a href="${BASE}about.html">About CartNova</a></li>
-                  <li><a href="${BASE}contact.html">Contact Us</a></li>
-                  <li><a href="${BASE}policies#privacy">Privacy Policy</a></li>
-                  <li><a href="${BASE}policies#terms">Terms of Service</a></li>
-                  <li><a href="${BASE}policies#shipping">Shipping Policy</a></li>
-                  <li><a href="${BASE}policies#returns">Returns &amp; Refund Policy</a></li>
-                  <li><a href="${BASE}cart.html" rel="nofollow">Shopping Cart</a></li>
+                  <li><a href="/shop.html">All Products</a></li>
+                  <li><a href="/shop.html?deals=true">Special Offers</a></li>
+                  <li><a href="/blog.html">Editorial Blog</a></li>
+                  <li><a href="/about.html">About CartNova</a></li>
+                  <li><a href="/contact.html">Contact Us</a></li>
+                  <li><a href="/policies#privacy">Privacy Policy</a></li>
+                  <li><a href="/policies#terms">Terms of Service</a></li>
+                  <li><a href="/policies#shipping">Shipping Policy</a></li>
+                  <li><a href="/policies#returns">Returns &amp; Refund Policy</a></li>
+                  <li><a href="/cart.html" rel="nofollow">Shopping Cart</a></li>
                 </ul>
               </div>
               <div>
