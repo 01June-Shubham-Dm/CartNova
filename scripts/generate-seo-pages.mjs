@@ -12,9 +12,9 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
-const STYLES_ASSET_VERSION = "20261221a";
-const ASSET_VERSION = "20261223a";
-const DATA_ASSET_VERSION = "20261217a";
+const STYLES_ASSET_VERSION = "20261228a";
+const ASSET_VERSION = "20261228a";
+const DATA_ASSET_VERSION = "20261228a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
 
@@ -529,10 +529,13 @@ function renderSsrFooter(base, data) {
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
   <!-- SSR:FOOTER:END -->`;
 }
 
@@ -1089,7 +1092,7 @@ ${renderGtmNoScript()}
           <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
           ${PRODUCT_SEO_NOTES[product.slug] ? `<p>${escapeHtml(PRODUCT_SEO_NOTES[product.slug])}</p>\n          ` : ""}<p>${escapeHtml(product.name)} belongs to our curated <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
           <ul class="guide-list">
-            <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} units ready for dispatch`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
+            <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} demo stock units (educational catalog)`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
             <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact Support</a>).</li>
           </ul>
@@ -1143,6 +1146,13 @@ ${relatedCards}
 
     (function () {
       const productId = ${JSON.stringify(product.id)};
+      if (!window.__cnViewItemSent) {
+        window.__cnViewItemSent = true;
+        const p = CartNova.DATA.products.find((x) => x.id === productId);
+        if (p) {
+          CartNova.pushEcommerceEvent("view_item", [CartNova.toGa4Item(p, 1)], CartNova.effectivePrice(p));
+        }
+      }
       const maxStock = ${Math.max(1, Number(product.stock || 1))};
       let qty = 1;
       const qtyEl = document.getElementById("qty-value");

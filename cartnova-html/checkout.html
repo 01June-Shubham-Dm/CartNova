@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261228a" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -83,8 +83,11 @@
 
   <main id="main-content" class="section">
     <div class="container">
-      <p class="eyebrow">Checkout</p>
-      <h1 class="section-title" style="margin-bottom:24px;">Order Summary &amp; Shipping</h1>
+      <p class="eyebrow">Demo Checkout</p>
+      <h1 class="section-title" style="margin-bottom:16px;">Order Summary &amp; Shipping</h1>
+      <div class="demo-notice-box" role="note">
+        <strong>Demo Store — No Real Orders or Payments:</strong> This is an educational project with no payment gateway or backend database. Submitting this form only saves a sample order in your browser and <strong>will not charge you or ship anything</strong>.
+      </div>
 
       <div id="checkout-root"></div>
     </div>
@@ -139,14 +142,17 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
 <!-- SSR:FOOTER:END --></div>
 
-  <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261223a"></script>
+  <script src="assets/data.js?v=20261228a"></script>
+  <script src="assets/app.js?v=20261228a"></script>
   <script>
     CartNova.renderLayout("cart");
     const s = CartNova.getCartSummary();
@@ -155,6 +161,14 @@
     if (!s.detailed.length) {
       root.innerHTML = `<div class="card-muted" style="text-align:center;padding:48px;"><h2>Your cart is empty</h2><a href="/shop.html" class="btn btn-primary" style="margin-top:12px;">Browse Products</a></div>`;
     } else {
+      if (!window.__cnBeginCheckoutSent) {
+        window.__cnBeginCheckoutSent = true;
+        CartNova.pushEcommerceEvent(
+          "begin_checkout",
+          s.detailed.map(({ product, qty }) => CartNova.toGa4Item(product, qty)),
+          s.subtotal
+        );
+      }
       root.innerHTML = `
         <form id="checkout-form" class="grid-2 split-checkout">
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
@@ -169,12 +183,12 @@
               <input type="text" id="co-city" required class="input" placeholder="City *" aria-label="City" />
               <input type="text" id="co-postal" required class="input" placeholder="Postal / PIN Code *" aria-label="Postal or PIN Code" />
             </div>
-            <h3 style="margin:8px 0 4px;font-size:16px;">Payment Method</h3>
+            <h3 style="margin:8px 0 4px;font-size:16px;">Simulated Payment Method (Demo Only)</h3>
             <label style="display:flex;gap:10px;align-items:center;font-size:14px;">
-              <input type="radio" name="pm" value="cod" checked /> Cash on Delivery (COD)
+              <input type="radio" name="pm" value="cod" checked /> Cash on Delivery (Simulated — No Real Order)
             </label>
             <label style="display:flex;gap:10px;align-items:center;font-size:14px;">
-              <input type="radio" name="pm" value="razorpay" /> Online Payment (Razorpay)
+              <input type="radio" name="pm" value="razorpay" /> Online Payment (Simulated — No Real Charge)
             </label>
             <div id="checkout-feedback" style="font-size:13px;color:#dc2626;"></div>
           </div>
@@ -187,7 +201,7 @@
               <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span>${s.shipping === 0 ? "FREE" : CartNova.formatINR(s.shipping)}</span></div>
               <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;"><span>Total</span><span>${CartNova.formatINR(s.total)}</span></div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Place Order (${CartNova.formatINR(s.total)})</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Place Demo Order (${CartNova.formatINR(s.total)} — No Charge)</button>
           </aside>
         </form>
       `;
@@ -237,16 +251,19 @@
         }
 
         const ord = result.order;
-        CartNova.showToast("Order " + ord.order_number + " confirmed!");
+        CartNova.showToast("Demo order " + ord.order_number + " saved locally (no charge).");
         root.innerHTML = `
           <div class="card" style="max-width:680px;margin:0 auto;padding:36px;">
-            <span class="pill active" style="background:#059669;border-color:#059669;">Order Confirmed</span>
+            <span class="pill active" style="background:#b45309;border-color:#b45309;">Demo Order Recorded (Not Real)</span>
             <h2 style="margin:14px 0 6px;font-size:26px;">Thank you, ${CartNova.escapeHtml(ord.customer_name)}!</h2>
-            <p style="margin:0 0 20px;color:#4b5563;font-size:14px;">Order reference: <strong style="font-family:monospace;color:#021331;">${CartNova.escapeHtml(ord.order_number)}</strong></p>
+            <p style="margin:0 0 12px;color:#4b5563;font-size:14px;">Sample reference: <strong style="font-family:monospace;color:#021331;">${CartNova.escapeHtml(ord.order_number)}</strong></p>
+            <div class="demo-notice-box" role="note" style="margin-bottom:16px;">
+              <strong>Reminder:</strong> This is a demo simulation saved only in your browser. No payment was processed and no physical items will be shipped.
+            </div>
             <div class="card-muted" style="margin-bottom:20px;font-size:14px;">
-              <p style="margin:0 0 6px;"><strong>Shipping To:</strong> ${CartNova.escapeHtml(ord.address)}, ${CartNova.escapeHtml(ord.city)} — ${CartNova.escapeHtml(ord.postal_code)}</p>
-              <p style="margin:0 0 6px;"><strong>Payment:</strong> ${ord.payment_method === "cod" ? "Cash on Delivery (COD)" : "Razorpay"} • <span style="text-transform:capitalize;">${CartNova.escapeHtml(ord.status)}</span></p>
-              <p style="margin:0;"><strong>Total:</strong> ${CartNova.formatINR(ord.total)}</p>
+              <p style="margin:0 0 6px;"><strong>Sample Address:</strong> ${CartNova.escapeHtml(ord.address)}, ${CartNova.escapeHtml(ord.city)} — ${CartNova.escapeHtml(ord.postal_code)}</p>
+              <p style="margin:0 0 6px;"><strong>Simulated Payment:</strong> ${ord.payment_method === "cod" ? "Cash on Delivery (Demo)" : "Online Payment (Demo — No Charge)"}</p>
+              <p style="margin:0;"><strong>Sample Total:</strong> ${CartNova.formatINR(ord.total)}</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <a href="/shop.html" class="btn btn-primary">Continue Shopping →</a>

@@ -37,7 +37,7 @@
   <meta name="twitter:title" content="Buy Pulse AMOLED Fitness Watch Online | CartNova" />
   <meta name="twitter:description" content="Buy Pulse AMOLED Fitness Watch (Electronics) for ₹5,999 at CartNova India. Ultra-bright 1.43&quot; AMOLED smartwatch featuring dual-band GPS, 24/7 heart rate." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&amp;h=800&amp;fit=crop&amp;auto=format&amp;q=80" />
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261228a" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,8 +47,7 @@
   "description": "Ultra-bright 1.43\" AMOLED smartwatch featuring dual-band GPS, 24/7 heart rate & SpO2 tracking, and 10-day battery.",
   "sku": "P10",
   "image": [
-    "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=800&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop&auto=format&q=80"
+    "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=800&fit=crop&auto=format&q=80"
   ],
   "category": "Electronics",
   "url": "https://cartnova-g9ky.onrender.com/products/smart-fitness-watch/",
@@ -192,14 +191,7 @@
               <span class="badge-discount">-25%</span>
               
             </div>
-            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
-            <button type="button" class="pill active" data-thumb-idx="0" onclick="selectProductImage(0)" style="padding:4px;border-radius:10px;overflow:hidden;width:68px;height:68px;">
-                <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&amp;h=800&amp;fit=crop&amp;auto=format&amp;q=80" alt="Pulse AMOLED Fitness Watch angle 1 — Electronics" width="68" height="68" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" />
-              </button>
-            <button type="button" class="pill " data-thumb-idx="1" onclick="selectProductImage(1)" style="padding:4px;border-radius:10px;overflow:hidden;width:68px;height:68px;">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&amp;h=800&amp;fit=crop&amp;auto=format&amp;q=80" alt="Pulse AMOLED Fitness Watch angle 2 — Electronics" width="68" height="68" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" />
-              </button>
-          </div>
+            
           </div>
 
           <div>
@@ -243,7 +235,7 @@
           <h2>Shopping Summary for Pulse AMOLED Fitness Watch</h2>
           <p>Pulse AMOLED Fitness Watch belongs to our curated <a href="/categories/electronics/">Electronics</a> collection and is currently priced at <strong>₹5,999</strong> (25% off regular price ₹7,999). This item automatically qualifies for complimentary express shipping across India.</p>
           <ul class="guide-list">
-            <li><strong>Availability:</strong> 55 units ready for dispatch (SKU: P10).</li>
+            <li><strong>Availability:</strong> 55 demo stock units (educational catalog) (SKU: P10).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
             <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact Support</a>).</li>
           </ul>
@@ -376,19 +368,22 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
   <!-- SSR:FOOTER:END --></div>
 
   <script>window.CARTNOVA_BASE = "../../";</script>
-  <script src="../../assets/data.js?v=20261217a"></script>
-  <script src="../../assets/app.js?v=20261223a"></script>
+  <script src="../../assets/data.js?v=20261228a"></script>
+  <script src="../../assets/app.js?v=20261228a"></script>
   <script>
     CartNova.renderLayout("shop");
 
-    const PRODUCT_IMAGES = ["https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=800&fit=crop&auto=format&q=80","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop&auto=format&q=80"];
+    const PRODUCT_IMAGES = ["https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=800&fit=crop&auto=format&q=80"];
     function selectProductImage(idx) {
       const mainImg = document.getElementById("main-product-img");
       if (mainImg && PRODUCT_IMAGES[idx]) mainImg.src = PRODUCT_IMAGES[idx];
@@ -399,6 +394,13 @@
 
     (function () {
       const productId = "p10";
+      if (!window.__cnViewItemSent) {
+        window.__cnViewItemSent = true;
+        const p = CartNova.DATA.products.find((x) => x.id === productId);
+        if (p) {
+          CartNova.pushEcommerceEvent("view_item", [CartNova.toGa4Item(p, 1)], CartNova.effectivePrice(p));
+        }
+      }
       const maxStock = 55;
       let qty = 1;
       const qtyEl = document.getElementById("qty-value");

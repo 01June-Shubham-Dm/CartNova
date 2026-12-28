@@ -1864,3 +1864,33 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Educational Demo Notice */
+.demo-banner {
+  background: #fef3c7;
+  color: #78350f;
+  border-bottom: 1px solid #fde68a;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.demo-banner strong {
+  color: #451a03;
+}
+
+.demo-notice-box {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  color: #78350f;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.demo-notice-box strong {
+  color: #451a03;
+}

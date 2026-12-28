@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261228a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -333,7 +333,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-pill"><span class="hero-dot"></span> CartNova Store • Up to 35% Off Select Categories</span>
+          <span class="hero-pill"><span class="hero-dot"></span> CartNova Demo Store • Up to 30% Off Sample Catalog</span>
           <h1>CartNova — Your Style. Your Choice. <span class="brand-accent">Your Store.</span></h1>
           <p>Shop curated fashion, footwear, electronics, beauty, and home living essentials at CartNova Store—built for one effortless shopping experience.</p>
           <div class="hero-actions">
@@ -355,10 +355,10 @@
     <!-- Value Strip -->
     <section class="value-strip">
       <div class="container value-grid">
-        <div class="value-item"><strong>Free Shipping</strong><span>On all orders above ₹999</span></div>
-        <div class="value-item"><strong>Authentic Quality</strong><span>Curated &amp; quality-checked</span></div>
-        <div class="value-item"><strong>Flexible Payments</strong><span>COD &amp; Razorpay ready</span></div>
-        <div class="value-item"><strong>Easy Returns</strong><span>Hassle-free 7-day support</span></div>
+        <div class="value-item"><strong>Free Shipping</strong><span>On sample orders above ₹999</span></div>
+        <div class="value-item"><strong>Catalog Showcase</strong><span>Educational sample listings</span></div>
+        <div class="value-item"><strong>Demo Checkout</strong><span>No real payments processed</span></div>
+        <div class="value-item"><strong>No Real Orders</strong><span>Data stays in this browser</span></div>
       </div>
     </section>
 
@@ -916,14 +916,17 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
 <!-- SSR:FOOTER:END --></div>
 
-  <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261223a"></script>
+  <script src="assets/data.js?v=20261228a"></script>
+  <script src="assets/app.js?v=20261228a"></script>
   <script>
     CartNova.renderLayout("home");
     const { categories, products } = CartNova.DATA;
@@ -997,10 +1000,21 @@
 
     document.getElementById("newsletter-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      const email = document.getElementById("newsletter-email").value.trim();
-      if (!email) return;
+      const input = document.getElementById("newsletter-email");
+      const email = input.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        CartNova.showToast("Please enter a valid email address.", "error");
+        input.focus();
+        return;
+      }
+      const existing = CartNova.Store.getAll().subscribers || [];
+      const alreadySaved = existing.some((s) => s.email.toLowerCase() === email);
       CartNova.Store.addSubscriber(email);
-      CartNova.showToast("Subscribed " + email + " to CartNova updates!");
+      if (alreadySaved) {
+        CartNova.showToast("Demo mode: " + email + " is already saved in this browser (no emails are sent).");
+      } else {
+        CartNova.showToast("Demo mode: saved " + email + " in this browser only (no emails are sent).");
+      }
       this.reset();
     });
   </script>

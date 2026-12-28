@@ -37,7 +37,7 @@
   <meta name="twitter:title" content="Buy Tailored Navy Wool Blazer Online | CartNova" />
   <meta name="twitter:description" content="Buy Tailored Navy Wool Blazer (Men&#39;s Fashion) for ₹4,499 at CartNova India. Two-button structured navy blazer cut from fine Australian wool blend." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&amp;h=800&amp;fit=crop&amp;auto=format&amp;q=80" />
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261228a" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -235,7 +235,7 @@
           <h2>Shopping Summary for Tailored Navy Wool Blazer</h2>
           <p>Tailored Navy Wool Blazer belongs to our curated <a href="/categories/mens-fashion/">Men&#39;s Fashion</a> collection and is currently priced at <strong>₹4,499</strong> (25% off regular price ₹5,999). This item automatically qualifies for complimentary express shipping across India.</p>
           <ul class="guide-list">
-            <li><strong>Availability:</strong> 20 units ready for dispatch (SKU: P4).</li>
+            <li><strong>Availability:</strong> 20 demo stock units (educational catalog) (SKU: P4).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
             <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact Support</a>).</li>
           </ul>
@@ -368,15 +368,18 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
   <!-- SSR:FOOTER:END --></div>
 
   <script>window.CARTNOVA_BASE = "../../";</script>
-  <script src="../../assets/data.js?v=20261217a"></script>
-  <script src="../../assets/app.js?v=20261223a"></script>
+  <script src="../../assets/data.js?v=20261228a"></script>
+  <script src="../../assets/app.js?v=20261228a"></script>
   <script>
     CartNova.renderLayout("shop");
 
@@ -391,6 +394,13 @@
 
     (function () {
       const productId = "p4";
+      if (!window.__cnViewItemSent) {
+        window.__cnViewItemSent = true;
+        const p = CartNova.DATA.products.find((x) => x.id === productId);
+        if (p) {
+          CartNova.pushEcommerceEvent("view_item", [CartNova.toGa4Item(p, 1)], CartNova.effectivePrice(p));
+        }
+      }
       const maxStock = 20;
       let qty = 1;
       const qtyEl = document.getElementById("qty-value");

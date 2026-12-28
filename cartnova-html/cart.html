@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261228a" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -83,12 +83,15 @@
 
   <main id="main-content" class="section">
     <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;">
         <div>
           <p class="eyebrow">Your Bag</p>
           <h1 class="section-title" id="cart-title">Shopping Cart</h1>
         </div>
         <button type="button" id="clear-cart-btn" class="btn btn-outline btn-sm">Clear Cart</button>
+      </div>
+      <div class="demo-notice-box" role="note">
+        <strong>Demo Store:</strong> Items in this cart are saved only in your browser for educational demonstration. No real orders or payments are processed.
       </div>
       <div id="cart-root"></div>
     </div>
@@ -143,14 +146,17 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
 <!-- SSR:FOOTER:END --></div>
 
-  <script src="assets/data.js?v=20261217a"></script>
-  <script src="assets/app.js?v=20261223a"></script>
+  <script src="assets/data.js?v=20261228a"></script>
+  <script src="assets/app.js?v=20261228a"></script>
   <script>
     CartNova.renderLayout("cart");
 
@@ -233,6 +239,18 @@
     });
 
     renderCart();
+
+    (function () {
+      if (window.__cnViewCartSent) return;
+      const summary = CartNova.getCartSummary();
+      if (!summary.detailed.length) return;
+      window.__cnViewCartSent = true;
+      CartNova.pushEcommerceEvent(
+        "view_cart",
+        summary.detailed.map(({ product, qty }) => CartNova.toGa4Item(product, qty)),
+        summary.subtotal
+      );
+    })();
   </script>
 </body>
 </html>

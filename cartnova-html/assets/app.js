@@ -300,6 +300,30 @@
     setTimeout(() => toast.remove(), 3000);
   }
 
+  function toGa4Item(product, qty = 1) {
+    return {
+      item_id: String(product.id || "").toUpperCase(),
+      item_name: product.name,
+      item_category: categoryName(product.category),
+      price: Number(effectivePrice(product)),
+      quantity: Math.max(1, Math.floor(Number(qty) || 1)),
+    };
+  }
+
+  function pushEcommerceEvent(eventName, items, value) {
+    if (typeof window === "undefined") return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ ecommerce: null });
+    window.dataLayer.push({
+      event: eventName,
+      ecommerce: {
+        currency: "INR",
+        value: Number(value || 0),
+        items: items,
+      },
+    });
+  }
+
   function addToCart(productId, qty = 1) {
     const cleanQty = Math.floor(Number(qty));
     if (!Number.isFinite(cleanQty) || cleanQty <= 0) return;
@@ -317,6 +341,8 @@
       cart.push({ id: product.id, qty: Math.min(product.stock, cleanQty) });
     }
     saveCart(cart);
+    const addedUnit = effectivePrice(product);
+    pushEcommerceEvent("add_to_cart", [toGa4Item(product, cleanQty)], addedUnit * cleanQty);
     showToast(`${product.name} added to cart`);
   }
 
@@ -574,10 +600,13 @@
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Pan-India Shipping • COD &amp; Razorpay</span>
+              <span>Educational Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
       `;
     }
 
@@ -615,6 +644,8 @@
     effectivePrice,
     discountPercent,
     formatINR,
+    toGa4Item,
+    pushEcommerceEvent,
     categoryName,
     renderProductCard,
     renderLayout,
