@@ -488,7 +488,7 @@
             <div class="brand-inline-group">
               <button type="button" class="mobile-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">☰</button>
               <a href="/" class="brand">
-                <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
+                <img src="${BASE}assets/logo-icon.png" alt="CartNova Logo" class="brand-logo" width="44" height="44" decoding="async" />
                 <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
               </a>
             </div>
@@ -623,7 +623,7 @@
             <div class="footer-grid">
               <div>
                 <a href="/" class="brand brand-footer">
-                  <img src="${BASE}assets/logo.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
+                  <img src="${BASE}assets/logo-icon.png" alt="CartNova Logo" class="brand-logo brand-logo-lg" width="52" height="52" decoding="async" />
                   <span class="brand-wordmark"><span class="brand-cart">CART</span><span class="brand-nova">NOVA</span></span>
                 </a>
                 <p class="footer-tagline">${DATA.brand.tagline}</p>
