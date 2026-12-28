@@ -1,6 +1,6 @@
 # CartNova
 
-> CartNova is an educational demo storefront based in Rajkot, Gujarat, India showcasing sample fashion, electronics, and home goods catalogs. No real orders, shipments, or payments are processed; shipping thresholds (₹999+) and checkout options are simulated in the browser only.
+> CartNova is a demo storefront based in Rajkot, Gujarat, India showcasing sample fashion, electronics, and home goods catalogs. No real orders, shipments, or payments are processed; shipping thresholds (₹999+) and checkout options are simulated in the browser only.
 
 ## Store Policies & Contact
 - Storefront URL: https://cartnova-g9ky.onrender.com/

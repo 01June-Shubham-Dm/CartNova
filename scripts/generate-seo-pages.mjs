@@ -65,17 +65,17 @@ const CATEGORY_SEO_MAP = {
   "beauty-personal-care": {
     title: "Skincare & Beauty Products Online India | CartNova",
     description:
-      "Browse sample Vitamin C facial serum, matte lipsticks, argan hair care kits, and fragrance listings in the CartNova educational demo store.",
+      "Browse sample Vitamin C facial serum, matte lipsticks, argan hair care kits, and fragrance listings in the CartNova demo store.",
   },
   "home-living": {
     title: "Modern Home Decor & Living Online India | CartNova",
     description:
-      "Browse sample LED desk lamps, organic cotton throws, stoneware planters, and botanical soy candles in the CartNova educational demo store.",
+      "Browse sample LED desk lamps, organic cotton throws, stoneware planters, and botanical soy candles in the CartNova demo store.",
   },
   "shoes-footwear": {
     title: "Shoes, Sneakers & Boots Online India | CartNova",
     description:
-      "Browse sample Chelsea boots, canvas sneakers, knit running shoes, and suede block heels in the CartNova educational demo storefront.",
+      "Browse sample Chelsea boots, canvas sneakers, knit running shoes, and suede block heels in the CartNova demo storefront.",
   },
   accessories: {
     title: "Watches, Bags & Fashion Accessories India | CartNova",
@@ -133,7 +133,7 @@ const BLOG_ENRICHMENT_MAP = {
           <h3>Home Decor Care &amp; Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>Do unbleached organic cotton throws suit humid Indian climates?</strong> Yes. Handwoven organic cotton offers breathable warmth for air-conditioned rooms without trapping excess heat.</li>
-            <li><strong>How can I shop the full decor collection?</strong> Visit our sample <a href="/categories/home-living/">Home &amp; Living category</a> (educational demo storefront—no real orders or shipping).</li>
+            <li><strong>How can I shop the full decor collection?</strong> Visit our sample <a href="/categories/home-living/">Home &amp; Living category</a> (demo storefront—no real orders or shipping).</li>
           </ul>
         </section>`,
   "ultimate-guide-choosing-headphones": `
@@ -149,7 +149,7 @@ const BLOG_ENRICHMENT_MAP = {
           <h3>Audio Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>How long should ANC headphone batteries last?</strong> Targeting 30+ hours of ANC playback with quick USB-C top-ups ensures reliable multi-day commuting without carrying chargers daily.</li>
-            <li><strong>Where can I compare prices across Electronics?</strong> Browse all sample audio and tech gear in our <a href="/categories/electronics/">Electronics collection</a> (educational demo storefront—checkout is simulated).</li>
+            <li><strong>Where can I compare prices across Electronics?</strong> Browse all sample audio and tech gear in our <a href="/categories/electronics/">Electronics collection</a> (demo storefront—checkout is simulated).</li>
           </ul>
         </section>`,
   "5-skincare-mistakes": `
@@ -182,14 +182,14 @@ const CATEGORY_GUIDE_MAP = {
     tips: [
       "Build a dependable rotation starting with breathable 100% combed cotton in the Classic Oxford Shirt paired with Slim Fit Stretch Chinos.",
       "Elevate smart-casual and evening outfits with structured outerwear such as the Full-Grain Leather Bomber or Tailored Navy Wool Blazer.",
-      "Sample cart totals above ₹999 simulate free shipping, and both checkout payment options are simulated for this educational demo.",
+      "Sample cart totals above ₹999 simulate free shipping, and both checkout payment options are simulated in this demo.",
     ],
   },
   electronics: {
     tips: [
       "Compare wireless audio endurance and ergonomic fit across the Studio ANC Wireless Headphones and portable Acoustic 360 Bluetooth Speaker.",
       "Optimize daily productivity and fitness tracking with our Tactile Pro Mechanical Keyboard and Pulse AMOLED Fitness Watch.",
-      "Every Electronics item shows sample demo stock counts and INR pricing for this educational catalog (no real orders or returns).",
+      "Every Electronics item shows sample stock counts and INR pricing in this demo catalog (no real orders or returns).",
     ],
   },
   "beauty-personal-care": {
@@ -217,7 +217,7 @@ const CATEGORY_GUIDE_MAP = {
     tips: [
       "Choose durable full-grain finishing with our Structured Pebble Leather Tote and timeless Chrono Minimalist Silver Watch.",
       "Add sunny-day glare reduction using Polarized Titanium Aviators or tactile print accents with the Hand-Rolled Mulberry Silk Scarf.",
-      "All four sample accessories are shown for educational demonstration with simulated free shipping over ₹999.",
+      "All four sample accessories are shown as a demo with simulated free shipping over ₹999.",
     ],
   },
   "kids-collection": {
@@ -358,7 +358,7 @@ function trimCleanWords(text, maxLen) {
 
 function fitDescription(
   primary,
-  extra = "Browse sample items in the CartNova educational demo store."
+  extra = "Browse sample items in the CartNova demo store."
 ) {
   const cleanPrimary = String(primary || "").replace(/\s+/g, " ").trim();
   if (cleanPrimary.length >= 120 && cleanPrimary.length <= 155) {
@@ -427,7 +427,7 @@ function renderSsrHeader(base, data, activePage = "") {
   return `<!-- SSR:HEADER:START -->
         <a href="#main-content" class="skip-link">Skip to main content</a>
         <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> Orders and payments are not active. You can <a href="mailto:shubhammarketing20@gmail.com" style="text-decoration:underline;font-weight:600;">contact us by email</a>.
+          <strong>Demo Store:</strong> Orders and payments are not active. You can <a href="mailto:shubhammarketing20@gmail.com" style="text-decoration:underline;font-weight:600;">contact us by email</a>.
         </div>
         <header class="site-header">
           <div class="container nav-row">
@@ -532,7 +532,7 @@ function renderSsrFooter(base, data) {
             </div>
             <div class="footer-bottom">
               <span>© 2026 CartNova. All rights reserved.</span>
-              <span>Educational Demo Store • No Real Payments</span>
+              <span>Demo Store • No Real Payments</span>
             </div>
           </div>
         </footer>
@@ -635,7 +635,7 @@ function buildCategoryPage(cat, data, categoryMap) {
     ? seoOverride.description
     : fitDescription(
         `Shop ${cat.name} online at CartNova India: ${cat.description}`,
-        `Browse ${catProducts.length} sample items in this educational demo catalog.`
+        `Browse ${catProducts.length} sample items in this demo catalog.`
       );
 
   const collectionSchema = {
@@ -681,7 +681,7 @@ function buildCategoryPage(cat, data, categoryMap) {
     },
     {
       q: `Which payment and return options apply to ${cat.name} orders?`,
-      a: `CartNova is an educational demo storefront. Checkout, payment options, and returns are simulated or sample-only—no real orders or charges occur.`,
+      a: `CartNova is a demo storefront. Checkout, payment options, and returns are simulated or sample-only—no real orders or charges occur.`,
     },
     {
       q: `How are shipping charges calculated below ₹999?`,
@@ -727,7 +727,7 @@ function buildCategoryPage(cat, data, categoryMap) {
   const categoryGuideBlock = `
         <section class="guide-section">
           <h2>${escapeHtml(cat.name)} Buying Guide &amp; Store Highlights</h2>
-          <p>Explore ${catProducts.length} sample products in <strong>${escapeHtml(cat.name)}</strong> on the CartNova demo storefront${catPrices.length ? `, with sample INR prices ranging from ${formatINR(lowPrice)} to ${formatINR(highPrice)}` : ""}. ${escapeHtml(cat.description)} Shipping fees, payment choices, and order confirmations are simulated in the browser only for educational demonstration.</p>
+          <p>Explore ${catProducts.length} sample products in <strong>${escapeHtml(cat.name)}</strong> on the CartNova demo storefront${catPrices.length ? `, with sample INR prices ranging from ${formatINR(lowPrice)} to ${formatINR(highPrice)}` : ""}. ${escapeHtml(cat.description)} Shipping fees, payment choices, and order confirmations are simulated in the browser only.</p>
           ${
             catGuide?.tips?.length
               ? `<h3>How to Choose from ${escapeHtml(cat.name)}</h3>
@@ -865,7 +865,7 @@ function buildProductPage(product, data, categoryMap) {
     rawProdDesc.length <= 158
       ? rawProdDesc.length >= 120
         ? rawProdDesc
-        : `${rawProdDesc} Educational demo listing.`
+        : `${rawProdDesc} Demo listing.`
       : `${trimCleanWords(rawProdDesc, 154)}.`;
 
   const productSchema = {
@@ -1081,7 +1081,7 @@ ${renderGtmNoScript()}
             <div class="card card-muted" style="padding:16px;font-size:13px;color:#4b5563;display:grid;gap:8px;">
               <div><strong>Simulated Shipping:</strong> Demo fee waived at ₹999+ (₹99 below ₹999) in the browser cart.</div>
               <div><strong>Demo Checkout Only:</strong> No real payment gateway or charge—orders are saved locally in this browser.</div>
-              <div><strong>Sample Policies:</strong> View educational store policies on <a href="/policies#returns" style="text-decoration:underline;">Returns &amp; Shipping</a> or <a href="/contact.html" style="text-decoration:underline;">Contact</a>.</div>
+              <div><strong>Sample Policies:</strong> View sample store policies on <a href="/policies#returns" style="text-decoration:underline;">Returns &amp; Shipping</a> or <a href="/contact.html" style="text-decoration:underline;">Contact</a>.</div>
             </div>
           </div>
         </div>
@@ -1092,7 +1092,7 @@ ${renderGtmNoScript()}
           <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
           ${PRODUCT_SEO_NOTES[product.slug] ? `<p>${escapeHtml(PRODUCT_SEO_NOTES[product.slug])}</p>\n          ` : ""}<p>${escapeHtml(product.name)} belongs to our sample <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> catalog and is listed at a demo price of <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off sample price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "In the demo cart, this item meets the simulated ₹999 free-shipping threshold." : "In the demo cart, combine sample items to ₹999 or more to simulate free shipping (₹99 simulated fee below ₹999)."}</p>
           <ul class="guide-list">
-            <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} demo stock units (educational catalog)`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
+            <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} demo stock units`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
             <li><strong>Checkout Options:</strong> Simulated demo checkout only—no real COD, UPI, card, or Razorpay payments are processed.</li>
             <li><strong>Sample Policies:</strong> Review sample store policies (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact</a>).</li>
           </ul>
@@ -1449,7 +1449,7 @@ ${renderGtmNoScript()}
             <h3>1. Personal Information We Collect</h3>
             <ul class="policy-list">
               <li><strong>Order &amp; Contact Information:</strong> Full name, email address, phone number, street address, city, and PIN code submitted during checkout or via our <a href="/contact.html">Contact Us</a> form.</li>
-              <li><strong>Transaction Details:</strong> In this educational demo store, sample order entries, cart items, and simulated payment selections are stored only in your browser's local storage. No real Razorpay, card, or UPI payments are processed.</li>
+              <li><strong>Transaction Details:</strong> In this demo store, sample order entries, cart items, and simulated payment selections are stored only in your browser's local storage. No real Razorpay, card, or UPI payments are processed.</li>
               <li><strong>Technical &amp; Usage Information:</strong> Browser storage used locally for your shopping cart and session state, along with site analytics and ad measurement signals from Google Tag Manager and Google AdSense.</li>
             </ul>
 
@@ -1481,7 +1481,7 @@ ${renderGtmNoScript()}
             <p>We strive to display garment textures, shades, stock counts, and product descriptions accurately; slight color variance may appear due to lighting or screen calibration. All product prices appear in Indian Rupees (INR), and the final payable amount is shown clearly before checkout confirmation. In the event of a pricing, typographical, or stock discrepancy, CartNova reserves the right to cancel an affected order prior to dispatch and notify you promptly.</p>
 
             <h3>3. Demo Checkout, Intellectual Property &amp; Governing Law</h3>
-            <p>This website is an educational demo storefront—checkout options are simulated only and no real payments or orders are processed. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>Rajkot, Gujarat, India</strong>.</p>
+            <p>This website is a demo storefront—checkout options are simulated only and no real payments or orders are processed. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>Rajkot, Gujarat, India</strong>.</p>
           </section>
 
           <section id="shipping" class="card policy-card">
@@ -1492,7 +1492,7 @@ ${renderGtmNoScript()}
               </div>
               <span class="policy-badge">Delivery &amp; Tracking</span>
             </div>
-            <p><em>Sample Policy (Educational Demo Store):</em> CartNova does not ship real packages. The rules below illustrate how shipping charges work in the demo cart simulation.</p>
+            <p><em>Sample Policy (Demo Store):</em> CartNova does not ship real packages. The rules below illustrate how shipping charges work in the demo cart simulation.</p>
 
             <h3>1. Simulated Shipping Charges</h3>
             <ul class="policy-list">
@@ -1516,7 +1516,7 @@ ${renderGtmNoScript()}
               </div>
               <span class="policy-badge">Sample Policy</span>
             </div>
-            <p><em>Sample Policy (Educational Demo Store):</em> Because CartNova does not process real orders or payments, no real returns or refunds occur. The text below demonstrates a sample e-commerce return policy layout.</p>
+            <p><em>Sample Policy (Demo Store):</em> Because CartNova does not process real orders or payments, no real returns or refunds occur. The text below demonstrates a sample e-commerce return policy layout.</p>
 
             <h3>1. Return &amp; Exchange Eligibility Conditions</h3>
             <ul class="policy-list">
@@ -1529,7 +1529,7 @@ ${renderGtmNoScript()}
             <p>You may request order cancellation prior to dispatch by reaching support on <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If an item arrives damaged, defective, or incorrect, report it promptly after delivery with clear parcel photos and your order reference for prioritized assistance.</p>
 
             <h3>3. Return Process &amp; Refund Procedures</h3>
-            <p>In this educational demo, sample orders are saved only in your browser and can be cleared at any time. No real pickup, inspection, Razorpay refund, or COD bank transfer takes place.</p>
+            <p>In this demo store, sample orders are saved only in your browser and can be cleared at any time. No real pickup, inspection, Razorpay refund, or COD bank transfer takes place.</p>
           </section>
         </div>
 
@@ -1841,7 +1841,7 @@ function buildLlmsTxt(data, categoryMap) {
 
   return `# CartNova
 
-> CartNova is an educational demo storefront based in Rajkot, Gujarat, India showcasing sample fashion, electronics, and home goods catalogs. No real orders, shipments, or payments are processed; shipping thresholds (₹999+) and checkout options are simulated in the browser only.
+> CartNova is a demo storefront based in Rajkot, Gujarat, India showcasing sample fashion, electronics, and home goods catalogs. No real orders, shipments, or payments are processed; shipping thresholds (₹999+) and checkout options are simulated in the browser only.
 
 ## Store Policies & Contact
 - Storefront URL: ${SITE_URL}/
