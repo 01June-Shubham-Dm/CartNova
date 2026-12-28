@@ -481,7 +481,7 @@
       headerHost.innerHTML = `
         <a href="#main-content" class="skip-link">Skip to main content</a>
         <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+          <strong>Educational Demo Store:</strong> Orders and payments are not active. You can <a href="mailto:shubhammarketing20@gmail.com" style="text-decoration:underline;font-weight:600;">contact us by email</a>.
         </div>
         <header class="site-header">
           <div class="container nav-row">

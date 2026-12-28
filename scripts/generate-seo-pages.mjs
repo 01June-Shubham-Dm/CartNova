@@ -13,7 +13,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
 const STYLES_ASSET_VERSION = "20261228a";
-const ASSET_VERSION = "20261228b";
+const ASSET_VERSION = "20261228c";
 const DATA_ASSET_VERSION = "20261228a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -427,7 +427,7 @@ function renderSsrHeader(base, data, activePage = "") {
   return `<!-- SSR:HEADER:START -->
         <a href="#main-content" class="skip-link">Skip to main content</a>
         <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+          <strong>Educational Demo Store:</strong> Orders and payments are not active. You can <a href="mailto:shubhammarketing20@gmail.com" style="text-decoration:underline;font-weight:600;">contact us by email</a>.
         </div>
         <header class="site-header">
           <div class="container nav-row">
