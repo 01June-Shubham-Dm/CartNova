@@ -229,6 +229,39 @@ const CATEGORY_GUIDE_MAP = {
   },
 };
 
+const CATEGORY_GUIDE_PRODUCT_LINKS = {
+  accessories: [
+    { name: "Structured Pebble Leather Tote", slug: "leather-tote-bag" },
+  ],
+  "kids-collection": [
+    { name: "Organic Dino Graphic Tee Pack", slug: "dino-print-tshirt-set" },
+    { name: "Explorer Kids Daypack", slug: "kids-backpack-animal" },
+  ],
+};
+
+const PRODUCT_SEO_NOTES = {
+  "dino-print-tshirt-set":
+    "This set includes three pre-shrunk organic cotton jersey tees with water-based graphic prints, suited for everyday play and casual wear. Having three coordinated tees in one pack simplifies weekly dressing rotation. Browse the rest of our Kids Collection to pair them with rain boots, daypacks, or building block sets.",
+  "kids-backpack-animal":
+    "Built for school days and short outings, this water-resistant daypack features an insulated lunch pocket and a wipe-clean lining for straightforward tidying after spills. A reflective chest strap helps keep the bag steady during movement. Explore the Kids Collection to see matching apparel, rain boots, and building sets.",
+  "leather-tote-bag":
+    "An everyday structured carryall suited for commutes, errands, and days when you need a tote rather than a backpack. The zip-top closure keeps items contained in transit, and the padded sleeve fits a 15-inch laptop alongside daily essentials. Browse our Accessories collection for watches, sunglasses, and scarves.",
+};
+
+function renderCategoryTip(catSlug, tip) {
+  let html = escapeHtml(tip);
+  const links = CATEGORY_GUIDE_PRODUCT_LINKS[catSlug];
+  if (!links) return html;
+  for (const { name, slug } of links) {
+    const escapedName = escapeHtml(name);
+    html = html.replace(
+      escapedName,
+      `<a href="/products/${encodeURIComponent(slug)}/">${escapedName}</a>`
+    );
+  }
+  return html;
+}
+
 const CATEGORY_BLOG_MAP = {
   "mens-fashion": "10-wardrobe-essentials-2025",
   "womens-fashion": "10-wardrobe-essentials-2025",
@@ -696,7 +729,7 @@ function buildCategoryPage(cat, data, categoryMap) {
             catGuide?.tips?.length
               ? `<h3>How to Choose from ${escapeHtml(cat.name)}</h3>
           <ul class="guide-list">
-            ${catGuide.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("\n            ")}
+            ${catGuide.tips.map((t) => `<li>${renderCategoryTip(cat.slug, t)}</li>`).join("\n            ")}
           </ul>`
               : ""
           }
@@ -1054,7 +1087,7 @@ ${renderGtmNoScript()}
 
         <section class="guide-section">
           <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
-          <p>${escapeHtml(product.name)} belongs to our curated <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
+          ${PRODUCT_SEO_NOTES[product.slug] ? `<p>${escapeHtml(PRODUCT_SEO_NOTES[product.slug])}</p>\n          ` : ""}<p>${escapeHtml(product.name)} belongs to our curated <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
           <ul class="guide-list">
             <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} units ready for dispatch`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
             <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
