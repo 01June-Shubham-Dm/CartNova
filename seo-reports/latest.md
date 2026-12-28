@@ -1,12 +1,12 @@
-# CartNova Daily SEO & Indexing Audit — 2026-12-27
+# CartNova Daily SEO & Indexing Audit — 2026-12-28
 
-- **Generated:** 2026-12-27 14:40:19 IST
+- **Generated:** 2026-12-28 15:36:17 IST
 - **Target Website:** https://cartnova-g9ky.onrender.com/
 - **Status:** HEALTHY (0 critical issues)
 
 ## 1. Website Availability & Core Checks
-- **Homepage (https://cartnova-g9ky.onrender.com/):** HTTP 200 (207 ms)
-- **Average Indexable Page TTFB/Response:** 114 ms (Max: 207 ms)
+- **Homepage (https://cartnova-g9ky.onrender.com/):** HTTP 200 (200 ms)
+- **Average Indexable Page TTFB/Response:** 188 ms (Max: 251 ms)
 - **404 Probe (`/__seo_nonexistent_404_check__`):** HTTP 404 (noindex=true)
 
 ## 2. Total URLs Checked
@@ -31,9 +31,9 @@
 - No technical SEO issues detected across crawled URLs.
 
 ## 7. Comparison vs. Previous Daily Audit
-- **Previous Audit Date:** 2026-12-26 14:24:02 IST
+- **Previous Audit Date:** 2026-12-27 14:40:19 IST
 - **Sitemap URL Delta:** 0 (50 -> 50)
 - **Critical Issues Delta:** 0 (0 -> 0)
 - **Warnings Delta:** 0 (0 -> 0)
-- **Avg Response Time Delta:** -68 ms (182 ms -> 114 ms)
+- **Avg Response Time Delta:** 74 ms (114 ms -> 188 ms)
 
