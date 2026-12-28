@@ -198,6 +198,14 @@ button, input, select, textarea {
   position: relative;
 }
 
+.nav-dropdown-toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
 .nav-dropdown-menu {
   display: none;
   position: absolute;
@@ -211,8 +219,18 @@ button, input, select, textarea {
   box-shadow: 0 20px 25px -5px rgba(17, 24, 39, 0.1);
 }
 
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown.open .nav-dropdown-menu {
+.nav-dropdown.open .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
   display: block;
 }
 
@@ -225,9 +243,11 @@ button, input, select, textarea {
   color: #374151;
 }
 
-.nav-dropdown-menu a:hover {
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a:focus-visible {
   background: var(--surface);
   color: var(--text);
+  outline: none;
 }
 
 .nav-actions {

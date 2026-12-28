@@ -496,8 +496,8 @@
               <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
               <a href="/shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
-                <a href="/shop.html" class="nav-link">Categories ▾</a>
-                <div class="nav-dropdown-menu">${catMenu}</div>
+                <button type="button" class="nav-link nav-dropdown-toggle" id="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" aria-controls="cat-dropdown-menu">Categories ▾</button>
+                <div class="nav-dropdown-menu" id="cat-dropdown-menu" role="menu">${catMenu}</div>
               </div>
               <a href="/blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
               <a href="/about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
@@ -531,6 +531,69 @@
       const drawer = document.getElementById("mobile-drawer");
       if (menuBtn && drawer) {
         menuBtn.addEventListener("click", () => drawer.classList.toggle("open"));
+      }
+
+      const catDropdown = document.getElementById("cat-dropdown");
+      const catBtn = document.getElementById("cat-dropdown-btn");
+      const catMenuEl = document.getElementById("cat-dropdown-menu");
+      if (catDropdown && catBtn && catMenuEl) {
+        let closeTimer = null;
+        const setDropdownOpen = (isOpen) => {
+          if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+          catDropdown.classList.toggle("open", isOpen);
+          catBtn.setAttribute("aria-expanded", String(isOpen));
+        };
+        const scheduleClose = () => {
+          if (closeTimer) clearTimeout(closeTimer);
+          closeTimer = setTimeout(() => setDropdownOpen(false), 220);
+        };
+
+        catDropdown.addEventListener("mouseenter", () => setDropdownOpen(true));
+        catDropdown.addEventListener("mouseleave", scheduleClose);
+
+        catBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const willOpen = !catDropdown.classList.contains("open");
+          setDropdownOpen(willOpen);
+        });
+
+        catBtn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setDropdownOpen(true);
+            const firstLink = catMenuEl.querySelector("a");
+            if (firstLink) firstLink.focus();
+          } else if (e.key === "Escape") {
+            setDropdownOpen(false);
+          }
+        });
+
+        catMenuEl.addEventListener("keydown", (e) => {
+          const items = Array.from(catMenuEl.querySelectorAll("a"));
+          const idx = items.indexOf(document.activeElement);
+          if (e.key === "Escape") {
+            e.preventDefault();
+            setDropdownOpen(false);
+            catBtn.focus();
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const next = items[(idx + 1) % items.length];
+            if (next) next.focus();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const prev = items[(idx - 1 + items.length) % items.length];
+            if (prev) prev.focus();
+          }
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!catDropdown.contains(e.target)) {
+            setDropdownOpen(false);
+          }
+        });
       }
 
       const bindSearch = (formId, inputId) => {

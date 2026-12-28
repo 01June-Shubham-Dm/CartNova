@@ -12,8 +12,8 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
-const STYLES_ASSET_VERSION = "20261228a";
-const ASSET_VERSION = "20261228c";
+const STYLES_ASSET_VERSION = "20261228d";
+const ASSET_VERSION = "20261228d";
 const DATA_ASSET_VERSION = "20261228a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -442,8 +442,8 @@ function renderSsrHeader(base, data, activePage = "") {
               <a href="/" class="nav-link ${activePage === "home" ? "active" : ""}">Home</a>
               <a href="/shop.html" class="nav-link ${activePage === "shop" ? "active" : ""}">Shop</a>
               <div class="nav-dropdown" id="cat-dropdown">
-                <a href="/shop.html" class="nav-link">Categories ▾</a>
-                <div class="nav-dropdown-menu">${catMenu}</div>
+                <button type="button" class="nav-link nav-dropdown-toggle" id="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" aria-controls="cat-dropdown-menu">Categories ▾</button>
+                <div class="nav-dropdown-menu" id="cat-dropdown-menu" role="menu">${catMenu}</div>
               </div>
               <a href="/blog.html" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a>
               <a href="/about.html" class="nav-link ${activePage === "about" ? "active" : ""}">About</a>
