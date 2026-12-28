@@ -13,7 +13,7 @@ const DATA_PATH = path.join(HTML_DIR, "assets", "data.js");
 const SITE_URL = siteConfig.SITE_URL;
 const LASTMOD = "2026-12-17";
 const STYLES_ASSET_VERSION = "20261228a";
-const ASSET_VERSION = "20261228a";
+const ASSET_VERSION = "20261228b";
 const DATA_ASSET_VERSION = "20261228a";
 const GTM_ID = "GTM-NMZ5VW3K";
 const ADSENSE_CLIENT = "ca-pub-9041728530401183";
@@ -60,22 +60,22 @@ const CATEGORY_SEO_MAP = {
   electronics: {
     title: "Consumer Electronics & Audio Online India | CartNova",
     description:
-      "Buy wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards online at CartNova India with COD and fast shipping.",
+      "Browse sample wireless ANC headphones, AMOLED smartwatches, Bluetooth speakers, and mechanical keyboards in the CartNova demo storefront.",
   },
   "beauty-personal-care": {
     title: "Skincare & Beauty Products Online India | CartNova",
     description:
-      "Shop Vitamin C facial serum, matte lipsticks, argan hair care kits, and luxury fragrance online in India at CartNova with free shipping over ₹999.",
+      "Browse sample Vitamin C facial serum, matte lipsticks, argan hair care kits, and fragrance listings in the CartNova educational demo store.",
   },
   "home-living": {
     title: "Modern Home Decor & Living Online India | CartNova",
     description:
-      "Shop LED desk lamps, organic cotton throws, stoneware planters, and botanical soy candles online at CartNova India with free express shipping above ₹999.",
+      "Browse sample LED desk lamps, organic cotton throws, stoneware planters, and botanical soy candles in the CartNova educational demo store.",
   },
   "shoes-footwear": {
     title: "Shoes, Sneakers & Boots Online India | CartNova",
     description:
-      "Buy handcrafted Chelsea boots, canvas sneakers, knit running shoes, and suede block heels online in India at CartNova with free shipping over ₹999.",
+      "Browse sample Chelsea boots, canvas sneakers, knit running shoes, and suede block heels in the CartNova educational demo storefront.",
   },
   accessories: {
     title: "Watches, Bags & Fashion Accessories India | CartNova",
@@ -133,7 +133,7 @@ const BLOG_ENRICHMENT_MAP = {
           <h3>Home Decor Care &amp; Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>Do unbleached organic cotton throws suit humid Indian climates?</strong> Yes. Handwoven organic cotton offers breathable warmth for air-conditioned rooms without trapping excess heat.</li>
-            <li><strong>How can I shop the full decor collection?</strong> Visit our curated <a href="/categories/home-living/">Home &amp; Living category</a>, with free shipping on orders above ₹999.</li>
+            <li><strong>How can I shop the full decor collection?</strong> Visit our sample <a href="/categories/home-living/">Home &amp; Living category</a> (educational demo storefront—no real orders or shipping).</li>
           </ul>
         </section>`,
   "ultimate-guide-choosing-headphones": `
@@ -149,7 +149,7 @@ const BLOG_ENRICHMENT_MAP = {
           <h3>Audio Buying FAQ</h3>
           <ul class="guide-list">
             <li><strong>How long should ANC headphone batteries last?</strong> Targeting 30+ hours of ANC playback with quick USB-C top-ups ensures reliable multi-day commuting without carrying chargers daily.</li>
-            <li><strong>Where can I compare prices across Electronics?</strong> Browse all audio and tech gear in our <a href="/categories/electronics/">Electronics collection</a> with COD and Razorpay UPI support.</li>
+            <li><strong>Where can I compare prices across Electronics?</strong> Browse all sample audio and tech gear in our <a href="/categories/electronics/">Electronics collection</a> (educational demo storefront—checkout is simulated).</li>
           </ul>
         </section>`,
   "5-skincare-mistakes": `
@@ -182,28 +182,28 @@ const CATEGORY_GUIDE_MAP = {
     tips: [
       "Build a dependable rotation starting with breathable 100% combed cotton in the Classic Oxford Shirt paired with Slim Fit Stretch Chinos.",
       "Elevate smart-casual and evening outfits with structured outerwear such as the Full-Grain Leather Bomber or Tailored Navy Wool Blazer.",
-      "All orders above ₹999 qualify automatically for free express shipping across India, with COD and Razorpay UPI available at checkout.",
+      "Sample cart totals above ₹999 simulate free shipping, and both checkout payment options are simulated for this educational demo.",
     ],
   },
   electronics: {
     tips: [
       "Compare wireless audio endurance and ergonomic fit across the Studio ANC Wireless Headphones and portable Acoustic 360 Bluetooth Speaker.",
       "Optimize daily productivity and fitness tracking with our Tactile Pro Mechanical Keyboard and Pulse AMOLED Fitness Watch.",
-      "Every Electronics item shows real-time stock count, transparent INR discount pricing, and 7-day customer return assistance from Rajkot.",
+      "Every Electronics item shows sample demo stock counts and INR pricing for this educational catalog (no real orders or returns).",
     ],
   },
   "beauty-personal-care": {
     tips: [
       "Keep skincare simple with stabilized morning antioxidants like the Radiance 15% Vitamin C Serum followed by broad-spectrum sunscreen.",
       "Pair sulfate-free strand nourishment in the Botanical Argan Hair Ritual with hydration-friendly Velvet Matte Lip Quartet shades.",
-      "Add Obsidian Noir Eau de Parfum or bundle above ₹999 to unlock complimentary express shipping nationwide.",
+      "Explore Obsidian Noir Eau de Parfum or add sample items above ₹999 in the demo cart to see simulated free-shipping math.",
     ],
   },
   "home-living": {
     tips: [
       "Balance workspace ergonomics and warm lighting using the Architect LED Task Lamp alongside soft ambient Soy Candle accents.",
       "Introduce natural organic textures effortlessly with the Handloom Organic Cotton Throw and Matte Stoneware Planter Trio.",
-      "Curated for modern Indian homes with protective packaging, transparent pricing, and easy Cash on Delivery.",
+      "Sample home listings demonstrating transparent INR pricing and simulated browser-only cart checkout.",
     ],
   },
   "shoes-footwear": {
@@ -217,14 +217,14 @@ const CATEGORY_GUIDE_MAP = {
     tips: [
       "Choose durable full-grain finishing with our Structured Pebble Leather Tote and timeless Chrono Minimalist Silver Watch.",
       "Add sunny-day glare reduction using Polarized Titanium Aviators or tactile print accents with the Hand-Rolled Mulberry Silk Scarf.",
-      "All four signature accessories ship with complimentary express delivery across India over ₹999.",
+      "All four sample accessories are shown for educational demonstration with simulated free shipping over ₹999.",
     ],
   },
   "kids-collection": {
     tips: [
       "Prioritize breathable all-day comfort for active kids with the Organic Dino Graphic Tee Pack and cushioned Explorer Kids Daypack.",
       "Stay ready for monsoon play and indoor STEM learning with All-Weather Kids Rain Boots and Creative Architect 500pc Blocks.",
-      "Order toys, school bags, and kids apparel together with COD support and transparent pricing.",
+      "Combine sample toys, school bags, and kids apparel in the demo cart to preview simulated checkout totals.",
     ],
   },
 };
@@ -358,7 +358,7 @@ function trimCleanWords(text, maxLen) {
 
 function fitDescription(
   primary,
-  extra = "Shop online at CartNova India with free shipping over ₹999."
+  extra = "Browse sample items in the CartNova educational demo store."
 ) {
   const cleanPrimary = String(primary || "").replace(/\s+/g, " ").trim();
   if (cleanPrimary.length >= 120 && cleanPrimary.length <= 155) {
@@ -372,13 +372,13 @@ function fitDescription(
       return withExtra;
     }
     if (withExtra.length < 120) {
-      return `${withExtra} COD and UPI accepted.`;
+      return `${withExtra} Demo catalog only.`;
     }
     return `${trimCleanWords(withExtra, 154)}.`;
   }
   let combined = cleanPrimary.endsWith(".") ? `${cleanPrimary} ${extra}` : `${cleanPrimary}. ${extra}`;
   if (combined.length < 120) {
-    combined += " COD and UPI supported.";
+    combined += " Demo catalog only.";
   }
   if (combined.length <= 155) {
     return combined;
@@ -426,6 +426,9 @@ function renderSsrHeader(base, data, activePage = "") {
 
   return `<!-- SSR:HEADER:START -->
         <a href="#main-content" class="skip-link">Skip to main content</a>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -533,9 +536,6 @@ function renderSsrFooter(base, data) {
             </div>
           </div>
         </footer>
-        <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
-        </div>
   <!-- SSR:FOOTER:END -->`;
 }
 
@@ -635,7 +635,7 @@ function buildCategoryPage(cat, data, categoryMap) {
     ? seoOverride.description
     : fitDescription(
         `Shop ${cat.name} online at CartNova India: ${cat.description}`,
-        `Browse ${catProducts.length} curated items with free shipping over ₹999.`
+        `Browse ${catProducts.length} sample items in this educational demo catalog.`
       );
 
   const collectionSchema = {
@@ -677,11 +677,11 @@ function buildCategoryPage(cat, data, categoryMap) {
   const faqEntries = [
     {
       q: `What is the price range for ${cat.name} at CartNova?`,
-      a: `Verified items in ${cat.name} range from ${formatINR(lowPrice)} to ${formatINR(highPrice)}, with ${freeShippingCount} of ${catProducts.length} items qualifying directly for complimentary express shipping (orders ₹999 and above).`,
+      a: `Sample items in ${cat.name} range from ${formatINR(lowPrice)} to ${formatINR(highPrice)}, with ${freeShippingCount} of ${catProducts.length} items above the ₹999 simulated free-shipping threshold.`,
     },
     {
       q: `Which payment and return options apply to ${cat.name} orders?`,
-      a: `Every order across India supports Cash on Delivery (COD), Razorpay UPI, cards, and 7-day customer return support from our Rajkot studio.`,
+      a: `CartNova is an educational demo storefront. Checkout, payment options, and returns are simulated or sample-only—no real orders or charges occur.`,
     },
     {
       q: `How are shipping charges calculated below ₹999?`,
@@ -727,7 +727,7 @@ function buildCategoryPage(cat, data, categoryMap) {
   const categoryGuideBlock = `
         <section class="guide-section">
           <h2>${escapeHtml(cat.name)} Buying Guide &amp; Store Highlights</h2>
-          <p>Explore ${catProducts.length} curated products in <strong>${escapeHtml(cat.name)}</strong> at CartNova India${catPrices.length ? `, with transparent prices ranging from ${formatINR(lowPrice)} to ${formatINR(highPrice)}` : ""}. ${escapeHtml(cat.description)} Shoppers enjoy complimentary express delivery on all orders above ₹999 (₹99 flat shipping below ₹999), flexible Cash on Delivery (COD) or Razorpay UPI payments, and responsive 7-day support from our Rajkot team.</p>
+          <p>Explore ${catProducts.length} sample products in <strong>${escapeHtml(cat.name)}</strong> on the CartNova demo storefront${catPrices.length ? `, with sample INR prices ranging from ${formatINR(lowPrice)} to ${formatINR(highPrice)}` : ""}. ${escapeHtml(cat.description)} Shipping fees, payment choices, and order confirmations are simulated in the browser only for educational demonstration.</p>
           ${
             catGuide?.tips?.length
               ? `<h3>How to Choose from ${escapeHtml(cat.name)}</h3>
@@ -865,7 +865,7 @@ function buildProductPage(product, data, categoryMap) {
     rawProdDesc.length <= 158
       ? rawProdDesc.length >= 120
         ? rawProdDesc
-        : `${rawProdDesc} Free shipping over ₹999.`
+        : `${rawProdDesc} Educational demo listing.`
       : `${trimCleanWords(rawProdDesc, 154)}.`;
 
   const productSchema = {
@@ -1062,7 +1062,7 @@ ${renderGtmNoScript()}
             </div>
 
             <p style="font-size:13px;font-weight:600;color:${outOfStock ? "#b91c1c" : "#15803d"};margin:0 0 18px;">
-              ${outOfStock ? "Currently out of stock" : `In Stock (${product.stock} available)`} • SKU: ${escapeHtml(String(product.id).toUpperCase())}
+              ${outOfStock ? "Currently out of stock (demo)" : `Demo Catalog Stock (${product.stock} sample units)`} • SKU: ${escapeHtml(String(product.id).toUpperCase())}
             </p>
 
             <h2 style="font-size:16px;margin:0 0 8px;">Product Details</h2>
@@ -1079,9 +1079,9 @@ ${renderGtmNoScript()}
             </div>
 
             <div class="card card-muted" style="padding:16px;font-size:13px;color:#4b5563;display:grid;gap:8px;">
-              <div><strong>Free Express Shipping:</strong> Complimentary delivery on orders above ₹999 (₹99 standard below ₹999).</div>
-              <div><strong>Flexible Payment:</strong> Pay securely via Razorpay UPI / Cards or Cash on Delivery (COD).</div>
-              <div><strong>Easy Returns:</strong> 7-day return support from Rajkot, Gujarat. <a href="/contact.html" style="text-decoration:underline;">Contact Support</a>.</div>
+              <div><strong>Simulated Shipping:</strong> Demo fee waived at ₹999+ (₹99 below ₹999) in the browser cart.</div>
+              <div><strong>Demo Checkout Only:</strong> No real payment gateway or charge—orders are saved locally in this browser.</div>
+              <div><strong>Sample Policies:</strong> View educational store policies on <a href="/policies#returns" style="text-decoration:underline;">Returns &amp; Shipping</a> or <a href="/contact.html" style="text-decoration:underline;">Contact</a>.</div>
             </div>
           </div>
         </div>
@@ -1090,11 +1090,11 @@ ${renderGtmNoScript()}
 
         <section class="guide-section">
           <h2>Shopping Summary for ${escapeHtml(product.name)}</h2>
-          ${PRODUCT_SEO_NOTES[product.slug] ? `<p>${escapeHtml(PRODUCT_SEO_NOTES[product.slug])}</p>\n          ` : ""}<p>${escapeHtml(product.name)} belongs to our curated <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> collection and is currently priced at <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off regular price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "This item automatically qualifies for complimentary express shipping across India." : "Combine it with any order totaling ₹999 or more to unlock complimentary express shipping (₹99 standard shipping below ₹999)."}</p>
+          ${PRODUCT_SEO_NOTES[product.slug] ? `<p>${escapeHtml(PRODUCT_SEO_NOTES[product.slug])}</p>\n          ` : ""}<p>${escapeHtml(product.name)} belongs to our sample <a href="/categories/${encodeURIComponent(product.category)}/">${escapeHtml(catName)}</a> catalog and is listed at a demo price of <strong>${formatINR(price)}</strong>${pct > 0 ? ` (${pct}% off sample price ${formatINR(product.price)})` : ""}. ${price >= 999 ? "In the demo cart, this item meets the simulated ₹999 free-shipping threshold." : "In the demo cart, combine sample items to ₹999 or more to simulate free shipping (₹99 simulated fee below ₹999)."}</p>
           <ul class="guide-list">
             <li><strong>Availability:</strong> ${outOfStock ? "Currently out of stock" : `${product.stock} demo stock units (educational catalog)`} (SKU: ${escapeHtml(String(product.id).toUpperCase())}).</li>
-            <li><strong>Checkout Options:</strong> Supports Cash on Delivery (COD) as well as Razorpay UPI, cards, and online payments.</li>
-            <li><strong>Support &amp; Returns:</strong> Backed by 7-day customer return support from our studio in Rajkot, Gujarat (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact Support</a>).</li>
+            <li><strong>Checkout Options:</strong> Simulated demo checkout only—no real COD, UPI, card, or Razorpay payments are processed.</li>
+            <li><strong>Sample Policies:</strong> Review sample store policies (<a href="/policies#returns">Returns Policy</a> • <a href="/policies#shipping">Shipping Policy</a> • <a href="/contact.html">Contact</a>).</li>
           </ul>
         </section>
 
@@ -1449,15 +1449,15 @@ ${renderGtmNoScript()}
             <h3>1. Personal Information We Collect</h3>
             <ul class="policy-list">
               <li><strong>Order &amp; Contact Information:</strong> Full name, email address, phone number, street address, city, and PIN code submitted during checkout or via our <a href="/contact.html">Contact Us</a> form.</li>
-              <li><strong>Transaction Details:</strong> Ordered apparel or lifestyle items, order reference code, and payment mode selected (Cash on Delivery or Razorpay). Card numbers, UPI PINs, and bank passwords are processed directly by Razorpay and are not stored in plaintext on CartNova.</li>
+              <li><strong>Transaction Details:</strong> In this educational demo store, sample order entries, cart items, and simulated payment selections are stored only in your browser's local storage. No real Razorpay, card, or UPI payments are processed.</li>
               <li><strong>Technical &amp; Usage Information:</strong> Browser storage used locally for your shopping cart and session state, along with site analytics and ad measurement signals from Google Tag Manager and Google AdSense.</li>
             </ul>
 
             <h3>2. How We Use Information &amp; Cookies</h3>
-            <p>Customer contact and shipping details are used strictly to confirm orders, coordinate delivery, process return requests, answer customer queries, and optionally send promotional updates if you subscribe via our newsletter form. Essential browser storage keeps your shopping bag items saved, while analytics and advertising cookies may be controlled in your browser settings.</p>
+            <p>CartNova is a static HTML demonstration project with no backend database: submitted demo orders and newsletter emails stay in your browser and no real shipments or marketing emails are sent. Essential browser storage keeps your shopping bag items saved, while analytics and advertising cookies may be controlled in your browser settings.</p>
 
             <h3>3. Data Retention, Sharing &amp; Grievance Contact</h3>
-            <p>Information is shared only with fulfillment couriers, payment gateways (Razorpay), and statutory authorities where required by law, and retained only as needed for order fulfillment, customer support, and applicable Indian accounting regulations. For data access, correction, or privacy requests, contact the <strong>CartNova Support Team</strong> at <a href="mailto:${email}">${email}</a>, call <a href="${telHref}">${phone}</a> (${hours}), or write to ${address}, India.</p>
+            <p>No order data is sent to couriers or payment gateways in this demo. For questions about the project or sample policies, contact the <strong>CartNova Support Team</strong> at <a href="mailto:${email}">${email}</a>, call <a href="${telHref}">${phone}</a> (${hours}), or write to ${address}, India.</p>
           </section>
 
           <section id="terms" class="card policy-card">
@@ -1480,8 +1480,8 @@ ${renderGtmNoScript()}
             <h3>2. Product Accuracy, Pricing &amp; Order Acceptance</h3>
             <p>We strive to display garment textures, shades, stock counts, and product descriptions accurately; slight color variance may appear due to lighting or screen calibration. All product prices appear in Indian Rupees (INR), and the final payable amount is shown clearly before checkout confirmation. In the event of a pricing, typographical, or stock discrepancy, CartNova reserves the right to cancel an affected order prior to dispatch and notify you promptly.</p>
 
-            <h3>3. Payments, Intellectual Property &amp; Governing Law</h3>
-            <p>Checkout supports Cash on Delivery (COD) and online Razorpay payments. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>Rajkot, Gujarat, India</strong>.</p>
+            <h3>3. Demo Checkout, Intellectual Property &amp; Governing Law</h3>
+            <p>This website is an educational demo storefront—checkout options are simulated only and no real payments or orders are processed. All CartNova brand names, logos, and original store content remain proprietary to CartNova. These terms are governed by the laws of India, with disputes subject to the courts of <strong>Rajkot, Gujarat, India</strong>.</p>
           </section>
 
           <section id="shipping" class="card policy-card">
@@ -1492,11 +1492,11 @@ ${renderGtmNoScript()}
               </div>
               <span class="policy-badge">Delivery &amp; Tracking</span>
             </div>
-            <p>CartNova ships clothing, footwear, electronics, home decor, beauty, accessories, and kids products across serviceable locations in India from Rajkot, Gujarat.</p>
+            <p><em>Sample Policy (Educational Demo Store):</em> CartNova does not ship real packages. The rules below illustrate how shipping charges work in the demo cart simulation.</p>
 
-            <h3>1. Verified Shipping Charges</h3>
+            <h3>1. Simulated Shipping Charges</h3>
             <ul class="policy-list">
-              <li><strong>Orders ₹999 &amp; Above:</strong> Free express shipping.</li>
+              <li><strong>Orders ₹999 &amp; Above:</strong> Free shipping (simulated).</li>
               <li><strong>Orders Below ₹999:</strong> Flat ₹99 shipping fee clearly calculated at checkout before order placement.</li>
               <li><strong>Serviceability:</strong> Delivery availability depends on domestic courier coverage at the destination PIN code; any applicable order total and shipping fee are displayed before checkout confirmation.</li>
             </ul>
@@ -1514,9 +1514,9 @@ ${renderGtmNoScript()}
                 <p class="eyebrow">Section 04</p>
                 <h2>Returns &amp; Refund Policy</h2>
               </div>
-              <span class="policy-badge">7-Day Support</span>
+              <span class="policy-badge">Sample Policy</span>
             </div>
-            <p>Customer satisfaction matters to us. CartNova provides <strong>7-day return support</strong> from our Rajkot studio for eligible orders delivered across India.</p>
+            <p><em>Sample Policy (Educational Demo Store):</em> Because CartNova does not process real orders or payments, no real returns or refunds occur. The text below demonstrates a sample e-commerce return policy layout.</p>
 
             <h3>1. Return &amp; Exchange Eligibility Conditions</h3>
             <ul class="policy-list">
@@ -1529,7 +1529,7 @@ ${renderGtmNoScript()}
             <p>You may request order cancellation prior to dispatch by reaching support on <a href="${telHref}">${phone}</a> or <a href="mailto:${email}">${email}</a>. If an item arrives damaged, defective, or incorrect, report it promptly after delivery with clear parcel photos and your order reference for prioritized assistance.</p>
 
             <h3>3. Return Process &amp; Refund Procedures</h3>
-            <p>To initiate a return within 7 days of delivery, contact us with your CartNova order reference (<code>CN-...</code>) so our team can confirm pickup or return instructions. Once the returned item passes quality inspection at our Rajkot studio, approved refunds are issued to your original Razorpay payment method for prepaid orders or via bank transfer/UPI for Cash on Delivery orders.</p>
+            <p>In this educational demo, sample orders are saved only in your browser and can be cleared at any time. No real pickup, inspection, Razorpay refund, or COD bank transfer takes place.</p>
           </section>
         </div>
 
@@ -1841,7 +1841,7 @@ function buildLlmsTxt(data, categoryMap) {
 
   return `# CartNova
 
-> CartNova is an Indian curated lifestyle, fashion, electronics, and home goods store based in Rajkot, Gujarat, India. Orders ship nationwide with free express delivery over ₹999 (₹99 flat shipping below ₹999) and support Razorpay UPI/Cards as well as Cash on Delivery (COD).
+> CartNova is an educational demo storefront based in Rajkot, Gujarat, India showcasing sample fashion, electronics, and home goods catalogs. No real orders, shipments, or payments are processed; shipping thresholds (₹999+) and checkout options are simulated in the browser only.
 
 ## Store Policies & Contact
 - Storefront URL: ${SITE_URL}/

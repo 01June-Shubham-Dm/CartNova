@@ -43,6 +43,9 @@
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
         <a href="#main-content" class="skip-link">Skip to main content</a>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -147,13 +150,10 @@
             </div>
           </div>
         </footer>
-        <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
-        </div>
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261228a"></script>
-  <script src="assets/app.js?v=20261228a"></script>
+  <script src="assets/app.js?v=20261228b"></script>
   <script>
     CartNova.renderLayout("shop");
     const params = new URLSearchParams(window.location.search);
@@ -249,7 +249,7 @@
             </div>
 
             <p style="color:#4b5563;font-size:15px;line-height:1.7;">${CartNova.escapeHtml(product.description)}</p>
-            <p style="font-size:14px;font-weight:600;margin:16px 0;color:${product.stock > 0 ? "#059669" : "#dc2626"};">● ${product.stock > 0 ? `In Stock (${product.stock} available)` : "Currently Out of Stock"}</p>
+            <p style="font-size:14px;font-weight:600;margin:16px 0;color:${product.stock > 0 ? "#059669" : "#dc2626"};">● ${product.stock > 0 ? `Demo Catalog Stock (${product.stock} sample units)` : "Currently Out of Stock"}</p>
 
             <div style="display:flex;align-items:center;gap:14px;margin:20px 0;">
               <span style="font-size:14px;font-weight:600;">Quantity:</span>

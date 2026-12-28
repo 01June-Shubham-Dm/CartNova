@@ -480,6 +480,9 @@
 
       headerHost.innerHTML = `
         <a href="#main-content" class="skip-link">Skip to main content</a>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -604,9 +607,6 @@
             </div>
           </div>
         </footer>
-        <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
-        </div>
       `;
     }
 

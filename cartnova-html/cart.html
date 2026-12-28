@@ -16,12 +16,12 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9041728530401183"
        crossorigin="anonymous"></script>
   <title>Shopping Cart — CartNova</title>
-  <meta name="description" content="Review selected fashion, electronics, beauty, and lifestyle items in your CartNova shopping cart with instant discount totals and free shipping over Rs 999." />
+  <meta name="description" content="Review sample items in your CartNova demo shopping cart with simulated discount and shipping calculations. No real orders or payments are processed." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CartNova" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Shopping Cart — CartNova" />
-  <meta property="og:description" content="Review selected fashion, electronics, beauty, and lifestyle items in your CartNova shopping cart with instant discount totals and free shipping over Rs 999." />
+  <meta property="og:description" content="Review sample items in your CartNova demo shopping cart with simulated discount and shipping calculations. No real orders or payments are processed." />
   <meta property="og:url" content="https://cartnova-g9ky.onrender.com/cart.html" />
   <meta property="og:image" content="https://cartnova-g9ky.onrender.com/assets/logo.png" />
   <meta property="og:image:alt" content="CartNova Store Logo" />
@@ -37,6 +37,9 @@
   <!-- End Google Tag Manager (noscript) -->
   <div id="site-header"><!-- SSR:HEADER:START -->
         <a href="#main-content" class="skip-link">Skip to main content</a>
+        <div class="demo-banner" role="note">
+          <strong>Educational Demo Store:</strong> No real orders are processed, no emails are sent, and no real payments are accepted.
+        </div>
         <header class="site-header">
           <div class="container nav-row">
             <div class="brand-inline-group">
@@ -150,13 +153,10 @@
             </div>
           </div>
         </footer>
-        <div class="demo-banner" role="note">
-          <strong>Educational Demo Store:</strong> CartNova is a static HTML learning project. No real orders are processed, no emails are sent, and no real payments are accepted.
-        </div>
 <!-- SSR:FOOTER:END --></div>
 
   <script src="assets/data.js?v=20261228a"></script>
-  <script src="assets/app.js?v=20261228a"></script>
+  <script src="assets/app.js?v=20261228b"></script>
   <script>
     CartNova.renderLayout("cart");
 
@@ -184,7 +184,7 @@
         <div class="grid-2 split-cart">
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div class="card-muted" style="padding:14px 18px;font-size:13px;">
-              ${remaining === 0 ? `<strong style="color:#059669;">Free standard shipping unlocked!</strong>` : `Add <strong>${CartNova.formatINR(remaining)}</strong> more for FREE shipping.`}
+              ${remaining === 0 ? `<strong style="color:#059669;">Demo: free shipping threshold reached (simulated).</strong>` : `Demo: add <strong>${CartNova.formatINR(remaining)}</strong> more to simulate free shipping.`}
             </div>
             ${s.detailed.map(({ product, qty, unit, lineTotal }) => `
               <div class="card cart-item-row">
