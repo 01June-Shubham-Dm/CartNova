@@ -1,10 +1,10 @@
 {
-  "dateIst": "2027-01-01",
-  "timestampIst": "2027-01-01 15:29:43 IST",
+  "dateIst": "2027-01-02",
+  "timestampIst": "2027-01-02 14:57:17 IST",
   "siteUrl": "https://cartnova-g9ky.onrender.com",
   "homepage": {
     "status": 200,
-    "elapsedMs": 182
+    "elapsedMs": 193
   },
   "notFoundProbe": {
     "status": 404,
@@ -59,8 +59,8 @@
     "broken": []
   },
   "metrics": {
-    "avgResponseMs": 151,
-    "maxResponseMs": 198
+    "avgResponseMs": 190,
+    "maxResponseMs": 361
   },
   "gsc": {
     "configured": false,
